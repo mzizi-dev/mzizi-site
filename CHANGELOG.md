@@ -21,6 +21,10 @@ cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Added — link to the Bundu living laboratory (2026-12-06)
+
+The ecosystem page now links to [lab.bundu.org](https://lab.bundu.org), the Bundu Foundation's public experiments, from the Bundu Labs entry.
+
 ### Changed — staging wording removed from comments (2026-11-28)
 
 Comments in the release and Dependabot workflows no longer describe a `staging` branch; the repo is trunk-based. No behaviour changes.
