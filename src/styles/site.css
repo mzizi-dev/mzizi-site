@@ -681,7 +681,9 @@
 
   .search-box input {
     flex: 1;
-    min-height: var(--target-floor);
+    /* Drawn size, not the hit region: on a desktop --target-floor is 24px and
+     * --control-floor is 28px. */
+    min-height: max(var(--target-floor), var(--control-floor));
     border: none;
     background: transparent;
     color: var(--foreground);
@@ -827,7 +829,8 @@
   .footer-section ul {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    /* --space-xs is 4px; stacked links are held to --gap-floor (7px). */
+    gap: max(var(--space-xs), var(--gap-floor));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -2579,14 +2582,16 @@
   main p > a:only-child {
     display: inline-flex;
     align-items: center;
-    min-block-size: var(--target-floor);
+    /* Stacked targets are drawn at the control floor when that is larger than
+     * the hit region, so neighbours keep the gap floor between their text. */
+    min-block-size: max(var(--target-floor), var(--control-floor));
     min-inline-size: var(--target-floor);
   }
 
   main input:not([type="checkbox"], [type="radio"]),
   main select,
   .fold > summary {
-    min-block-size: var(--target-floor);
+    min-block-size: max(var(--target-floor), var(--control-floor));
   }
 
   /* Drawn at the density size; the gap makes up the rest of the hit region so the
