@@ -62,6 +62,10 @@ echo 'export const x = 2' >src/index.ts
 commit
 expect fail "a code change without an entry"
 expect pass "the same change with the no-changelog label" NO_CHANGELOG_LABEL=true
+expect pass "the same change authored by dependabot[bot]" PR_AUTHOR='dependabot[bot]'
+expect fail "the same change authored by someone else" PR_AUTHOR=octocat
+expect pass "the same change with the dependencies label" DEPENDENCIES_LABEL=true
+expect fail "the dependencies label set to something else" DEPENDENCIES_LABEL=false
 
 new_repo code-with-entry
 echo 'export const x = 2' >src/index.ts
