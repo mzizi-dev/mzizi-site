@@ -9,26 +9,32 @@
 #
 # Run by .github/workflows/changelog.yml; scripts/changelog-gate.test.sh
 # exercises every branch below. The same two files are in mzizi-registry,
-# mzizi-api-gateway, mzizi-site, mzizi-docs and agent-tools; keep the copies
-# identical.
+# mzizi-api-gateway, mzizi-docs and agent-tools. This copy also skips a
+# pull request authored by dependabot[bot] or labelled dependencies; take
+# that exemption across when those copies are next changed.
 #
 # A PR passes when any of these holds:
 #   1. It carries the `no-changelog` label (pure CI, lint or typo PRs).
-#   2. It is the registry-pin bot's own PR: branch EXEMPT_BRANCH, opened from
+#   2. It is authored by dependabot[bot], or it carries the `dependencies`
+#      label Dependabot applies. The bot updates a dependency manifest and
+#      cannot add an entry.
+#   3. It is the registry-pin bot's own PR: branch EXEMPT_BRANCH, opened from
 #      this repository, changing nothing but PIN_FILE. The bot's gate
 #      (scripts/registry-pin-bump.mjs) refuses to merge a bump that touches
 #      any other file, so it cannot add an entry, and its PR body carries the
 #      registry commit list instead. A person who takes a bump over and ports
 #      a handler change is back under the normal rule.
-#   3. Every changed file is exempt: anything under .github/, a lockfile, or
+#   4. Every changed file is exempt: anything under .github/, a lockfile, or
 #      lint/format config.
-#   4. CHANGELOG.md is still present and the diff adds at least one
+#   5. CHANGELOG.md is still present and the diff adds at least one
 #      non-blank line to it.
 #
 # Environment (all optional except CHANGELOG_BASE):
 #   CHANGELOG_BASE      the ref to diff against, e.g. origin/main
 #   CHANGELOG_HEAD      the ref under test (default HEAD)
 #   NO_CHANGELOG_LABEL  "true" when the PR carries the no-changelog label
+#   DEPENDENCIES_LABEL  "true" when the PR carries the dependencies label
+#   PR_AUTHOR           the pull request author's login
 #   HEAD_BRANCH         the PR's head branch name
 #   SAME_REPO           "true" when the head branch lives in this repository
 #   EXEMPT_BRANCH       the pin bot's branch (unset: no branch is exempt)
@@ -64,6 +70,16 @@ is_exempt() {
 
 if [ "${NO_CHANGELOG_LABEL:-false}" = "true" ]; then
   pass "the PR carries the no-changelog label"
+fi
+
+# Dependabot opens the pull request as dependabot[bot] and labels it
+# `dependencies`. Either mark is enough: the bot cannot edit CHANGELOG.md.
+if [ "${PR_AUTHOR:-}" = "dependabot[bot]" ]; then
+  pass "the PR is authored by dependabot[bot]"
+fi
+
+if [ "${DEPENDENCIES_LABEL:-false}" = "true" ]; then
+  pass "the PR carries the dependencies label"
 fi
 
 changed=$(git diff --name-only "$base...$head")

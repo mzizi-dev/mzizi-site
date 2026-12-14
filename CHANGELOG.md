@@ -15,11 +15,16 @@ stated fact, an agent-facing file, a redirect, a dependency or a default adds
 an entry under `## [Unreleased]` in the same pull request, saying what a reader
 of the site will see differently. The `changelog / entry required` check fails
 a pull request that doesn't. Pull requests that touch only `.github/`,
-lockfiles or lint config pass without one, and pure CI, lint or typo pull
-requests can carry the `no-changelog` label instead. When a dated section is
-cut, the Unreleased entries move under it.
+lockfiles or lint config pass without one, pure CI, lint or typo pull
+requests can carry the `no-changelog` label instead, and a pull request
+opened by `dependabot[bot]` or labelled `dependencies` passes without one.
+When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
+
+### Changed — Dependabot updates skip the changelog check (2026-12-14)
+
+The `changelog / entry required` check passes a pull request opened by `dependabot[bot]`, or one labelled `dependencies`. Those updates change a dependency manifest and cannot add a changelog entry themselves. No page, URL or agent-facing file changes; a reader of the site sees no difference.
 
 ### Added — link to the Bundu living laboratory (2026-12-06)
 
