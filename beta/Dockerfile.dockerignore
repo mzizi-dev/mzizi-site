@@ -1,0 +1,6 @@
+# Only what the image needs: the beta and the Mzizi mark.
+*
+!beta/
+!public/brand/mzizi-mark.svg
+beta/target/
+beta/registry/
