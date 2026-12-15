@@ -21,6 +21,10 @@ cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Added — beta.mzizi.dev as a Rust server (2026-12-15)
+
+A new `beta/` folder holds the beta site: a native Rust server built on Mzizi Roots, with a Dockerfile for a Coolify container. It shows new components and the identity with the tree mark, and runs Mzizi's checks against them. The main site at mzizi.dev does not change.
+
 ### Added — link to the Bundu living laboratory (2026-12-06)
 
 The ecosystem page now links to [lab.bundu.org](https://lab.bundu.org), the Bundu Foundation's public experiments, from the Bundu Labs entry.
