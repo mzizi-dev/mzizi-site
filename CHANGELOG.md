@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Added — beta.mzizi.dev as a Rust server (2026-12-22)
+
+A new `beta/` folder holds the beta site: a native Rust server built on Mzizi Roots, with a Dockerfile for a Coolify container. It shows new components and the identity with the tree mark, and runs Mzizi's checks against them. The main site at mzizi.dev does not change.
+
 ### Changed — the plugins install from mzizi-dev/mzizi-plugin (2026-12-22)
 
 The skills page and `llms.txt` give the plugins' new repository, and the Codex install beside the Claude Code one. Plugins installed from `mzizi-dev/mzizi-registry` keep updating.
