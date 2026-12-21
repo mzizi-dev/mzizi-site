@@ -21,6 +21,10 @@ cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — dependency group update (2026-12-21, #186)
+
+- **Changed:** `astro` 7.4.14 to 7.5.1, `@astrojs/react` 7.1.9 to 7.1.10, `marked` 18.4.0 to 18.4.1, `playwright` 1.65.2 to 1.66.0, `vite-plus` 1.9.0 to 1.10.0 and `wrangler` 4.171.0 to 4.173.1. All minor or patch. No page, URL or agent-facing file changes.
+
 ### Changed — dependency group update (2026-12-21, #181)
 
 - **Changed:** `@bundu/ui` 0.14.0 to 0.17.0 (minor). The site stylesheet draws the search field and stacked footer links at the drawn control floor (`--control-floor`, 28px on a desktop) rather than the lower 24px desktop hit region that 0.17 introduces, so readers see the same sizes as before.
