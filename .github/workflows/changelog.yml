@@ -6,14 +6,17 @@ name: Changelog
 # `## [Unreleased]` in CHANGELOG.md.
 #
 # The job reports as the check `changelog / entry required`. The logic is
-# scripts/changelog-gate.sh, tested by scripts/changelog-gate.test.sh; both
-# are identical in every Mzizi repository that carries this workflow.
+# scripts/changelog-gate.sh, tested by scripts/changelog-gate.test.sh. The
+# other Mzizi repositories carry the same workflow; this copy also skips
+# dependabot[bot] and the dependencies label.
 #
 # Exempt, and so green without an entry:
 #   - a PR labelled `no-changelog` (pure CI, lint or typo changes);
+#   - a PR authored by dependabot[bot], or labelled `dependencies`;
 #   - a PR that touches only .github/, lockfiles or lint config.
 #
-# labeled/unlabeled re-run the check when `no-changelog` is added or removed.
+# labeled/unlabeled re-run the check when `no-changelog` or `dependencies`
+# is added or removed.
 # On a pull request the job always runs and decides in the script, rather than
 # skipping on an `if:`, so the check always reports a real result. On a merge
 # queue run there is no pull request to read (no base_ref, no labels), and the
@@ -49,4 +52,6 @@ jobs:
         env:
           CHANGELOG_BASE: origin/${{ github.base_ref }}
           NO_CHANGELOG_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'no-changelog') }}
+          DEPENDENCIES_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'dependencies') }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: bash scripts/changelog-gate.sh

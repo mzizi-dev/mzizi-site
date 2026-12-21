@@ -155,11 +155,14 @@ Owner's rule, 2026-09-30: "changelogs are super important".
   exception: name the facts that moved.
 - The `changelog / entry required` check (`.github/workflows/changelog.yml`)
   fails a pull request without one. Pull requests that touch only `.github/`,
-  lockfiles or lint config pass, and pure CI, lint or typo pull requests can
-  carry the `no-changelog` label instead.
+  lockfiles or lint config pass, pure CI, lint or typo pull requests can
+  carry the `no-changelog` label instead, and a pull request opened by
+  `dependabot[bot]` or labelled `dependencies` passes without one.
 - The logic is `scripts/changelog-gate.sh`, tested by
-  `scripts/changelog-gate.test.sh`. Keep both identical to the copies in the
-  other Mzizi repositories.
+  `scripts/changelog-gate.test.sh`. The same two files are in the other
+  Mzizi repositories. This copy also skips a pull request opened by
+  `dependabot[bot]` or labelled `dependencies`; take that exemption across
+  when those copies are next changed.
 
 ## Deploying — read this before touching `wrangler.jsonc` or `routes`
 
