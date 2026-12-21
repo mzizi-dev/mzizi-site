@@ -21,6 +21,11 @@ cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — dependency group update (2026-12-21, #181)
+
+- **Changed:** `@bundu/ui` 0.14.0 to 0.17.0 (minor). The site stylesheet draws the search field and stacked footer links at the drawn control floor (`--control-floor`, 28px on a desktop) rather than the lower 24px desktop hit region that 0.17 introduces, so readers see the same sizes as before.
+- **Changed:** `astro` 7.4.12 to 7.4.14, `marked` 18.2.1 to 18.4.0, `@types/react` 19.3.0 to 19.3.3, `playwright` 1.65.1 to 1.65.2, `vite-plus` 1.6.0 to 1.9.0 and `wrangler` 4.163.0 to 4.171.0. `astro2tsx` is paired with the emnapi 1.11.3 runtime. No page, URL or agent-facing file changes.
+
 ### Added — link to the Bundu living laboratory (2026-12-06)
 
 The ecosystem page now links to [lab.bundu.org](https://lab.bundu.org), the Bundu Foundation's public experiments, from the Bundu Labs entry.
