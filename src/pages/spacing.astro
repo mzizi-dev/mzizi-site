@@ -73,59 +73,268 @@ const groups: { title: string; note: string; tokens: Token[] }[] = [
     title: "Targets",
     note: "Hit regions. Touch on a coarse pointer or under 64rem; desktop on a fine pointer from 64rem. Dense controls keep these through the hit-area pseudo-element.",
     tokens: [
-      { token: "--target-floor (touch)", px: 45, rec: "44", source: "2.8125rem · WCAG 2.5.5 · Apple HIG 44 pt", dense: null, denseRec: "", denseSource: "Full hit area kept at every density", today: "49" },
-      { token: "--target-floor (desktop)", px: 24, rec: "24", source: "1.5rem · WCAG 2.5.8", dense: null, denseRec: "", denseSource: "Full hit area kept at every density", today: "28" },
+      {
+        token: "--target-floor (touch)",
+        px: 45,
+        rec: "44",
+        source: "2.8125rem · WCAG 2.5.5 · Apple HIG 44 pt",
+        dense: null,
+        denseRec: "",
+        denseSource: "Full hit area kept at every density",
+        today: "49",
+      },
+      {
+        token: "--target-floor (desktop)",
+        px: 24,
+        rec: "24",
+        source: "1.5rem · WCAG 2.5.8",
+        dense: null,
+        denseRec: "",
+        denseSource: "Full hit area kept at every density",
+        today: "28",
+      },
     ],
   },
   {
     title: "Controls",
     note: "Buttons, chips and inputs (N2 primitives). The label-to-field gap, --space-label-gap, is 7 (dense 5), from the number rule.",
     tokens: [
-      { token: "--space-control-x", px: 17, rec: "16", source: "Material 3 small button", dense: 12, denseRec: "12", denseSource: "Material 3 dense button", today: "14 inset floor" },
-      { token: "--space-field-x", px: 17, rec: "16", source: "Material 3 text field", dense: 12, denseRec: "12", denseSource: "Dense text field", today: "14 inset floor" },
-      { token: "--space-control-gap", px: 9, rec: "8", source: "Material 3 icon to label", dense: 7, denseRec: "6", denseSource: "Icon to label, dense", today: "—" },
-      { token: "--space-control-between", px: 9, rec: "8", source: "Material 3 target spacing", dense: 9, denseRec: "8", denseSource: "No dense step: target spacing stays at the default", today: "7 gap floor" },
-      { token: "--space-label-gap", px: 7, rec: "6 to 8", source: "Label to field", dense: 5, denseRec: "4", denseSource: "Material 3", today: "7 gap floor" },
-      { token: "--space-chip-x", px: 12, rec: "12", source: "Material 3 chip", dense: 9, denseRec: "8", denseSource: "Material 3 chip", today: "14 inset floor" },
-      { token: "--spacing-control-sm", px: 33, rec: "32", source: "Control height, small; rounded up", dense: null, denseRec: "", denseSource: "Height, not padding", today: "32" },
-      { token: "--spacing-control-dense", px: 33, rec: "32", source: "Control height, dense; rounded up", dense: null, denseRec: "", denseSource: "Height, not padding", today: "32" },
-      { token: "--spacing-field-sm", px: 33, rec: "32", source: "Input height, small; rounded up", dense: null, denseRec: "", denseSource: "Height, not padding", today: "32" },
-      { token: "--spacing-control-lg", px: 41, rec: "40", source: "Control height, large; rounded up (41 is the nearest Mzizi number)", dense: null, denseRec: "", denseSource: "Height, not padding", today: "40" },
-      { token: "--touch-target-sm", px: 41, rec: "40", source: "Small touch target; rounded up (41 is the nearest Mzizi number)", dense: null, denseRec: "", denseSource: "Height, not padding", today: "40" },
+      {
+        token: "--space-control-x",
+        px: 17,
+        rec: "16",
+        source: "Material 3 small button",
+        dense: 12,
+        denseRec: "12",
+        denseSource: "Material 3 dense button",
+        today: "14 inset floor",
+      },
+      {
+        token: "--space-field-x",
+        px: 17,
+        rec: "16",
+        source: "Material 3 text field",
+        dense: 12,
+        denseRec: "12",
+        denseSource: "Dense text field",
+        today: "14 inset floor",
+      },
+      {
+        token: "--space-control-gap",
+        px: 9,
+        rec: "8",
+        source: "Material 3 icon to label",
+        dense: 7,
+        denseRec: "6",
+        denseSource: "Icon to label, dense",
+        today: "—",
+      },
+      {
+        token: "--space-control-between",
+        px: 9,
+        rec: "8",
+        source: "Material 3 target spacing",
+        dense: 9,
+        denseRec: "8",
+        denseSource: "No dense step: target spacing stays at the default",
+        today: "7 gap floor",
+      },
+      {
+        token: "--space-label-gap",
+        px: 7,
+        rec: "6 to 8",
+        source: "Label to field",
+        dense: 5,
+        denseRec: "4",
+        denseSource: "Material 3",
+        today: "7 gap floor",
+      },
+      {
+        token: "--space-chip-x",
+        px: 12,
+        rec: "12",
+        source: "Material 3 chip",
+        dense: 9,
+        denseRec: "8",
+        denseSource: "Material 3 chip",
+        today: "14 inset floor",
+      },
+      {
+        token: "--spacing-control-sm",
+        px: 33,
+        rec: "32",
+        source: "Control height, small; rounded up",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "32",
+      },
+      {
+        token: "--spacing-control-dense",
+        px: 33,
+        rec: "32",
+        source: "Control height, dense; rounded up",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "32",
+      },
+      {
+        token: "--spacing-field-sm",
+        px: 33,
+        rec: "32",
+        source: "Input height, small; rounded up",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "32",
+      },
+      {
+        token: "--spacing-control-lg",
+        px: 41,
+        rec: "40",
+        source:
+          "Control height, large; rounded up (41 is the nearest Mzizi number)",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "40",
+      },
+      {
+        token: "--touch-target-sm",
+        px: 41,
+        rec: "40",
+        source:
+          "Small touch target; rounded up (41 is the nearest Mzizi number)",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "40",
+      },
     ],
   },
   {
     title: "Pills and badges",
     note: "Status pills and badges. They no longer use the 14 px inline inset.",
     tokens: [
-      { token: "--space-pill-x", px: 9, rec: "8", source: "Pill and badge inline padding", dense: 5, denseRec: "4", denseSource: "M3 badge", today: "14 inline inset" },
-      { token: "--space-pill-gap", px: 5, rec: "4", source: "Pill icon to label", dense: 3, denseRec: "2", denseSource: "Dense pill gap", today: "—" },
+      {
+        token: "--space-pill-x",
+        px: 9,
+        rec: "8",
+        source: "Pill and badge inline padding",
+        dense: 5,
+        denseRec: "4",
+        denseSource: "M3 badge",
+        today: "14 inline inset",
+      },
+      {
+        token: "--space-pill-gap",
+        px: 5,
+        rec: "4",
+        source: "Pill icon to label",
+        dense: 3,
+        denseRec: "2",
+        denseSource: "Dense pill gap",
+        today: "—",
+      },
     ],
   },
   {
     title: "Cards",
     note: "Cards, list items and tiles (N3 composites). The gap between sibling items in a list, grid or toolbar is --space-card-gap, 14 (dense 7), from the number rule.",
     tokens: [
-      { token: "--space-card", px: 21, rec: "16", source: "Material 3 card", dense: 14, denseRec: "12", denseSource: "M3 list item", today: "14 inset floor" },
-      { token: "--space-card-stack", px: 7, rec: "4", source: "Title to body", dense: 7, denseRec: "4", denseSource: "Title to body, dense", today: "7 gap floor" },
-      { token: "--space-card-gap", px: 14, rec: "8", source: "Material 3 card gap", dense: 7, denseRec: "4", denseSource: "Dense card gap", today: "7 gap floor" },
+      {
+        token: "--space-card",
+        px: 21,
+        rec: "16",
+        source: "Material 3 card",
+        dense: 14,
+        denseRec: "12",
+        denseSource: "M3 list item",
+        today: "14 inset floor",
+      },
+      {
+        token: "--space-card-stack",
+        px: 7,
+        rec: "4",
+        source: "Title to body",
+        dense: 7,
+        denseRec: "4",
+        denseSource: "Title to body, dense",
+        today: "7 gap floor",
+      },
+      {
+        token: "--space-card-gap",
+        px: 14,
+        rec: "8",
+        source: "Material 3 card gap",
+        dense: 7,
+        denseRec: "4",
+        denseSource: "Dense card gap",
+        today: "7 gap floor",
+      },
     ],
   },
   {
     title: "Containers",
     note: "Dialogs, sheets and panels.",
     tokens: [
-      { token: "--space-container", px: 28, rec: "24", source: "Material 3 dialog", dense: 21, denseRec: "16", denseSource: "M3 sheet", today: "14 inset floor" },
-      { token: "--space-container-gap", px: 21, rec: "16", source: "Material 3 dialog", dense: 14, denseRec: "12", denseSource: "Dense dialog gap", today: "7 gap floor" },
+      {
+        token: "--space-container",
+        px: 28,
+        rec: "24",
+        source: "Material 3 dialog",
+        dense: 21,
+        denseRec: "16",
+        denseSource: "M3 sheet",
+        today: "14 inset floor",
+      },
+      {
+        token: "--space-container-gap",
+        px: 21,
+        rec: "16",
+        source: "Material 3 dialog",
+        dense: 14,
+        denseRec: "12",
+        denseSource: "Dense dialog gap",
+        today: "7 gap floor",
+      },
     ],
   },
   {
     title: "Layout",
     note: "The page edge and the gaps between sections.",
     tokens: [
-      { token: "--space-page-x", px: 17, rec: "16", source: "Apple and Material 3 compact", dense: null, denseRec: "", denseSource: "No dense step", today: "—" },
-      { token: "--space-page-x-wide", px: 28, rec: "24", source: "Material 3 medium and expanded", dense: 21, denseRec: "16 to 24", denseSource: "Material 3 medium and expanded", today: "—" },
-      { token: "--space-section", px: 49, rec: "48", source: "Section spacing", dense: 28, denseRec: "24", denseSource: "Section spacing, dense", today: "—" },
+      {
+        token: "--space-page-x",
+        px: 17,
+        rec: "16",
+        source: "Apple and Material 3 compact",
+        dense: null,
+        denseRec: "",
+        denseSource: "No dense step",
+        today: "—",
+      },
+      {
+        token: "--space-page-x-wide",
+        px: 28,
+        rec: "24",
+        source: "Material 3 medium and expanded",
+        dense: 21,
+        denseRec: "16 to 24",
+        denseSource: "Material 3 medium and expanded",
+        today: "—",
+      },
+      {
+        token: "--space-section",
+        px: 49,
+        rec: "48",
+        source: "Section spacing",
+        dense: 28,
+        denseRec: "24",
+        denseSource: "Section spacing, dense",
+        today: "—",
+      },
     ],
   },
 ];
@@ -141,20 +350,70 @@ const tokenRows = groups.map((g) => ({
 
 // The ladder, drawn at real size, sorted strictly by value (default values).
 const ladder = [
-  { name: "Pill gap, icon to label", token: "--space-pill-gap", px: 5, layer: "controls" },
-  { name: "Label to field", token: "--space-label-gap", px: 7, layer: "controls" },
-  { name: "Card stack, title to body", token: "--space-card-stack", px: 7, layer: "cards" },
+  {
+    name: "Pill gap, icon to label",
+    token: "--space-pill-gap",
+    px: 5,
+    layer: "controls",
+  },
+  {
+    name: "Label to field",
+    token: "--space-label-gap",
+    px: 7,
+    layer: "controls",
+  },
+  {
+    name: "Card stack, title to body",
+    token: "--space-card-stack",
+    px: 7,
+    layer: "cards",
+  },
   { name: "Pill padding", token: "--space-pill-x", px: 9, layer: "controls" },
-  { name: "Control gap, icon to label", token: "--space-control-gap", px: 9, layer: "controls" },
-  { name: "Control gap, between targets", token: "--space-control-between", px: 9, layer: "controls" },
+  {
+    name: "Control gap, icon to label",
+    token: "--space-control-gap",
+    px: 9,
+    layer: "controls",
+  },
+  {
+    name: "Control gap, between targets",
+    token: "--space-control-between",
+    px: 9,
+    layer: "controls",
+  },
   { name: "Chip padding", token: "--space-chip-x", px: 12, layer: "controls" },
   { name: "Card gap", token: "--space-card-gap", px: 14, layer: "cards" },
-  { name: "Control padding, button and field", token: "--space-control-x", px: 17, layer: "controls" },
-  { name: "Page edge, phone", token: "--space-page-x", px: 17, layer: "layout" },
+  {
+    name: "Control padding, button and field",
+    token: "--space-control-x",
+    px: 17,
+    layer: "controls",
+  },
+  {
+    name: "Page edge, phone",
+    token: "--space-page-x",
+    px: 17,
+    layer: "layout",
+  },
   { name: "Card padding", token: "--space-card", px: 21, layer: "cards" },
-  { name: "Container gap", token: "--space-container-gap", px: 21, layer: "containers" },
-  { name: "Container padding", token: "--space-container", px: 28, layer: "containers" },
-  { name: "Page edge, wide", token: "--space-page-x-wide", px: 28, layer: "layout" },
+  {
+    name: "Container gap",
+    token: "--space-container-gap",
+    px: 21,
+    layer: "containers",
+  },
+  {
+    name: "Container padding",
+    token: "--space-container",
+    px: 28,
+    layer: "containers",
+  },
+  {
+    name: "Page edge, wide",
+    token: "--space-page-x-wide",
+    px: 28,
+    layer: "layout",
+  },
   { name: "Section", token: "--space-section", px: 49, layer: "layout" },
 ];
 ---
@@ -170,9 +429,10 @@ const ladder = [
     <aside class="status" aria-labelledby="in-progress">
       <strong id="in-progress">Registry 4.45 and later.</strong>
       <span>
-        These tokens were decided on 19 November 2026. <a href="/bundu-floor">The
-        Bundu floor</a> sets the hit-area minimums they start from. Before them,
-        the floors were 49 px touch, 28 px desktop, a 14 px inset and a 7 px gap.
+        These tokens were decided on 19 November 2026.{" "}
+        <a href="/bundu-floor">The Bundu floor</a> sets the hit-area minimums
+        they start from. Before them, the floors were 49 px touch, 28 px
+        desktop, a 14 px inset and a 7 px gap.
       </span>
     </aside>
 
@@ -180,8 +440,8 @@ const ladder = [
       <p class="eyebrow">The number rule</p>
       <h2>Multiples of 3 or 7, or a prime number</h2>
       <p class="prose">
-        Every Mzizi spacing or size value is a multiple of 3, a multiple of 7, or
-        a prime number. Start from the recommended value (WCAG, Apple HIG or
+        Every Mzizi spacing or size value is a multiple of 3, a multiple of 7,
+        or a prime number. Start from the recommended value (WCAG, Apple HIG or
         Material 3) and take the nearest Mzizi number at or above it. A little
         larger is fine; lower never is.
       </p>
@@ -189,23 +449,23 @@ const ladder = [
         <div class="panel">
           <h3>Layers that step on the seven</h3>
           <p>
-            Cards, containers and section spacing use multiples of 7: 7, 14, 21, 28
-            and 49. The phone page edge is 17, a prime, the one layout value the
-            owner set outside the seven.
+            Cards, containers and section spacing use multiples of 7: 7, 14, 21,
+            28 and 49. The phone page edge is 17, a prime, the one layout value
+            the owner set outside the seven.
           </p>
         </div>
         <div class="panel">
           <h3>Controls may sit tighter</h3>
           <p>
-            Controls may use any Mzizi number, so they can sit tighter: 9 between
-            neighbours, 12 for a chip, 17 for a button.
+            Controls may use any Mzizi number, so they can sit tighter: 9
+            between neighbours, 12 for a chip, 17 for a button.
           </p>
         </div>
         <div class="panel">
           <h3>Why 45</h3>
           <p>
-            44 is 4 × 11, so it is not a Mzizi number. The next one up is 45 =
-            3 × 15, which is the touch floor.
+            44 is 4 × 11, so it is not a Mzizi number. The next one up is 45 = 3
+            × 15, which is the touch floor.
           </p>
         </div>
       </div>
@@ -218,15 +478,15 @@ const ladder = [
         Each layer has a default value and a dense value. Both are floors: the
         default is the floor at default density, the dense value is the absolute
         floor, and nothing goes below dense. A screen that has room uses the
-        default; a screen that is full, a table or a list of many items, can step
-        down to dense.
+        default; a screen that is full, a table or a list of many items, can
+        step down to dense.
       </p>
       <p class="prose">
-        Dense controls are drawn smaller but keep the full hit area, 45 px on touch
-        and 24 px on desktop, through the hit-area pseudo-element. The dense tokens
-        are named <code>&lt;token&gt;-dense</code>, for example{" "}
-        <code>--space-card-dense</code>. Control gap between targets has no dense
-        step: it stays at 9.
+        Dense controls are drawn smaller but keep the full hit area, 45 px on
+        touch and 24 px on desktop, through the hit-area pseudo-element. The
+        dense tokens are named <code>&lt;token&gt;-dense</code>, for example{" "}
+        <code>--space-card-dense</code>. Control gap between targets has no
+        dense step: it stays at 9.
       </p>
     </section>
 
@@ -236,20 +496,34 @@ const ladder = [
       <div class="calc panel">
         <div class="calc-row">
           <label for="ref">Recommended value (px)</label>
-          <input id="ref" type="number" min="1" max="10000" step="1" value="44" inputmode="numeric" />
+          <input
+            id="ref"
+            type="number"
+            min="1"
+            max="10000"
+            step="1"
+            value="44"
+            inputmode="numeric"
+          />
         </div>
         <div class="calc-row">
           <label for="layer">Layer</label>
           <select id="layer">
-            <option value="controls" selected>Controls: 3, 7 or prime</option>
+            <option value="controls" selected>
+              Controls: 3, 7 or prime
+            </option>
             <option value="cards">Cards and up: multiple of 7</option>
           </select>
         </div>
         <p class="result-line">
           <span class="muted">Mzizi value</span>
-          <output id="out" class="result">45</output>
+          <output id="out" class="result">
+            45
+          </output>
         </p>
-        <p id="why" class="why" aria-live="polite">44 is 4 × 11. The next Mzizi number up is 45 = 3 × 15.</p>
+        <p id="why" class="why" aria-live="polite">
+          44 is 4 × 11. The next Mzizi number up is 45 = 3 × 15.
+        </p>
       </div>
 
       <h3 class="sub">Worked examples</h3>
@@ -269,17 +543,15 @@ const ladder = [
             </tr>
           </thead>
           <tbody>
-            {
-              examples.map((e) => (
-                <tr>
-                  <td class="num">{e.ref}</td>
-                  <td>{e.layer === "cards" ? "Cards and up" : "Controls"}</td>
-                  <td>{e.what}</td>
-                  <td class="num">{e.value}</td>
-                  <td class="mono">{e.from}</td>
-                </tr>
-              ))
-            }
+            {examples.map((e) => (
+              <tr>
+                <td class="num">{e.ref}</td>
+                <td>{e.layer === "cards" ? "Cards and up" : "Controls"}</td>
+                <td>{e.what}</td>
+                <td class="num">{e.value}</td>
+                <td class="mono">{e.from}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -290,8 +562,8 @@ const ladder = [
       <h2>The layers, nested</h2>
       <p class="prose">
         A dialog built from the values above: a container holding cards that
-        hold controls. Turn on the overlay to see each layer's padding in its own
-        colour.
+        hold controls. Turn on the overlay to see each layer's padding in its
+        own colour.
       </p>
       <label class="toggle">
         <input id="overlay" type="checkbox" />
@@ -303,18 +575,28 @@ const ladder = [
           <span class="tag tl">container 28 · gap 21</span>
           <div class="dialog-head">
             <h3>Choose a data bundle</h3>
-            <p class="muted">Prices in US dollars. Bundles last 30 days and roll over once.</p>
+            <p class="muted">
+              Prices in US dollars. Bundles last 30 days and roll over once.
+            </p>
           </div>
           <div class="cards">
             <article class="card">
               <span class="tag tl">card 21 · stack 7</span>
-              <span class="chip-tag" data-mzizi-layer="chip">Popular</span>
+              <span class="chip-tag" data-mzizi-layer="chip">
+                Popular
+              </span>
               <h4>Daily 1 GB</h4>
               <p class="price">$1.00</p>
-              <p class="muted">For the market day: maps, payments and WhatsApp.</p>
+              <p class="muted">
+                For the market day: maps, payments and WhatsApp.
+              </p>
               <div class="actions">
-                <button type="button" class="btn">Buy</button>
-                <button type="button" class="btn ghost">Details</button>
+                <button type="button" class="btn">
+                  Buy
+                </button>
+                <button type="button" class="btn ghost">
+                  Details
+                </button>
               </div>
             </article>
             <article class="card">
@@ -324,22 +606,30 @@ const ladder = [
               <p class="price">$7.00</p>
               <p class="muted">One bundle for every phone in the household.</p>
               <div class="actions">
-                <button type="button" class="btn">Buy</button>
-                <button type="button" class="btn ghost">Details</button>
+                <button type="button" class="btn">
+                  Buy
+                </button>
+                <button type="button" class="btn ghost">
+                  Details
+                </button>
               </div>
             </article>
           </div>
           <div class="dialog-foot">
-            <button type="button" class="btn ghost">Cancel</button>
-            <button type="button" class="btn">Continue</button>
+            <button type="button" class="btn ghost">
+              Cancel
+            </button>
+            <button type="button" class="btn">
+              Continue
+            </button>
           </div>
         </div>
       </div>
       <p class="prose muted">
-        Buttons are 49 px tall on touch (56 for the large size), with 17 px of side padding and 9 px
-        between the icon and the label. Chips are drawn at 30 px with 12 px of
-        side padding. A chip is a label, not a control, so it has no hit region of
-        its own. Neighbouring controls sit 9 px apart.
+        Buttons are 49 px tall on touch (56 for the large size), with 17 px of
+        side padding and 9 px between the icon and the label. Chips are drawn at
+        30 px with 12 px of side padding. A chip is a label, not a control, so
+        it has no hit region of its own. Neighbouring controls sit 9 px apart.
       </p>
     </section>
 
@@ -351,75 +641,86 @@ const ladder = [
         Colour shows the layer.
       </p>
       <div class="ladder">
-        {
-          ladder.map((r) => (
-            <div class={`rung l-${r.layer}`}>
-              <span class="name">
-                {r.name}{" "}
-                <small>
-                  {r.token} · {r.px} px
-                </small>
-              </span>
-              <span class="bar" style={`width:${r.px}px`} aria-hidden="true" />
-            </div>
-          ))
-        }
+        {ladder.map((r) => (
+          <div class={`rung l-${r.layer}`}>
+            <span class="name">
+              {r.name}{" "}
+              <small>
+                {r.token} · {r.px} px
+              </small>
+            </span>
+            <span class="bar" style={`width:${r.px}px`} aria-hidden="true" />
+          </div>
+        ))}
       </div>
       <div class="legend">
-        <span><i class="sw-controls" /> Controls</span>
-        <span><i class="sw-cards" /> Cards</span>
-        <span><i class="sw-containers" /> Containers</span>
-        <span><i class="sw-layout" /> Layout</span>
+        <span>
+          <i class="sw-controls" /> Controls
+        </span>
+        <span>
+          <i class="sw-cards" /> Cards
+        </span>
+        <span>
+          <i class="sw-containers" /> Containers
+        </span>
+        <span>
+          <i class="sw-layout" /> Layout
+        </span>
       </div>
     </section>
 
     <section id="tokens" class="block">
       <p class="eyebrow">Tokens</p>
       <h2>Every value, and where it comes from</h2>
-      {
-        tokenRows.map((g) => (
-          <div class="token-group">
-            <h3>{g.title}</h3>
-            <p class="muted">{g.note}</p>
-            <div class="scroller table-wrap">
-              <table>
-                <thead>
+      {tokenRows.map((g) => (
+        <div class="token-group">
+          <h3>{g.title}</h3>
+          <p class="muted">{g.note}</p>
+          <div class="scroller table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Token</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Built from</th>
+                  <th scope="col">Recommended</th>
+                  <th scope="col">Dense</th>
+                  <th scope="col">Built from</th>
+                  <th scope="col">Dense recommended</th>
+                  <th scope="col">Before 4.45</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.tokens.map((t) => (
                   <tr>
-                    <th scope="col">Token</th>
-                    <th scope="col">Default</th>
-                    <th scope="col">Built from</th>
-                    <th scope="col">Recommended</th>
-                    <th scope="col">Dense</th>
-                    <th scope="col">Built from</th>
-                    <th scope="col">Dense recommended</th>
-                    <th scope="col">Before 4.45</th>
+                    <td class="mono">{t.token}</td>
+                    <td class="num">{t.px} px</td>
+                    <td class="mono">{t.from}</td>
+                    <td>
+                      {t.rec} · {t.source}
+                    </td>
+                    <td class="num">
+                      {t.dense === null ? "—" : `${t.dense} px`}
+                    </td>
+                    <td class="mono">{t.denseFrom}</td>
+                    <td>
+                      {t.dense === null
+                        ? "—"
+                        : `${t.denseRec} · ${t.denseSource}`}
+                    </td>
+                    <td class="muted">{t.today}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {g.tokens.map((t) => (
-                    <tr>
-                      <td class="mono">{t.token}</td>
-                      <td class="num">{t.px} px</td>
-                      <td class="mono">{t.from}</td>
-                      <td>
-                        {t.rec} · {t.source}
-                      </td>
-                      <td class="num">{t.dense === null ? "—" : `${t.dense} px`}</td>
-                      <td class="mono">{t.denseFrom}</td>
-                      <td>{t.dense === null ? "—" : `${t.denseRec} · ${t.denseSource}`}</td>
-                      <td class="muted">{t.today}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ))
-      }
+        </div>
+      ))}
       <p class="prose muted">
         Both values are floors. The default is the floor at default density, the
-        dense value is the absolute floor, and nothing goes below dense. A component
-        can go larger, never smaller. No brand pack or density layer can lower one.
+        dense value is the absolute floor, and nothing goes below dense. A
+        component can go larger, never smaller. No brand pack or density layer
+        can lower one.
       </p>
     </section>
 
@@ -436,32 +737,38 @@ const ladder = [
           the card stack gap.
         </li>
         <li>
-          <strong>The single 14 px inset floor becomes a floor per layer,</strong>{" "}
+          <strong>
+            The single 14 px inset floor becomes a floor per layer,
+          </strong>{" "}
           each with a dense step: 17 px for buttons and fields (12 dense), 12 px
           for chips (9 dense), 21 px for cards (14 dense), 28 px for containers
           (21 dense).
         </li>
         <li>
           <strong>Control heights round up onto the rule:</strong> the small
-          control, dense control and small input heights 32 → 33 (3 × 11), the large
-          control height 40 → 41 (prime), and <code>--touch-target-sm</code> 40 → 41
-          (prime). 36, 28, 48 and 56 are already valid.
+          control, dense control and small input heights 32 → 33 (3 × 11), the
+          large control height 40 → 41 (prime), and{" "}
+          <code>--touch-target-sm</code> 40 → 41 (prime). 36, 28, 48 and 56 are
+          already valid.
         </li>
         <li>
-          <strong>Status pills and badges use <code>--space-pill-x</code>, 9 px
-          (5 dense),</strong> and <code>--space-pill-gap</code>, 5 px (3 dense).
-          The 14 px inline inset on pills is replaced.
+          <strong>
+            Status pills and badges use <code>--space-pill-x</code>, 9 px (5
+            dense),
+          </strong>{" "}
+          and <code>--space-pill-gap</code>, 5 px (3 dense). The 14 px inline
+          inset on pills is replaced.
         </li>
         <li>
-          <strong>The page edge is 17 px on phones</strong>, a prime the owner chose.
-          It is the one layout value outside the multiples of 7. The wide edge is 28 px
-          on wide
-          screens (21 dense), against the 16 px of Material 3's compact margin
-          and the 16 to 20 px of Apple's layout margins.
+          <strong>The page edge is 17 px on phones</strong>, a prime the owner
+          chose. It is the one layout value outside the multiples of 7. The wide
+          edge is 28 px on wide screens (21 dense), against the 16 px of
+          Material 3's compact margin and the 16 to 20 px of Apple's layout
+          margins.
         </li>
         <li>
-          <strong>Enforcement:</strong> a layer-aware checker ships with the tokens.
-          Each component is checked against its own layer's dense floor.
+          <strong>Enforcement:</strong> a layer-aware checker ships with the
+          tokens. Each component is checked against its own layer's dense floor.
         </li>
         <li>
           <strong>Unchanged:</strong> body text, captions, contrast (7 : 1 body,
@@ -484,7 +791,9 @@ const ladder = [
       return true;
     };
     const isMzizi = (n: number, layer: string): boolean =>
-      layer === "cards" ? n % 7 === 0 : n % 3 === 0 || n % 7 === 0 || isPrime(n);
+      layer === "cards"
+        ? n % 7 === 0
+        : n % 3 === 0 || n % 7 === 0 || isPrime(n);
     const parts = (n: number): string => {
       const out: string[] = [];
       if (n % 3 === 0) out.push(`3 × ${n / 3}`);
@@ -497,7 +806,8 @@ const ladder = [
     const describe = (n: number): string => {
       if (isPrime(n)) return "prime";
       for (let q = 3; q < n; q += 2)
-        if (n % q === 0) return n % 2 === 0 ? `${n / q} × ${q}` : `${q} × ${n / q}`;
+        if (n % q === 0)
+          return n % 2 === 0 ? `${n / q} × ${q}` : `${q} × ${n / q}`;
       return `2 × ${n / 2}`;
     };
 
@@ -524,7 +834,9 @@ const ladder = [
       if (n === r) {
         why.textContent = `${clamped}${r} is already a Mzizi number (${sevens ? `7 × ${r / 7}` : parts(r)}).`;
       } else {
-        const from = sevens ? `${r} is not a multiple of 7` : `${r} is ${describe(r)}`;
+        const from = sevens
+          ? `${r} is not a multiple of 7`
+          : `${r} is ${describe(r)}`;
         const built = sevens ? `7 × ${n / 7}` : parts(n);
         why.textContent = `${clamped}${from}. The next Mzizi number up is ${n} = ${built}.`;
       }
@@ -886,23 +1198,29 @@ const ladder = [
     }
 
     .show .dialog {
-      box-shadow: inset 0 0 0 var(--space-container) color-mix(in srgb, var(--layer-container) 18%, transparent);
+      box-shadow: inset 0 0 0 var(--space-container)
+        color-mix(in srgb, var(--layer-container) 18%, transparent);
     }
 
     .show .card {
-      box-shadow: inset 0 0 0 var(--space-card) color-mix(in srgb, var(--layer-card) 20%, transparent);
+      box-shadow: inset 0 0 0 var(--space-card)
+        color-mix(in srgb, var(--layer-card) 20%, transparent);
     }
 
     .show .btn {
       box-shadow:
-        inset var(--space-control-x) 0 0 0 color-mix(in srgb, var(--layer-control) 45%, transparent),
-        inset calc(-1 * var(--space-control-x)) 0 0 0 color-mix(in srgb, var(--layer-control) 45%, transparent);
+        inset var(--space-control-x) 0 0 0
+          color-mix(in srgb, var(--layer-control) 45%, transparent),
+        inset calc(-1 * var(--space-control-x)) 0 0 0
+          color-mix(in srgb, var(--layer-control) 45%, transparent);
     }
 
     .show .chip-tag {
       box-shadow:
-        inset var(--space-chip-x) 0 0 0 color-mix(in srgb, var(--layer-control) 40%, transparent),
-        inset calc(-1 * var(--space-chip-x)) 0 0 0 color-mix(in srgb, var(--layer-control) 40%, transparent);
+        inset var(--space-chip-x) 0 0 0
+          color-mix(in srgb, var(--layer-control) 40%, transparent),
+        inset calc(-1 * var(--space-chip-x)) 0 0 0
+          color-mix(in srgb, var(--layer-control) 40%, transparent);
     }
 
     .show .cards,

@@ -75,7 +75,9 @@ const CX = W / 2;
 const AMP = 128;
 const TURNS = 1.75;
 
-const ordered = [...nodes, ...rungs].sort((a, b) => a.sort_order - b.sort_order);
+const ordered = [...nodes, ...rungs].sort(
+  (a, b) => a.sort_order - b.sort_order,
+);
 const SPAN = ROW * (ordered.length - 1);
 const H = TOP + SPAN + 56;
 
@@ -146,7 +148,12 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
   </p>
 
   <figure class="helix-figure">
-    <svg class="helix" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="helix-title helix-desc">
+    <svg
+      class="helix"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-labelledby="helix-title helix-desc"
+    >
       <title id="helix-title">The Mzizi DNA double helix</title>
       <desc id="helix-desc">
         Two backbone strands winding around each other. The eight nodes N1 to N8
@@ -163,20 +170,49 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
         {backbones.filter(Boolean).join(" and ")} backbones
       </text>
 
-      {placed.filter((position) => position.entry.type === "rung").map((position) => (
-        <line class="rung-line" x1={position.ax} y1={position.y} x2={position.bx} y2={position.y} />
-      ))}
+      {placed
+        .filter((position) => position.entry.type === "rung")
+        .map((position) => (
+          <line
+            class="rung-line"
+            x1={position.ax}
+            y1={position.y}
+            x2={position.bx}
+            y2={position.y}
+          />
+        ))}
 
       {placed.map((position) => (
         <a href={`#n${position.entry.node_number}`}>
-          <circle class="node-dot" cx={position.x} cy={position.y} r={17} fill={position.colour} />
-          <text class="node-num" x={position.x} y={position.y + 4.5} text-anchor="middle">
+          <circle
+            class="node-dot"
+            cx={position.x}
+            cy={position.y}
+            r={17}
+            fill={position.colour}
+          />
+          <text
+            class="node-num"
+            x={position.x}
+            y={position.y + 4.5}
+            text-anchor="middle"
+          >
             {position.entry.node_number}
           </text>
-          <text class="node-name" x={position.labelX} y={position.y + 1} text-anchor={position.anchor}>
+          <text
+            class="node-name"
+            x={position.labelX}
+            y={position.y + 1}
+            text-anchor={position.anchor}
+          >
             {position.entry.title}
           </text>
-          <text class="node-count" x={position.labelX} y={position.y + 15} text-anchor={position.anchor}>
+          <text
+            class="node-count"
+            x={position.labelX}
+            y={position.y + 15}
+            text-anchor={position.anchor}
+          >
             {position.entry.component_count === 1
               ? "1 component"
               : `${position.entry.component_count} components`}
@@ -185,8 +221,8 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
       ))}
     </svg>
     <figcaption>
-      Coloured by strand. {nodeTotal} components sit across the eight nodes and
-      {" "}{rungTotal} on the rungs — {total} in total. Every circle is a link to
+      Coloured by strand. {nodeTotal} components sit across the eight nodes and{" "}
+      {rungTotal} on the rungs — {total} in total. Every circle is a link to
       what that position holds.
     </figcaption>
   </figure>
@@ -196,9 +232,9 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
   <h2 id="strands">Six strands</h2>
   <div class="prose">
     <p>
-      A strand is a promise about change. It says whether the thing sitting on it
-      is fixed, free to evolve, or yours to replace — which is the first question
-      anyone adopting a design system actually asks.
+      A strand is a promise about change. It says whether the thing sitting on
+      it is fixed, free to evolve, or yours to replace — which is the first
+      question anyone adopting a design system actually asks.
     </p>
   </div>
 
@@ -209,15 +245,22 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
         {strands
           .filter((strand) => strand.backbone === backbone)
           .map((strand) => {
-            const occupants = nodes.filter((node) => node.strand === strand.name);
+            const occupants = nodes.filter(
+              (node) => node.strand === strand.name,
+            );
             return (
-              <li class="strand" style={`--strand: ${strandColour.get(strand.name)}`}>
+              <li
+                class="strand"
+                style={`--strand: ${strandColour.get(strand.name)}`}
+              >
                 <h3>{strand.title}</h3>
                 <p class="covenant">“{strand.covenant}”</p>
                 <p>{strand.description}</p>
                 <p class="count-link">
                   {occupants.length > 0
-                    ? occupants.map((node) => `N${node.node_number} ${node.title}`).join(" · ")
+                    ? occupants
+                        .map((node) => `N${node.node_number} ${node.title}`)
+                        .join(" · ")
                     : "No catalogued node sits on this strand yet."}
                 </p>
               </li>
@@ -239,19 +282,33 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
   </div>
 
   {nodes.map((node) => (
-    <section class="helix-entry" id={`n${node.node_number}`} style={`--strand: ${colourFor(node)}`}>
+    <section
+      class="helix-entry"
+      id={`n${node.node_number}`}
+      style={`--strand: ${colourFor(node)}`}
+    >
       <header>
-        <h3>N{node.node_number} · {node.title}</h3>
-        <Badge variant="outline" size="sm">{node.strand}</Badge>
+        <h3>
+          N{node.node_number} · {node.title}
+        </h3>
+        <Badge variant="outline" size="sm">
+          {node.strand}
+        </Badge>
         <span class="count-link">
-          <a href={`/components#node-${node.node_number}`}>{node.component_count} components</a>
+          <a href={`/components#node-${node.node_number}`}>
+            {node.component_count} components
+          </a>
         </span>
       </header>
       <p class="covenant">“{node.covenant}”</p>
-      <p class="role">{node.role} · owned by the {node.stakeholder.toLowerCase()}.</p>
+      <p class="role">
+        {node.role} · owned by the {node.stakeholder.toLowerCase()}.
+      </p>
       <p class="desc">{node.description}</p>
       <ul class="rules">
-        {node.implementation_rules.map((rule) => <li>{rule}</li>)}
+        {node.implementation_rules.map((rule) => (
+          <li>{rule}</li>
+        ))}
       </ul>
     </section>
   ))}
@@ -261,8 +318,8 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
   <h2 id="rungs">Four rungs</h2>
   <div class="prose">
     <p>
-      A rung is a base pair: it bridges both backbones instead of sitting on one.
-      These are the cross-cutting positions — the parts that watch, repair,
+      A rung is a base pair: it bridges both backbones instead of sitting on
+      one. These are the cross-cutting positions — the parts that watch, repair,
       document and describe everything else.
     </p>
   </div>
@@ -270,21 +327,29 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
   {rungs.map((rung) => (
     <section class="helix-entry" id={`n${rung.node_number}`}>
       <header>
-        <h3>N{rung.node_number} · {rung.title}</h3>
+        <h3>
+          N{rung.node_number} · {rung.title}
+        </h3>
         <Badge variant="outline" size="sm">rung</Badge>
         <span class="count-link">
           {rung.component_count > 0 ? (
-            <a href={`/components#node-${rung.node_number}`}>{rung.component_count} components</a>
+            <a href={`/components#node-${rung.node_number}`}>
+              {rung.component_count} components
+            </a>
           ) : (
             "no components catalogued yet"
           )}
         </span>
       </header>
       <p class="covenant">“{rung.covenant}”</p>
-      <p class="role">{rung.role} · owned by the {rung.stakeholder.toLowerCase()}.</p>
+      <p class="role">
+        {rung.role} · owned by the {rung.stakeholder.toLowerCase()}.
+      </p>
       <p class="desc">{rung.description}</p>
       <ul class="rules">
-        {rung.implementation_rules.map((rule) => <li>{rule}</li>)}
+        {rung.implementation_rules.map((rule) => (
+          <li>{rule}</li>
+        ))}
       </ul>
     </section>
   ))}

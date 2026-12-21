@@ -20,12 +20,16 @@ const href = `https://github.com/mzizi-dev/mzizi/blob/${PROGRAMS_COMMIT}/${progr
   <div class="program-panes">
     <div class="program-pane">
       <p class="program-label">
-        <a href={href}><code>{program.path}</code></a>
+        <a href={href}>
+          <code>{program.path}</code>
+        </a>
       </p>
       <pre><code>{program.source}</code></pre>
     </div>
     <div class="program-pane">
-      <p class="program-label"><code>$ mz run {program.path}</code></p>
+      <p class="program-label">
+        <code>$ mz run {program.path}</code>
+      </p>
       <pre><code>{program.output}</code></pre>
     </div>
   </div>

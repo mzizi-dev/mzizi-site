@@ -30,7 +30,10 @@ import {
 import { hasPreview, previewsGeneratedAt } from "../../lib/previews";
 
 export async function getStaticPaths() {
-  const [{ items }, records] = await Promise.all([getComponents(), getComponentRecords()]);
+  const [{ items }, records] = await Promise.all([
+    getComponents(),
+    getComponentRecords(),
+  ]);
   return items.map((item) => ({
     params: { name: item.name },
     props: { item, record: records.get(item.name)! },
@@ -85,10 +88,24 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
   wide
 >
   <ul class="badges component-badges">
-    {rust && <li><Badge variant="info" size="sm">Rust</Badge></li>}
-    <li><Badge size="sm">{shortType(item.type)}</Badge></li>
-    <li><Badge variant="outline" size="sm">N{item.node} {nodeTitle}</Badge></li>
-    {item.categories.map((category) => <li><Badge variant="outline" size="sm">{category}</Badge></li>)}
+    {rust && (
+      <li>
+        <Badge variant="info" size="sm">Rust</Badge>
+      </li>
+    )}
+    <li>
+      <Badge size="sm">{shortType(item.type)}</Badge>
+    </li>
+    <li>
+      <Badge variant="outline" size="sm">N{item.node} {nodeTitle}</Badge>
+    </li>
+    {item.categories.map((category) => (
+      <li>
+        <Badge variant="outline" size="sm">
+          {category}
+        </Badge>
+      </li>
+    ))}
   </ul>
 
   <div class="detail-grid">
@@ -97,209 +114,222 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
       <dd>{item.title}</dd>
       <dt>Node</dt>
       <dd>
-        <a href={`/architecture#n${item.node}`}>N{item.node} · {nodeTitle}</a>
+        <a href={`/architecture#n${item.node}`}>
+          N{item.node} · {nodeTitle}
+        </a>
         {helixEntry && <span class="muted"> — “{helixEntry.covenant}”</span>}
       </dd>
       <dt>Owner</dt>
-      <dd><code>{item.owner}</code></dd>
+      <dd>
+        <code>{item.owner}</code>
+      </dd>
       <dt>Collection</dt>
-      <dd><code>{item.collection}</code></dd>
+      <dd>
+        <code>{item.collection}</code>
+      </dd>
       <dt>Implementations</dt>
-      <dd>{rust ? "Rust (Mzizi Roots) and React" : "React only — no Rust implementation yet"}</dd>
+      <dd>
+        {rust
+          ? "Rust (Mzizi Roots) and React"
+          : "React only — no Rust implementation yet"}
+      </dd>
       <dt>npm dependencies</dt>
       <dd>
-        {
-          detail.dependencies.length > 0 ? (
-            <ul class="inline-list">
-              {detail.dependencies.map((dep) => (
-                <li>
-                  <code>{dep}</code>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            "none"
-          )
-        }
+        {detail.dependencies.length > 0 ? (
+          <ul class="inline-list">
+            {detail.dependencies.map((dep) => (
+              <li>
+                <code>{dep}</code>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          "none"
+        )}
       </dd>
       <dt>Registry dependencies</dt>
       <dd>
-        {
-          registryDeps.length > 0 ? (
-            <ul class="inline-list">
-              {registryDeps.map((dep) => (
-                <li>
-                  {dep.name ? (
-                    <a href={`/components/${dep.name}`}>
-                      <code>{dep.name}</code>
-                    </a>
-                  ) : (
-                    <code>{dep.url}</code>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            "none"
-          )
-        }
+        {registryDeps.length > 0 ? (
+          <ul class="inline-list">
+            {registryDeps.map((dep) => (
+              <li>
+                {dep.name ? (
+                  <a href={`/components/${dep.name}`}>
+                    <code>{dep.name}</code>
+                  </a>
+                ) : (
+                  <code>{dep.url}</code>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          "none"
+        )}
       </dd>
     </dl>
 
-    {
-      hasPreview(item.name) && (
-        <figure class="detail-preview">
-          <img
-            src={`/previews/${item.name}.jpg`}
-            alt={`${item.name}, its React build rendered in the registry playground`}
-            width="746"
-            height="300"
-            loading="lazy"
-          />
-          <figcaption>
-            A static screenshot of the React build in the registry playground
-            {previewsGeneratedAt && (
-              <>
-                , taken <time datetime={previewsGeneratedAt}>{previewsGeneratedAt}</time>
-              </>
-            )}
-            . Not interactive. See <a href="/playground">the playground</a>.
-          </figcaption>
-        </figure>
-      )
-    }
+    {hasPreview(item.name) && (
+      <figure class="detail-preview">
+        <img
+          src={`/previews/${item.name}.jpg`}
+          alt={`${item.name}, its React build rendered in the registry playground`}
+          width="746"
+          height="300"
+          loading="lazy"
+        />
+        <figcaption>
+          A static screenshot of the React build in the registry playground
+          {previewsGeneratedAt && (
+            <>
+              , taken{" "}
+              <time datetime={previewsGeneratedAt}>{previewsGeneratedAt}</time>
+            </>
+          )}
+          . Not interactive. See <a href="/playground">the playground</a>.
+        </figcaption>
+      </figure>
+    )}
   </div>
 
-  {
-    rust ? (
-      <section class="impl impl-rust" id="rust">
-        <h2>Mzizi Roots: the Rust implementation</h2>
-        <p class="prose">
-          Written against the same contract and token set as the React build,
-          not translated from it. This is the
-          component as Mzizi presents it.
-        </p>
+  {rust ? (
+    <section class="impl impl-rust" id="rust">
+      <h2>Mzizi Roots: the Rust implementation</h2>
+      <p class="prose">
+        Written against the same contract and token set as the React build, not
+        translated from it. This is the component as Mzizi presents it.
+      </p>
 
-        <h3>Installing it</h3>
-        <div class="prose">
-          <p>
-            The API names the crate <code>{rust.crate.name}</code> on{" "}
-            <code>{rust.crate.registry}</code>{rust.crate.git && <>, built from <a href={rust.crate.git}>{repoLabel(rust.crate.git)}</a></>}.{" "}
-            {crate?.state === "published" && (
-              <>
-                It is published, at <code>{crate.version}</code>:
-              </>
-            )}
-            {crate?.state === "absent" && (
-              <>
-                <strong>It is not on crates.io yet</strong>, so there is no{" "}
-                <code>cargo add</code> that works today. Read the source below,
-                or from the API, and build against it.
-              </>
-            )}
-            {crate?.state === "unknown" && (
-              <>Whether it is on crates.io could not be checked when this page was built.</>
-            )}
-          </p>
-          {crate?.state === "published" && (
-            <code class="cmd lead">cargo add {rust.crate.name}</code>
+      <h3>Installing it</h3>
+      <div class="prose">
+        <p>
+          The API names the crate <code>{rust.crate.name}</code> on{" "}
+          <code>{rust.crate.registry}</code>
+          {rust.crate.git && (
+            <>
+              , built from{" "}
+              <a href={rust.crate.git}>{repoLabel(rust.crate.git)}</a>
+            </>
           )}
-          <p>
-            <code>npx shadcn add</code> cannot install a Rust document; it rejects
-            the schema. <code>mz add {item.name} --target rust</code> (in{" "}
-            <code>@nyuchi/mzizi-cli</code> 0.6.0+) records the crate rather than
-            copying files{crate?.state === "published" ? "" : ", and refuses while the crate is unpublished"}.{" "}
-            <a href="/cli#mzizi-add">How to run it →</a>
-          </p>
-        </div>
-        <code class="cmd">curl {rsUrl}</code>
-
-        {rust.files.map((file) => (
-          <figure class="source" data-pagefind-ignore>
-            <figcaption>
-              <code>{file.path}</code>
-              <Badge variant="outline" size="sm">{file.type}</Badge>
-            </figcaption>
-            <pre><code>{file.content}</code></pre>
-          </figure>
-        ))}
-
-        <p class="provenance">
-          <span>
-            Read from <code>{rsUrl}</code> when this page was built,{" "}
-            <time datetime={builtAt}>{builtAt}</time>
-            {crate && crate.state !== "unknown" && (
-              <>; crates.io checked at the same time</>
-            )}
-            .
-          </span>
-          <a href={rsUrl}>Read the JSON</a>
+          .{" "}
+          {crate?.state === "published" && (
+            <>
+              It is published, at <code>{crate.version}</code>:
+            </>
+          )}
+          {crate?.state === "absent" && (
+            <>
+              <strong>It is not on crates.io yet</strong>, so there is no{" "}
+              <code>cargo add</code> that works today. Read the source below, or
+              from the API, and build against it.
+            </>
+          )}
+          {crate?.state === "unknown" && (
+            <>
+              Whether it is on crates.io could not be checked when this page was
+              built.
+            </>
+          )}
         </p>
-      </section>
-    ) : (
-      <section class="impl impl-none" id="rust">
-        <h2>Rust</h2>
-        <p class="prose">
-          <strong>No Rust implementation yet.</strong> <code>{rsUrl}</code>{" "}
-          answers 404: this component ships for React only. Its contract, tokens
-          and variants are in the React build below; a Rust version would be
-          written against those, not translated from the TSX.{" "}
-          <a href="/components#roots">The components that do have one →</a>
+        {crate?.state === "published" && (
+          <code class="cmd lead">cargo add {rust.crate.name}</code>
+        )}
+        <p>
+          <code>npx shadcn add</code> cannot install a Rust document; it rejects
+          the schema. <code>mz add {item.name} --target rust</code> (in{" "}
+          <code>@nyuchi/mzizi-cli</code> 0.6.0+) records the crate rather than
+          copying files
+          {crate?.state === "published"
+            ? ""
+            : ", and refuses while the crate is unpublished"}
+          . <a href="/cli#mzizi-add">How to run it →</a>
         </p>
-      </section>
-    )
-  }
+      </div>
+      <code class="cmd">curl {rsUrl}</code>
+
+      {rust.files.map((file) => (
+        <figure class="source" data-pagefind-ignore>
+          <figcaption>
+            <code>{file.path}</code>
+            <Badge variant="outline" size="sm">
+              {file.type}
+            </Badge>
+          </figcaption>
+          <pre><code>{file.content}</code></pre>
+        </figure>
+      ))}
+
+      <p class="provenance">
+        <span>
+          Read from <code>{rsUrl}</code> when this page was built,{" "}
+          <time datetime={builtAt}>{builtAt}</time>
+          {crate && crate.state !== "unknown" && (
+            <>; crates.io checked at the same time</>
+          )}
+          .
+        </span>
+        <a href={rsUrl}>Read the JSON</a>
+      </p>
+    </section>
+  ) : (
+    <section class="impl impl-none" id="rust">
+      <h2>Rust</h2>
+      <p class="prose">
+        <strong>No Rust implementation yet.</strong> <code>{rsUrl}</code>{" "}
+        answers 404: this component ships for React only. Its contract, tokens
+        and variants are in the React build below; a Rust version would be
+        written against those, not translated from the TSX.{" "}
+        <a href="/components#roots">The components that do have one →</a>
+      </p>
+    </section>
+  )}
 
   <section class="impl impl-react" id="react">
-    <h2>{rust ? "React build" : "React build (the only implementation today)"}</h2>
+    <h2>
+      {rust ? "React build" : "React build (the only implementation today)"}
+    </h2>
     <p class="prose">
-      {
-        rust
-          ? "Secondary: the React (TSX) build keeps working and stays installable, but new work goes to Rust. It is also the benchmark's reference implementation."
-          : "Installable today, and the benchmark's reference implementation. React is deprioritised in Mzizi: it keeps working, but new work goes to Rust."
-      }
+      {rust
+        ? "Secondary: the React (TSX) build keeps working and stays installable, but new work goes to Rust. It is also the benchmark's reference implementation."
+        : "Installable today, and the benchmark's reference implementation. React is deprioritised in Mzizi: it keeps working, but new work goes to Rust."}
     </p>
     <code class="cmd lead">{installCommand(item.name)}</code>
 
-    {
-      docLines.length > 0 && (
-        <dl class="facts doc-lines">
-          {docLines.map((line) => (
-            <>
-              <dt>{line.label || "Note"}</dt>
-              <dd>{line.text}</dd>
-            </>
-          ))}
-        </dl>
-      )
-    }
+    {docLines.length > 0 && (
+      <dl class="facts doc-lines">
+        {docLines.map((line) => (
+          <>
+            <dt>{line.label || "Note"}</dt>
+            <dd>{line.text}</dd>
+          </>
+        ))}
+      </dl>
+    )}
 
-    {
-      detail.files.length === 0 && (
-        <p class="prose muted">
-          This item ships no source file: it is a <code>{item.type}</code>, which
-          shadcn applies as configuration. Its full document is at the link below.
-        </p>
-      )
-    }
+    {detail.files.length === 0 && (
+      <p class="prose muted">
+        This item ships no source file: it is a <code>{item.type}</code>, which
+        shadcn applies as configuration. Its full document is at the link below.
+      </p>
+    )}
 
-    {
-      detail.files.map((file) => (
-        <details class="source" data-pagefind-ignore open={!rust}>
-          <summary>
-            <code>{file.path}</code>
-            {file.target && (
-              <span class="muted">
-                {" "}
-                → <code>{file.target}</code>
-              </span>
-            )}
-            <Badge variant="outline" size="sm">{file.type}</Badge>
-          </summary>
-          <pre><code>{file.content}</code></pre>
-        </details>
-      ))
-    }
+    {detail.files.map((file) => (
+      <details class="source" data-pagefind-ignore open={!rust}>
+        <summary>
+          <code>{file.path}</code>
+          {file.target && (
+            <span class="muted">
+              {" "}
+              → <code>{file.target}</code>
+            </span>
+          )}
+          <Badge variant="outline" size="sm">
+            {file.type}
+          </Badge>
+        </summary>
+        <pre><code>{file.content}</code></pre>
+      </details>
+    ))}
 
     <p class="provenance">
       <span>
@@ -310,5 +340,7 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
     </p>
   </section>
 
-  <p><a href="/components">← All components</a></p>
+  <p>
+    <a href="/components">← All components</a>
+  </p>
 </Site>

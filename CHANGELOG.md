@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — latest stable dependencies and Astro formatter migration (2026-12-21)
+
+- **Changed:** `astro` 7.5.1 to 7.5.2, `marked` 18.4.1 to 18.4.2, `playwright` 1.66.0 to 1.66.1, `vite-plus` 1.10.0 to 1.11.1 and `wrangler` 4.173.1 to 4.176.0. The Vite+ 1.11 Astro formatter migration updates the 21 newly checked files, preserving explicit inline word spacing. No intended changes to page content, URLs or agent-facing files.
+
 ### Changed — dependency group update (2026-12-21, #186)
 
 - **Changed:** `astro` 7.4.14 to 7.5.1, `@astrojs/react` 7.1.9 to 7.1.10, `marked` 18.4.0 to 18.4.1, `playwright` 1.65.2 to 1.66.0, `vite-plus` 1.9.0 to 1.10.0 and `wrangler` 4.171.0 to 4.173.1. All minor or patch. No page, URL or agent-facing file changes.

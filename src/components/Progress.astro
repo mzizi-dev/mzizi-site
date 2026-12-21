@@ -22,7 +22,13 @@ import {
  * and its sources are in src/lib/progress.ts.
  */
 
-const columns: { id: string; badge: string; title: string; lede: string; items: Item[] }[] = [
+const columns: {
+  id: string;
+  badge: string;
+  title: string;
+  lede: string;
+  items: Item[];
+}[] = [
   {
     id: "on-main",
     badge: "Shipped",
@@ -51,36 +57,37 @@ const columns: { id: string; badge: string; title: string; lede: string; items: 
   <p class="provenance">
     <span>
       Where Mzizi stands on {PROGRESS_DATE}, read from{" "}
-      <a href={LANG}><code>mzizi-dev/mzizi</code></a>: its <code>main</code> and{" "}
-      <code>staging</code> branches and its open pull requests.
+      <a href={LANG}>
+        <code>mzizi-dev/mzizi</code>
+      </a>
+      : its <code>main</code> and <code>staging</code> branches and its open
+      pull requests.
     </span>
   </p>
   <ul class="grid-3 progress-cols">
-    {
-      columns.map((c) => (
-        <li id={c.id}>
-          <Card padding="sm" className="h-full flow">
-            <Badge variant={c.id === "on-main" ? "default" : "outline"} size="sm">
-              {c.badge}
-            </Badge>
-            <h3>{c.title}</h3>
-            <p class="state">{c.lede}</p>
-            <ul>
-              {c.items.map((item) => (
-                <li>
-                  {item.text}
-                  {item.links?.map((l) => (
-                    <>
-                      {" "}
-                      <a href={l.href}>{l.label}</a>
-                    </>
-                  ))}
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </li>
-      ))
-    }
+    {columns.map((c) => (
+      <li id={c.id}>
+        <Card padding="sm" className="h-full flow">
+          <Badge variant={c.id === "on-main" ? "default" : "outline"} size="sm">
+            {c.badge}
+          </Badge>
+          <h3>{c.title}</h3>
+          <p class="state">{c.lede}</p>
+          <ul>
+            {c.items.map((item) => (
+              <li>
+                {item.text}
+                {item.links?.map((l) => (
+                  <>
+                    {" "}
+                    <a href={l.href}>{l.label}</a>
+                  </>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </li>
+    ))}
   </ul>
 </div>

@@ -11,90 +11,253 @@
 import Site from "../layouts/Site.astro";
 
 type Cell = { v: string; n?: string; s?: "enf" | "rec" | "none"; l: string };
-type Row = { name: string; mz: Cell; wcag: Cell; apple: Cell; m3: Cell; anth: Cell };
+type Row = {
+  name: string;
+  mz: Cell;
+  wcag: Cell;
+  apple: Cell;
+  m3: Cell;
+  anth: Cell;
+};
 
 const rows: Row[] = [
   {
     name: "Touch target",
-    mz: { v: "45 × 45 px", n: "Coarse pointer, or any window under 64rem. 3 × 15, the nearest Mzizi number at or above 44. Was 49 until 19 Nov.", s: "enf", l: "Enforced" },
-    wcag: { v: "44 × 44 px", n: "2.5.5 Target Size (Enhanced)", l: "AAA criterion" },
-    apple: { v: "44 × 44 pt", n: "Minimum hit target for controls", s: "rec", l: "Recommended" },
-    m3: { v: "48 × 48 dp", n: "About 9 mm physical, on most platforms", s: "rec", l: "Recommended" },
-    anth: { v: "—", n: "A visual identity, not a UI system", s: "none", l: "Not set" },
+    mz: {
+      v: "45 × 45 px",
+      n: "Coarse pointer, or any window under 64rem. 3 × 15, the nearest Mzizi number at or above 44. Was 49 until 19 Nov.",
+      s: "enf",
+      l: "Enforced",
+    },
+    wcag: {
+      v: "44 × 44 px",
+      n: "2.5.5 Target Size (Enhanced)",
+      l: "AAA criterion",
+    },
+    apple: {
+      v: "44 × 44 pt",
+      n: "Minimum hit target for controls",
+      s: "rec",
+      l: "Recommended",
+    },
+    m3: {
+      v: "48 × 48 dp",
+      n: "About 9 mm physical, on most platforms",
+      s: "rec",
+      l: "Recommended",
+    },
+    anth: {
+      v: "—",
+      n: "A visual identity, not a UI system",
+      s: "none",
+      l: "Not set",
+    },
   },
   {
     name: "Fine-pointer target",
-    mz: { v: "24 × 24 px", n: "Desktop: fine pointer with hover, 64rem and up. Was 28.", s: "enf", l: "Enforced" },
-    wcag: { v: "24 × 24 px", n: "2.5.8 Target Size (Minimum), or enough spacing", l: "AA criterion" },
-    apple: { v: "28 × 28 pt", n: "The macOS default control size", l: "Convention" },
-    m3: { v: "—", n: "48 dp applies on all platforms", s: "none", l: "Not separate" },
+    mz: {
+      v: "24 × 24 px",
+      n: "Desktop: fine pointer with hover, 64rem and up. Was 28.",
+      s: "enf",
+      l: "Enforced",
+    },
+    wcag: {
+      v: "24 × 24 px",
+      n: "2.5.8 Target Size (Minimum), or enough spacing",
+      l: "AA criterion",
+    },
+    apple: {
+      v: "28 × 28 pt",
+      n: "The macOS default control size",
+      l: "Convention",
+    },
+    m3: {
+      v: "—",
+      n: "48 dp applies on all platforms",
+      s: "none",
+      l: "Not separate",
+    },
     anth: { v: "—", s: "none", l: "Not set" },
   },
   {
     name: "Body text",
-    mz: { v: "17 px touch · 15 px desktop", n: "Captions and secondary labels 14 px minimum", s: "enf", l: "Enforced" },
-    wcag: { v: "—", n: "No size; 1.4.4 requires text to resize to 200%", s: "none", l: "No minimum" },
-    apple: { v: "17 pt body", n: "Default Dynamic Type size; captions 12 and 11 pt", l: "Default" },
-    m3: { v: "16 sp / 14 sp", n: "Body Large and Body Medium", l: "Type scale" },
-    anth: { v: "Lora body", n: "Poppins for headings at 24 pt and up", l: "Face only" },
+    mz: {
+      v: "17 px touch · 15 px desktop",
+      n: "Captions and secondary labels 14 px minimum",
+      s: "enf",
+      l: "Enforced",
+    },
+    wcag: {
+      v: "—",
+      n: "No size; 1.4.4 requires text to resize to 200%",
+      s: "none",
+      l: "No minimum",
+    },
+    apple: {
+      v: "17 pt body",
+      n: "Default Dynamic Type size; captions 12 and 11 pt",
+      l: "Default",
+    },
+    m3: {
+      v: "16 sp / 14 sp",
+      n: "Body Large and Body Medium",
+      l: "Type scale",
+    },
+    anth: {
+      v: "Lora body",
+      n: "Poppins for headings at 24 pt and up",
+      l: "Face only",
+    },
   },
   {
     name: "Body text contrast",
-    mz: { v: "7 : 1", n: "Plus APCA. Non-body text 4.5 : 1.", s: "enf", l: "Enforced" },
-    wcag: { v: "4.5 : 1 · 7 : 1", n: "1.4.3 at AA; 1.4.6 at AAA", l: "AA / AAA" },
-    apple: { v: "4.5 : 1", n: "For custom colours; system colours adapt", s: "rec", l: "Recommended" },
+    mz: {
+      v: "7 : 1",
+      n: "Plus APCA. Non-body text 4.5 : 1.",
+      s: "enf",
+      l: "Enforced",
+    },
+    wcag: {
+      v: "4.5 : 1 · 7 : 1",
+      n: "1.4.3 at AA; 1.4.6 at AAA",
+      l: "AA / AAA",
+    },
+    apple: {
+      v: "4.5 : 1",
+      n: "For custom colours; system colours adapt",
+      s: "rec",
+      l: "Recommended",
+    },
     m3: { v: "4.5 : 1", n: "3 : 1 for large text", s: "rec", l: "Recommended" },
-    anth: { v: "17.5 : 1", n: "Dark #141413 on Light #faf9f5, measured", s: "none", l: "Not a rule" },
+    anth: {
+      v: "17.5 : 1",
+      n: "Dark #141413 on Light #faf9f5, measured",
+      s: "none",
+      l: "Not a rule",
+    },
   },
   {
     name: "UI parts contrast",
-    mz: { v: "3 : 1", n: "Borders, icons, focus, control states", s: "enf", l: "Enforced" },
+    mz: {
+      v: "3 : 1",
+      n: "Borders, icons, focus, control states",
+      s: "enf",
+      l: "Enforced",
+    },
     wcag: { v: "3 : 1", n: "1.4.11 Non-text Contrast", l: "AA criterion" },
-    apple: { v: "—", n: "Covered by system materials and Increase Contrast", l: "Implicit" },
-    m3: { v: "3 : 1", n: "Icons and component boundaries", s: "rec", l: "Recommended" },
+    apple: {
+      v: "—",
+      n: "Covered by system materials and Increase Contrast",
+      l: "Implicit",
+    },
+    m3: {
+      v: "3 : 1",
+      n: "Icons and component boundaries",
+      s: "rec",
+      l: "Recommended",
+    },
     anth: { v: "—", s: "none", l: "Not set" },
   },
   {
     name: "Line height",
-    mz: { v: "1.5 body", n: "The default, not just a tolerated override", s: "enf", l: "Enforced" },
-    wcag: { v: "1.5", n: "1.4.12: content must survive a user setting of 1.5", l: "AA criterion" },
+    mz: {
+      v: "1.5 body",
+      n: "The default, not just a tolerated override",
+      s: "enf",
+      l: "Enforced",
+    },
+    wcag: {
+      v: "1.5",
+      n: "1.4.12: content must survive a user setting of 1.5",
+      l: "AA criterion",
+    },
     apple: { v: "≈ 1.29", n: "Body 17 pt on 22 pt leading", l: "Default" },
     m3: { v: "1.5", n: "Body Large 16 sp on 24 sp", l: "Type scale" },
     anth: { v: "—", s: "none", l: "Not set" },
   },
   {
     name: "Spacing",
-    mz: { v: "Layered, each with a default and a dense floor", n: "Controls 17 padding (12 dense), 9 gap (7 dense) · Chips 12 (9) · Pills 9 (5) · Cards 21 (14) · Containers 28 (21) · Page edge 17 on phones, 28 wide · Sections 49 (28). Both values are floors; nothing goes below dense.", s: "enf", l: "Enforced" },
+    mz: {
+      v: "Layered, each with a default and a dense floor",
+      n: "Controls 17 padding (12 dense), 9 gap (7 dense) · Chips 12 (9) · Pills 9 (5) · Cards 21 (14) · Containers 28 (21) · Page edge 17 on phones, 28 wide · Sections 49 (28). Both values are floors; nothing goes below dense.",
+      s: "enf",
+      l: "Enforced",
+    },
     wcag: { v: "—", n: "Only through 2.5.8 spacing and 1.4.12", l: "Indirect" },
-    apple: { v: "Layout margins", n: "Safe areas and standard margins, no fixed grid", l: "Guidance" },
+    apple: {
+      v: "Layout margins",
+      n: "Safe areas and standard margins, no fixed grid",
+      l: "Guidance",
+    },
     m3: { v: "8 dp grid", n: "4 dp for small elements", l: "Grid" },
     anth: { v: "—", s: "none", l: "Not set" },
   },
   {
     name: "Focus",
-    mz: { v: "2 px ring, 2 px offset", n: "Full keyboard support through Radix primitives", s: "enf", l: "Enforced" },
-    wcag: { v: "Visible", n: "2.4.7 (AA); 2.4.13 Focus Appearance (AAA)", l: "AA / AAA" },
-    apple: { v: "System", n: "Platform focus rings and Full Keyboard Access", l: "Built in" },
-    m3: { v: "Focus state", n: "State layer and focus indicator per component", l: "Built in" },
+    mz: {
+      v: "2 px ring, 2 px offset",
+      n: "Full keyboard support through Radix primitives",
+      s: "enf",
+      l: "Enforced",
+    },
+    wcag: {
+      v: "Visible",
+      n: "2.4.7 (AA); 2.4.13 Focus Appearance (AAA)",
+      l: "AA / AAA",
+    },
+    apple: {
+      v: "System",
+      n: "Platform focus rings and Full Keyboard Access",
+      l: "Built in",
+    },
+    m3: {
+      v: "Focus state",
+      n: "State layer and focus indicator per component",
+      l: "Built in",
+    },
     anth: { v: "—", s: "none", l: "Not set" },
   },
   {
     name: "Who can lower it",
-    mz: { v: "No one", n: "No brand pack, density layer, component or app. One documented opt-out: data-mzizi-sizes=\"legacy\".", l: "Locked" },
-    wcag: { v: "Conformance", n: "A page either meets the level or it does not", l: "Audit" },
+    mz: {
+      v: "No one",
+      n: 'No brand pack, density layer, component or app. One documented opt-out: data-mzizi-sizes="legacy".',
+      l: "Locked",
+    },
+    wcag: {
+      v: "Conformance",
+      n: "A page either meets the level or it does not",
+      l: "Audit",
+    },
     apple: { v: "Each app", n: "Guidelines plus App Review", l: "Advisory" },
-    m3: { v: "Each app", n: "Guidelines plus Accessibility Scanner", l: "Advisory" },
+    m3: {
+      v: "Each app",
+      n: "Guidelines plus Accessibility Scanner",
+      l: "Advisory",
+    },
     anth: { v: "—", s: "none", l: "Not set" },
   },
 ];
 
 // The to-scale drawing: each target at its true size in CSS pixels.
 const targets = [
-  { px: 24, label: "24", name: "Mzizi desktop · WCAG AA", old: false, mz: true },
+  {
+    px: 24,
+    label: "24",
+    name: "Mzizi desktop · WCAG AA",
+    old: false,
+    mz: true,
+  },
   { px: 44, label: "44", name: "WCAG AAA · Apple", old: false, mz: false },
   { px: 45, label: "45", name: "Mzizi touch (3 × 15)", old: false, mz: true },
   { px: 48, label: "48", name: "Material 3", old: false, mz: false },
-  { px: 49, label: "49", name: "Old Mzizi floor, until 19 Nov", old: true, mz: false },
+  {
+    px: 49,
+    label: "49",
+    name: "Old Mzizi floor, until 19 Nov",
+    old: true,
+    mz: false,
+  },
 ];
 
 // Anthropic's accents against the brand's own backgrounds. Measured with the
@@ -155,11 +318,31 @@ const systems = [
 ];
 
 const sources = [
-  { href: "https://www.w3.org/TR/WCAG22/", label: "WCAG 2.2", note: "Criteria 1.4.3, 1.4.6, 1.4.11, 1.4.12, 2.4.7, 2.4.13, 2.5.5 and 2.5.8." },
-  { href: "https://developer.apple.com/design/human-interface-guidelines", label: "Apple Human Interface Guidelines", note: "" },
-  { href: "https://developer.apple.com/documentation/technologyoverviews/liquid-glass", label: "Apple Liquid Glass", note: "" },
-  { href: "https://m3.material.io/foundations/designing/structure", label: "Material 3 · touch targets", note: "" },
-  { href: "https://design.google/library/expressive-material-design-google-research", label: "Material 3 Expressive research", note: "" },
+  {
+    href: "https://www.w3.org/TR/WCAG22/",
+    label: "WCAG 2.2",
+    note: "Criteria 1.4.3, 1.4.6, 1.4.11, 1.4.12, 2.4.7, 2.4.13, 2.5.5 and 2.5.8.",
+  },
+  {
+    href: "https://developer.apple.com/design/human-interface-guidelines",
+    label: "Apple Human Interface Guidelines",
+    note: "",
+  },
+  {
+    href: "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+    label: "Apple Liquid Glass",
+    note: "",
+  },
+  {
+    href: "https://m3.material.io/foundations/designing/structure",
+    label: "Material 3 · touch targets",
+    note: "",
+  },
+  {
+    href: "https://design.google/library/expressive-material-design-google-research",
+    label: "Material 3 Expressive research",
+    note: "",
+  },
 ];
 ---
 
@@ -201,7 +384,9 @@ const sources = [
           <thead>
             <tr>
               <th scope="col">Requirement</th>
-              <th scope="col" class="mz">Mzizi · Bundu floor</th>
+              <th scope="col" class="mz">
+                Mzizi · Bundu floor
+              </th>
               <th scope="col">WCAG 2.2</th>
               <th scope="col">Apple HIG</th>
               <th scope="col">Material 3</th>
@@ -209,20 +394,20 @@ const sources = [
             </tr>
           </thead>
           <tbody>
-            {
-              rows.map((row) => (
-                <tr>
-                  <th scope="row">{row.name}</th>
-                  {[row.mz, row.wcag, row.apple, row.m3, row.anth].map((cell, i) => (
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                {[row.mz, row.wcag, row.apple, row.m3, row.anth].map(
+                  (cell, i) => (
                     <td class={i === 0 ? "mz" : undefined}>
                       <span class="v">{cell.v}</span>
                       {cell.n && <span class="n">{cell.n}</span>}
                       <span class={`chip ${cell.s ?? "plain"}`}>{cell.l}</span>
                     </td>
-                  ))}
-                </tr>
-              ))
-            }
+                  ),
+                )}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -232,24 +417,26 @@ const sources = [
       <p class="eyebrow">02 · To scale</p>
       <h2>What a fingertip gets</h2>
       <p class="prose">
-        Drawn at 1 CSS pixel per pixel. Mzizi's touch floor is 1 px above
-        WCAG AAA and Apple's 44, and Material asks for 3 px more than Mzizi. The
+        Drawn at 1 CSS pixel per pixel. Mzizi's touch floor is 1 px above WCAG
+        AAA and Apple's 44, and Material asks for 3 px more than Mzizi. The
         dashed box is the old 49 px floor.
       </p>
-      <div class="scale" role="img" aria-label="Target sizes drawn to scale: 24, 44, 45, 48 and 49 pixels square.">
+      <div
+        class="scale"
+        role="img"
+        aria-label="Target sizes drawn to scale: 24, 44, 45, 48 and 49 pixels square."
+      >
         <div class="targets">
-          {
-            targets.map((t) => (
-              <div class="t">
-                <div
-                  class={`box ${t.mz ? "mz" : ""} ${t.old ? "old" : ""}`}
-                  style={`width:${t.px}px;height:${t.px}px`}
-                />
-                <span class="lbl">{t.label}</span>
-                <span class="src">{t.name}</span>
-              </div>
-            ))
-          }
+          {targets.map((t) => (
+            <div class="t">
+              <div
+                class={`box ${t.mz ? "mz" : ""} ${t.old ? "old" : ""}`}
+                style={`width:${t.px}px;height:${t.px}px`}
+              />
+              <span class="lbl">{t.label}</span>
+              <span class="src">{t.name}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -267,34 +454,32 @@ const sources = [
         : 1 on Dark, clears it.
       </p>
       <div class="swatches">
-        {
-          accents.map((a) => (
-            <div class="sw">
-              <div class="pair" aria-hidden="true">
-                <div style={`background:${LIGHT}`}>
-                  <span class="fill" style={`background:${a.hex}`}></span>
-                </div>
-                <div style={`background:${DARK}`}>
-                  <span class="fill" style={`background:${a.hex}`}></span>
-                </div>
+        {accents.map((a) => (
+          <div class="sw">
+            <div class="pair" aria-hidden="true">
+              <div style={`background:${LIGHT}`}>
+                <span class="fill" style={`background:${a.hex}`}></span>
               </div>
-              <div class="meta">
-                <div class="row">
-                  <span>{a.name}</span>
-                  <span class="mono">{a.hex}</span>
-                </div>
-                <div class="row">
-                  <span>on Light</span>
-                  <span class="mono">{a.onLight} : 1</span>
-                </div>
-                <div class="row">
-                  <span>on Dark</span>
-                  <span class="mono">{a.onDark} : 1</span>
-                </div>
+              <div style={`background:${DARK}`}>
+                <span class="fill" style={`background:${a.hex}`}></span>
               </div>
             </div>
-          ))
-        }
+            <div class="meta">
+              <div class="row">
+                <span>{a.name}</span>
+                <span class="mono">{a.hex}</span>
+              </div>
+              <div class="row">
+                <span>on Light</span>
+                <span class="mono">{a.onLight} : 1</span>
+              </div>
+              <div class="row">
+                <span>on Dark</span>
+                <span class="mono">{a.onDark} : 1</span>
+              </div>
+            </div>
+          </div>
+        ))}
         <div class="sw">
           <div class="pair">
             <div style={`background:${LIGHT};color:${DARK}`}>Text</div>
@@ -322,19 +507,17 @@ const sources = [
       <p class="eyebrow">04 · Principles</p>
       <h2>What each system believes</h2>
       <div class="systems">
-        {
-          systems.map((s) => (
-            <article class={`card ${s.mz ? "mz" : ""}`}>
-              <p class="who">{s.who}</p>
-              <h3>{s.title}</h3>
-              <ul>
-                {s.body.map((line) => (
-                  <li>{line}</li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
+        {systems.map((s) => (
+          <article class={`card ${s.mz ? "mz" : ""}`}>
+            <p class="who">{s.who}</p>
+            <h3>{s.title}</h3>
+            <ul>
+              {s.body.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -345,25 +528,57 @@ const sources = [
         <article class="card mz">
           <h3>Ahead of the field</h3>
           <ul>
-            <li>7 : 1 body contrast is WCAG AAA. Apple and Material ask for 4.5 : 1.</li>
-            <li>Enforced, not advised. A build fails below the floor; elsewhere a review might catch it.</li>
-            <li>Layered spacing floors. Controls, chips, pills, cards, containers and page layout each have a default and a dense minimum. No other system here sets spacing minimums at all.</li>
-            <li>1.5 leading by default. WCAG only requires that content survive it.</li>
+            <li>
+              7 : 1 body contrast is WCAG AAA. Apple and Material ask for 4.5 :
+              1.
+            </li>
+            <li>
+              Enforced, not advised. A build fails below the floor; elsewhere a
+              review might catch it.
+            </li>
+            <li>
+              Layered spacing floors. Controls, chips, pills, cards, containers
+              and page layout each have a default and a dense minimum. No other
+              system here sets spacing minimums at all.
+            </li>
+            <li>
+              1.5 leading by default. WCAG only requires that content survive
+              it.
+            </li>
           </ul>
         </article>
         <article class="card">
           <h3>Now in line</h3>
           <ul>
-            <li>45 px touch and 24 px desktop meet WCAG 2.5.5 and 2.5.8 and Apple's 44 pt. 45 is 1 px above 44, the smallest Mzizi number that still clears it.</li>
-            <li>Material's 48 dp stays 3 px larger. An Android-only product can still choose 48.</li>
-            <li>The old 49 px was above every standard and cost 5 px of every row on small phones.</li>
+            <li>
+              45 px touch and 24 px desktop meet WCAG 2.5.5 and 2.5.8 and
+              Apple's 44 pt. 45 is 1 px above 44, the smallest Mzizi number that
+              still clears it.
+            </li>
+            <li>
+              Material's 48 dp stays 3 px larger. An Android-only product can
+              still choose 48.
+            </li>
+            <li>
+              The old 49 px was above every standard and cost 5 px of every row
+              on small phones.
+            </li>
           </ul>
         </article>
         <article class="card">
           <h3>Worth watching</h3>
           <ul>
-            <li>Text scaling. Apple's Dynamic Type and Android font scaling grow text with the user's setting. Mzizi's px floors must use rem or respect the OS text scale.</li>
-            <li>A 3, 7 and prime rhythm. Material and most tools count in 4 and 8. Each Mzizi value is the nearest number at or above theirs: 9 for 8, 17 for 16, 21 for 16 on cards, 28 for 24. Designers coming from Figma kits will notice.</li>
+            <li>
+              Text scaling. Apple's Dynamic Type and Android font scaling grow
+              text with the user's setting. Mzizi's px floors must use rem or
+              respect the OS text scale.
+            </li>
+            <li>
+              A 3, 7 and prime rhythm. Material and most tools count in 4 and 8.
+              Each Mzizi value is the nearest number at or above theirs: 9 for
+              8, 17 for 16, 21 for 16 on cards, 28 for 24. Designers coming from
+              Figma kits will notice.
+            </li>
           </ul>
         </article>
       </div>
@@ -407,14 +622,12 @@ const sources = [
           Mzizi: the floors the registry serves, and the owner's ruling of 19
           November 2026.
         </li>
-        {
-          sources.map((s) => (
-            <li>
-              <a href={s.href}>{s.label}</a>
-              {s.note && <> · {s.note}</>}
-            </li>
-          ))
-        }
+        {sources.map((s) => (
+          <li>
+            <a href={s.href}>{s.label}</a>
+            {s.note && <> · {s.note}</>}
+          </li>
+        ))}
         <li>
           Contrast ratios: computed with the WCAG 2 relative-luminance formula
           against the Light and Dark backgrounds of the Anthropic brand.
@@ -425,7 +638,8 @@ const sources = [
         </li>
       </ul>
       <p class="prose muted">
-        The spacing values that follow from this floor are on <a href="/spacing">/spacing</a>.
+        The spacing values that follow from this floor are on{" "}
+        <a href="/spacing">/spacing</a>.
       </p>
     </section>
   </div>

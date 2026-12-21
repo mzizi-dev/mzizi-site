@@ -23,14 +23,14 @@
     "@tailwindcss/vite": ">=4.3.5",
     "@types/react": ">=19.3.3",
     "@types/react-dom": ">=19.3.0",
-    "astro": ">=7.5.1",
-    "marked": ">=18.4.1",
+    "astro": ">=7.5.2",
+    "marked": ">=18.4.2",
     "pagefind": ">=1.6.0",
-    "playwright": ">=1.66.0",
+    "playwright": ">=1.66.1",
     "tailwindcss": ">=4.3.5",
     "typescript": ">=6.0.3 <7",
-    "vite-plus": ">=1.10.0",
-    "wrangler": ">=4.173.1"
+    "vite-plus": ">=1.11.1",
+    "wrangler": ">=4.176.0"
   },
   "dependencies": {
     "@astrojs/react": ">=7.1.10",

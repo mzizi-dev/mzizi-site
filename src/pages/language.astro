@@ -5,7 +5,12 @@ import Site from "../layouts/Site.astro";
 import Progress from "../components/Progress.astro";
 import ProgramRun from "../components/ProgramRun.astro";
 import { numbersProgram, recordsProgram } from "../lib/programs";
-import { decisions, DECISIONS_FIRST_HREF, DECISIONS_HREF, M1_ISSUE } from "../lib/progress";
+import {
+  decisions,
+  DECISIONS_FIRST_HREF,
+  DECISIONS_HREF,
+  M1_ISSUE,
+} from "../lib/progress";
 
 /**
  * The language page. Sourced from `mzizi-dev/mzizi/CHARTER.md` v0.4 (§3
@@ -17,7 +22,8 @@ import { decisions, DECISIONS_FIRST_HREF, DECISIONS_HREF, M1_ISSUE } from "../li
  * open, this page says so rather than rounding it up.
  */
 
-const TRACKER = "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
+const TRACKER =
+  "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
 const CHARTER = "https://github.com/mzizi-dev/mzizi/blob/main/CHARTER.md";
 // The language commit this page links: the tag v0.12.0 (9766929). The figures and
 // captured output were measured at MEASURED_COMMIT, 2b36c8f, a commit the language
@@ -38,19 +44,76 @@ const buildOutput =
 // "Against the languages" table still describes the program slice as an open
 // pull request, and the rows are the ones it keeps current.
 const tracker = [
-  { area: "Expressions, variables, functions, loops", mark: "✅", mzizi: "in a program: int, float, bool and text expressions, let and var, functions and recursion, else when, match, for each over a range, while (C1–C4)" },
-  { area: "Error handling", mark: "✅", mzizi: "in a program: result(T, E), return error(e), prefix try and a match on a result (C9); no conversion between error types" },
-  { area: "Modules and imports", mark: "❌", mzizi: "one declaration per file" },
+  {
+    area: "Expressions, variables, functions, loops",
+    mark: "✅",
+    mzizi:
+      "in a program: int, float, bool and text expressions, let and var, functions and recursion, else when, match, for each over a range, while (C1–C4)",
+  },
+  {
+    area: "Error handling",
+    mark: "✅",
+    mzizi:
+      "in a program: result(T, E), return error(e), prefix try and a match on a result (C9); no conversion between error types",
+  },
+  {
+    area: "Modules and imports",
+    mark: "❌",
+    mzizi: "one declaration per file",
+  },
   { area: "Standard library", mark: "❌", mzizi: "none" },
-  { area: "Numbers", mark: "✅", mzizi: "int (overflow traps) and float (IEEE 754), with the numeric methods; no decimal (C5)" },
-  { area: "Text operations", mark: "✅", mzizi: "in a program: length, contains, starts_with, ends_with, trim, to_upper, to_lower, replace, repeat, indexing, slice, find, split, chars and parsing (C6, complete on main at v0.8.0); no regular expressions or padding (P2)" },
-  { area: "Collections", mark: "✅", mzizi: "in a program: list, map and set with methods, folds, and indexing that returns an option; no tuples, by design (C7)" },
-  { area: "User types", mark: "✅", mzizi: "in a program: records with fields, methods, with and always contracts (C8); enums with columns; no traits or generics (P12)" },
-  { area: "Compiles to something that runs", mark: "🟡", mzizi: "a service lowers to a local Rust + axum package, which CI compiles, tests and serves; a program lowers to a Rust package with no dependencies, which mz run builds and runs; no component lowers (P3, P4)" },
-  { area: "Build targets", mark: "🟡", mzizi: "native only: a service binds 127.0.0.1 unless HOST names another address, and a program builds with Cargo; no Workers (wasm32) target and no container image. Workers, containers and bare metal are decided, with RFC-0016 a design draft, and wait for the Phase 0 gate (P11)" },
-  { area: "Rust interop, package manager, editor support, concurrency", mark: "❌", mzizi: "none yet" },
-  { area: "Diagnostics built for agents", mark: "✅", mzizi: "mz check --agent, mz fix" },
-  { area: "Contracts on everything", mark: "✅ 🟡", mzizi: "components ✅; services 🟡, run in process by mz contract, ensure tested over generated requests, not proven" },
+  {
+    area: "Numbers",
+    mark: "✅",
+    mzizi:
+      "int (overflow traps) and float (IEEE 754), with the numeric methods; no decimal (C5)",
+  },
+  {
+    area: "Text operations",
+    mark: "✅",
+    mzizi:
+      "in a program: length, contains, starts_with, ends_with, trim, to_upper, to_lower, replace, repeat, indexing, slice, find, split, chars and parsing (C6, complete on main at v0.8.0); no regular expressions or padding (P2)",
+  },
+  {
+    area: "Collections",
+    mark: "✅",
+    mzizi:
+      "in a program: list, map and set with methods, folds, and indexing that returns an option; no tuples, by design (C7)",
+  },
+  {
+    area: "User types",
+    mark: "✅",
+    mzizi:
+      "in a program: records with fields, methods, with and always contracts (C8); enums with columns; no traits or generics (P12)",
+  },
+  {
+    area: "Compiles to something that runs",
+    mark: "🟡",
+    mzizi:
+      "a service lowers to a local Rust + axum package, which CI compiles, tests and serves; a program lowers to a Rust package with no dependencies, which mz run builds and runs; no component lowers (P3, P4)",
+  },
+  {
+    area: "Build targets",
+    mark: "🟡",
+    mzizi:
+      "native only: a service binds 127.0.0.1 unless HOST names another address, and a program builds with Cargo; no Workers (wasm32) target and no container image. Workers, containers and bare metal are decided, with RFC-0016 a design draft, and wait for the Phase 0 gate (P11)",
+  },
+  {
+    area: "Rust interop, package manager, editor support, concurrency",
+    mark: "❌",
+    mzizi: "none yet",
+  },
+  {
+    area: "Diagnostics built for agents",
+    mark: "✅",
+    mzizi: "mz check --agent, mz fix",
+  },
+  {
+    area: "Contracts on everything",
+    mark: "✅ 🟡",
+    mzizi:
+      "components ✅; services 🟡, run in process by mz contract, ensure tested over generated requests, not proven",
+  },
 ];
 
 const goals = [
@@ -79,8 +142,10 @@ const goals = [
 const phases = [
   {
     n: "Phase 0",
-    title: "Build Mzizi as a programming language, measured against the best existing language for each kind of task",
-    state: "in progress: four pilots, no advantage shown; the gating run has not happened",
+    title:
+      "Build Mzizi as a programming language, measured against the best existing language for each kind of task",
+    state:
+      "in progress: four pilots, no advantage shown; the gating run has not happened",
     body: "The one goal is to build Mzizi as a programming language. The measure: an agent authors equivalent code in Mzizi and in the best existing language for each kind of task, scored on tokens consumed, iterations to a clean check, and defect rate. Two gating families, on held-out tasks with the ~7B model: UI components (against Rust with Dioxus and Leptos, and TypeScript with React) and backend handlers and services (against TypeScript, Python, Go, C++ and Rust). The four pilots so far (two on 2026-09-27, which ported registry UI components into Mzizi and Dioxus, and two on 2026-10-29, which authored from a spec in Mzizi and React) were tests inside this phase, not its goal. If Mzizi shows no measurable advantage, nothing downstream matters.",
   },
   {
@@ -189,14 +254,54 @@ const rfcs = [
 const arms = [
   { id: "mzizi", family: "UI", lang: "Mzizi", state: "exists" },
   { id: "dioxus", family: "UI", lang: "Rust, Dioxus =0.7.10", state: "exists" },
-  { id: "leptos", family: "UI", lang: "Rust, Leptos =0.8.21", state: "exists; never run" },
-  { id: "react", family: "UI", lang: "TypeScript, React, class-variance-authority (pins from the registry's lockfile)", state: "exists; never run" },
-  { id: "mzizi-be", family: "backend", lang: "Mzizi, with the probe crate mzprobe and task B1", state: "exists; never run" },
-  { id: "ts", family: "backend", lang: "TypeScript, Hono on Node", state: "not added yet" },
-  { id: "python", family: "backend", lang: "Python, FastAPI with pydantic v2, served by uvicorn", state: "not added yet" },
-  { id: "go", family: "backend", lang: "Go, net/http from the standard library", state: "not added yet" },
-  { id: "cpp", family: "backend", lang: "C++20, cpp-httplib and nlohmann/json", state: "not added yet" },
-  { id: "rust", family: "backend", lang: "Rust, axum on tokio, serde", state: "not added yet" },
+  {
+    id: "leptos",
+    family: "UI",
+    lang: "Rust, Leptos =0.8.21",
+    state: "exists; never run",
+  },
+  {
+    id: "react",
+    family: "UI",
+    lang: "TypeScript, React, class-variance-authority (pins from the registry's lockfile)",
+    state: "exists; never run",
+  },
+  {
+    id: "mzizi-be",
+    family: "backend",
+    lang: "Mzizi, with the probe crate mzprobe and task B1",
+    state: "exists; never run",
+  },
+  {
+    id: "ts",
+    family: "backend",
+    lang: "TypeScript, Hono on Node",
+    state: "not added yet",
+  },
+  {
+    id: "python",
+    family: "backend",
+    lang: "Python, FastAPI with pydantic v2, served by uvicorn",
+    state: "not added yet",
+  },
+  {
+    id: "go",
+    family: "backend",
+    lang: "Go, net/http from the standard library",
+    state: "not added yet",
+  },
+  {
+    id: "cpp",
+    family: "backend",
+    lang: "C++20, cpp-httplib and nlohmann/json",
+    state: "not added yet",
+  },
+  {
+    id: "rust",
+    family: "backend",
+    lang: "Rust, axum on tokio, serde",
+    state: "not added yet",
+  },
 ];
 ---
 
@@ -207,35 +312,36 @@ const arms = [
 >
   <p>
     Mzizi is designed to lower to Rust: Roots components are moving to Mzizi's
-    own <code>render()</code>. The Roots core no longer depends on Dioxus; removing it from the rest of the components is ongoing. The designed server targets are axum and{" "}
-    <code>workers-rs</code>. Today two things lower: a{" "}
+    own <code>render()</code>. The Roots core no longer depends on Dioxus;
+    removing it from the rest of the components is ongoing. The designed server
+    targets are axum and <code>workers-rs</code>. Today two things lower: a{" "}
     <code>service</code>, which <code>mz build</code> turns into a local Rust +
     axum package that CI compiles, tests and serves, and a <code>program</code>,
     which <code>mz run</code> turns into a Rust package with no dependencies,
     builds and runs. No component lowers yet, and there is no Workers,
-    Containers or WebAssembly target. The novel part, and
-    the only part worth defending as research, is the language itself: its
-    syntax, its type system, its contracts, and the feedback loop its
-    diagnostics give an agent. At its core is the harness: the layer an agent
-    reads and works through. It covers the language as an agent sees it
-    (grammar, types, contracts, canonical form), the agent protocol (
-    <code>mz check --agent</code>, its diagnostics and fixes; RFC-0001 §4),
-    and the plugin host the toolchain, the CLI, the MCP server and plugins
-    attach to natively. Part of it exists today, in the toolchain, as{" "}
-    <code>mz check --agent</code>'s output and as the language harness's first
-    slice, which <code>mz harness</code> prints (below); the harness as a whole
-    is designed, not built, in{" "}
-    <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0012-harness.md"
-      >RFC-0012</a
-    >, a draft. It lives here, in{" "}
-    <code>mzizi-dev/mzizi</code>, and the agent-tools packages (the CLI, the
-    MCP server, <code>fundi</code>) are its clients. The <code>mz</code>{" "}
-    compiler is the toolchain that implements the language, not the language. Cross-platform rendering is interop
-    with an existing renderer rather than a rebuilt engine (what renders the Rust components is not decided); the
-    components are moving to Mzizi's own <code>render()</code> (registry #506 and
-    #510). ML is Candle; the edge target is{" "}
-    <code>workers-rs</code>. Reinventing any of those would buy the language
-    nothing and would cost Phase 0 its focus.
+    Containers or WebAssembly target. The novel part, and the only part worth
+    defending as research, is the language itself: its syntax, its type system,
+    its contracts, and the feedback loop its diagnostics give an agent. At its
+    core is the harness: the layer an agent reads and works through. It covers
+    the language as an agent sees it (grammar, types, contracts, canonical
+    form), the agent protocol (<code>mz check --agent</code>, its diagnostics
+    and fixes; RFC-0001 §4), and the plugin host the toolchain, the CLI, the MCP
+    server and plugins attach to natively. Part of it exists today, in the
+    toolchain, as <code>mz check --agent</code>'s output and as the language
+    harness's first slice, which <code>mz harness</code> prints (below); the
+    harness as a whole is designed, not built, in{" "}
+    <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0012-harness.md">
+      RFC-0012
+    </a>
+    , a draft. It lives here, in <code>mzizi-dev/mzizi</code>, and the
+    agent-tools packages (the CLI, the MCP server, <code>fundi</code>) are its
+    clients. The <code>mz</code> compiler is the toolchain that implements the
+    language, not the language. Cross-platform rendering is interop with an
+    existing renderer rather than a rebuilt engine (what renders the Rust
+    components is not decided); the components are moving to Mzizi's own{" "}
+    <code>render()</code> (registry #506 and #510). ML is Candle; the edge
+    target is <code>workers-rs</code>. Reinventing any of those would buy the
+    language nothing and would cost Phase 0 its focus.
   </p>
 
   <Alert variant="warning" role="region" className="status flow text-body p-6">
@@ -243,76 +349,97 @@ const arms = [
     <p>
       Real today, in the toolchain: the lexer, a recovering parser, a resolver,
       the agent diagnostic protocol and <code>mz fix</code>, and the
-      content-addressed IR, plus nine primitives written in Mzizi itself, covered by 771 tests in 38 suites
-      (<code>mzizi-dev/mzizi</code> <code>main</code> at <code>f9bea2b</code> (<code>v0.13.0</code>, 1 November), measured on Linux on 12 November 2026 with{" "}
-      <code>cargo test --workspace</code>: 770 passed, none failed, and one is ignored because it needs <code>axum</code> and <code>tokio</code> in the cargo cache;
-      33,540 lines in <code>compiler/src</code>, counted at <code>main</code>). The upstream README, which
-      lags, still gives the 20 October figures (765 tests, 29 suites). Since <code>v0.12.0</code>{" "}
-      (<a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}><code>{LANG_COMMIT}</code></a>), <code>main</code> changes benchmarks and tooling and nothing
-      under <code>compiler/</code>, <code>examples/</code> or <code>primitives/</code> (<code>git diff 9766929 f9bea2b</code> is empty there); the
-      release adds tests to the benchmark runner, which is why the count is higher than the 767 measured at <code>v0.12.0</code> on a Mac. <code>staging</code> (<code>1749471</code>, <code>v0.13.11</code>) is ahead of <code>main</code> by
-      work toward components written in Mzizi, none of it released and none of it measured (the staging column below). Blocks nest at most 64
-      deep (MZ0411), and robustness tests hold every command to ending with a
-      diagnostic on random and deeply nested input.{" "}
+      content-addressed IR, plus nine primitives written in Mzizi itself,
+      covered by 771 tests in 38 suites (<code>mzizi-dev/mzizi</code>{" "}
+      <code>main</code> at <code>f9bea2b</code> (<code>v0.13.0</code>, 1
+      November), measured on Linux on 12 November 2026 with{" "}
+      <code>cargo test --workspace</code>: 770 passed, none failed, and one is
+      ignored because it needs <code>axum</code> and <code>tokio</code> in the
+      cargo cache; 33,540 lines in <code>compiler/src</code>, counted at{" "}
+      <code>main</code>). The upstream README, which lags, still gives the 20
+      October figures (765 tests, 29 suites). Since <code>v0.12.0</code> (
+      <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
+        <code>{LANG_COMMIT}</code>
+      </a>
+      ), <code>main</code> changes benchmarks and tooling and nothing under{" "}
+      <code>compiler/</code>, <code>examples/</code> or <code>primitives/</code>{" "}
+      (<code>git diff 9766929 f9bea2b</code> is empty there); the release adds
+      tests to the benchmark runner, which is why the count is higher than the
+      767 measured at <code>v0.12.0</code> on a Mac. <code>staging</code>{" "}
+      (<code>1749471</code>, <code>v0.13.11</code>) is ahead of{" "}
+      <code>main</code> by work toward components written in Mzizi, none of it
+      released and none of it measured (the staging column below). Blocks nest
+      at most 64 deep (MZ0411), and robustness tests hold every command to
+      ending with a diagnostic on random and deeply nested input.{" "}
       <code>mz contract</code> evaluates contract blocks. A <code>service</code>{" "}
       with HTTP routes and handlers (RFC-0011) is checked by{" "}
       <code>mz check</code>, run in process by <code>mz contract</code>, and
       lowered by <code>mz build</code> to a local Rust + axum package. A{" "}
-      <code>program</code> (RFC-0013) computes, with functions, control flow
-      and errors as values, and <code>mz run</code> builds and runs it; the
-      language harness registers every feature it has. The
-      benchmark harness (<code>mzbench</code>) runs agent episodes on the Mzizi,
-      Dioxus, Leptos and React arms (Leptos and React never yet run) and scores
-      each result against the registry's reference; the Mzizi backend arm,{" "}
+      <code>program</code> (RFC-0013) computes, with functions, control flow and
+      errors as values, and <code>mz run</code> builds and runs it; the language
+      harness registers every feature it has. The benchmark harness
+      (<code>mzbench</code>) runs agent episodes on the Mzizi, Dioxus, Leptos
+      and React arms (Leptos and React never yet run) and scores each result
+      against the registry's reference; the Mzizi backend arm,{" "}
       <code>mzizi-be</code>, has its probe crate and a first task, and has never
       run.
     </p>
     <p>
-      <strong>Four pilots have run, and none shows an advantage for Mzizi.</strong>{" "}
-      On 2026-09-27 a frontier model scored the same on both arms, with Mzizi about
-      8% cheaper in tokens. A ~7B open-weight model, the size the design targets,
-      did worse in Mzizi on all three metrics: 2 of 6 clean compiles against 4 of 6.
-      Its repair loop resubmitted the same file 15 times out of 16. It also hit
-      React idioms Mzizi has no form for, and a variant table that asks for one
-      fact twice. On 2026-10-29 two more pilots gave a fresh model a spec for the
-      public <code>button</code>, <code>badge</code> and <code>card</code> tasks, in
-      Mzizi and in React, three seeds each (pilot 3 also ran one more Rust arm on{" "}
-      <code>button</code> only). A frontier model (pilot 3) and a smaller Claude model
-      (pilot 4) were clean at the first check on nearly every episode: pilot 3 had one
-      extra slot and one repair after MZ0712 in its nine Mzizi <code>card</code>{" "}
-      episodes, and pilot 4 had one defect, a <code>card</code> that declared one slot
-      where the spec lists seven. On these tasks the metrics sit at the ceiling, so
-      neither pilot separates the arms, and tokens were not measured. Neither is the
-      kill-criterion run, which needs held-out tasks, the ~7B model and a registered
-      plan. All four pilots are tiny, and none is the charter's measurement.{" "}
-      <a
-        href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-09-27-pilot-2/RUN.md"
-        >The pilot 2 write-up</a
-      >, and the write-ups of{" "}
-      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-3-frontier/RUN.md">pilot 3</a>{" "}
+      <strong>
+        Four pilots have run, and none shows an advantage for Mzizi.
+      </strong>{" "}
+      On 2026-09-27 a frontier model scored the same on both arms, with Mzizi
+      about 8% cheaper in tokens. A ~7B open-weight model, the size the design
+      targets, did worse in Mzizi on all three metrics: 2 of 6 clean compiles
+      against 4 of 6. Its repair loop resubmitted the same file 15 times out of
+      16. It also hit React idioms Mzizi has no form for, and a variant table
+      that asks for one fact twice. On 2026-10-29 two more pilots gave a fresh
+      model a spec for the public <code>button</code>, <code>badge</code> and{" "}
+      <code>card</code> tasks, in Mzizi and in React, three seeds each (pilot 3
+      also ran one more Rust arm on <code>button</code> only). A frontier model
+      (pilot 3) and a smaller Claude model (pilot 4) were clean at the first
+      check on nearly every episode: pilot 3 had one extra slot and one repair
+      after MZ0712 in its nine Mzizi <code>card</code> episodes, and pilot 4 had
+      one defect, a <code>card</code> that declared one slot where the spec
+      lists seven. On these tasks the metrics sit at the ceiling, so neither
+      pilot separates the arms, and tokens were not measured. Neither is the
+      kill-criterion run, which needs held-out tasks, the ~7B model and a
+      registered plan. All four pilots are tiny, and none is the charter's
+      measurement.{" "}
+      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-09-27-pilot-2/RUN.md">
+        The pilot 2 write-up
+      </a>
+      , and the write-ups of{" "}
+      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-3-frontier/RUN.md">
+        pilot 3
+      </a>{" "}
       and{" "}
-      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-4-haiku/RUN.md">pilot 4</a>,
-      list what has to change before a run that tests the kill criterion. The five
-      design goals below are hypotheses with arguments attached, and so far the
-      evidence has not backed them.
+      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-4-haiku/RUN.md">
+        pilot 4
+      </a>
+      , list what has to change before a run that tests the kill criterion. The
+      five design goals below are hypotheses with arguments attached, and so far
+      the evidence has not backed them.
     </p>
     <p>
-      <strong>Phase 0 is not complete: the kill-criterion run has not
-        happened.</strong> Most of pilot 2's fixes are on <code>main</code>:{" "}
-      <code>mz fix</code>, diagnostics for <code>...props</code> and{" "}
-      <code>asChild</code> (MZ0106, MZ0312), MZ0313 for a declared{" "}
-      <code>height</code> that disagrees with its class, relative paths in the
-      diagnostics an agent sees, a <code>slot_set</code> fact and a{" "}
-      <code>card</code> task, and a kill-criterion driver that needs a
-      pre-registered <code>PLAN.md</code>.{" "}
-      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/READINESS.md"
-        ><code>benchmarks/READINESS.md</code></a
-      > lists what remains. The React arm's pins now come from the registry's
-      lockfile. Still to come: held-out tasks in a private repository, written by maintainers or
-      drafted by another vendor's model and reviewed by a person (the owner is to
-      confirm which); the <code>PLAN.md</code>; the Leptos and React arms run end
-      to end; and, for the backend family, probe scoring in the runner, tasks
-      B2–B5 and the other-language backend arms.
+      <strong>
+        Phase 0 is not complete: the kill-criterion run has not happened.
+      </strong>{" "}
+      Most of pilot 2's fixes are on <code>main</code>: <code>mz fix</code>,
+      diagnostics for <code>...props</code> and <code>asChild</code> (MZ0106,
+      MZ0312), MZ0313 for a declared <code>height</code> that disagrees with its
+      class, relative paths in the diagnostics an agent sees, a{" "}
+      <code>slot_set</code> fact and a <code>card</code> task, and a
+      kill-criterion driver that needs a pre-registered <code>PLAN.md</code>.{" "}
+      <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/READINESS.md">
+        <code>benchmarks/READINESS.md</code>
+      </a>{" "}
+      lists what remains. The React arm's pins now come from the registry's
+      lockfile. Still to come: held-out tasks in a private repository, written
+      by maintainers or drafted by another vendor's model and reviewed by a
+      person (the owner is to confirm which); the <code>PLAN.md</code>; the
+      Leptos and React arms run end to end; and, for the backend family, probe
+      scoring in the runner, tasks B2–B5 and the other-language backend arms.
     </p>
   </Alert>
 
@@ -322,21 +449,23 @@ const arms = [
     <p>
       <strong>Mzizi is not yet a working programming language.</strong> In a
       program, Mzizi has expressions, bindings, functions, control flow, error
-      handling, text operations, collections and records with methods, over <code>int</code>,{" "}
-      <code>float</code>, <code>bool</code>, <code>text</code> and enums: the
-      tracker marks C1–C10 ✅ on{" "}
-      <code>main</code>, so M1 is met. On main it has no modules, standard
-      library or concurrency yet. No component lowers to
-      Rust. <a href={TRACKER}><code>LANGUAGE-TRACKER.md</code></a> is the one tracker of
-      what it still needs, row by row against Python, Go, C++, TypeScript and
-      Rust, each with its evidence and the test that turns it ✅. It is where this
-      page takes every capability claim from.
+      handling, text operations, collections and records with methods, over{" "}
+      <code>int</code>, <code>float</code>, <code>bool</code>, <code>text</code>{" "}
+      and enums: the tracker marks C1–C10 ✅ on <code>main</code>, so M1 is met.
+      On main it has no modules, standard library or concurrency yet. No
+      component lowers to Rust.{" "}
+      <a href={TRACKER}>
+        <code>LANGUAGE-TRACKER.md</code>
+      </a>{" "}
+      is the one tracker of what it still needs, row by row against Python, Go,
+      C++, TypeScript and Rust, each with its evidence and the test that turns
+      it ✅. It is where this page takes every capability claim from.
     </p>
     <p>
-      <strong>M1, a language that computes:</strong> met on <code>main</code> by the
-      fourth 8 October release, v0.8.0: all of Tier 1 (expressions, bindings,
-      functions, control flow, numbers, text, collections, user types, error
-      handling, a program that runs). The public suites still wait on the
+      <strong>M1, a language that computes:</strong> met on <code>main</code> by
+      the fourth 8 October release, v0.8.0: all of Tier 1 (expressions,
+      bindings, functions, control flow, numbers, text, collections, user types,
+      error handling, a program that runs). The public suites still wait on the
       standard library (P2).{" "}
       <strong>M2, a working programming language:</strong> Tier 1 plus modules,
       a standard library, lowering all code to Rust, <code>mz build</code> and{" "}
@@ -353,8 +482,9 @@ const arms = [
     <a href={M1_ISSUE.href}>mzizi-dev/mzizi{M1_ISSUE.label}</a>, built it in
     waves: first RFC-0013, the design of all of Tier 1, and a foundation slice
     that the later waves extend, then numbers, control flow, errors and the
-    first slice of the language harness, all in the 8 October release (<a href="https://github.com/mzizi-dev/mzizi/pull/91">#91</a>).
-    Records and methods (C8), collections (C7) and the first text methods (C6,{" "}
+    first slice of the language harness, all in the 8 October release (
+    <a href="https://github.com/mzizi-dev/mzizi/pull/91">#91</a>). Records and
+    methods (C8), collections (C7) and the first text methods (C6,{" "}
     <a href="https://github.com/mzizi-dev/mzizi/pull/98">#98</a>) reached{" "}
     <code>main</code> in the third 8 October release, tagged{" "}
     <a href="https://github.com/mzizi-dev/mzizi/releases/tag/v0.7.0">v0.7.0</a>{" "}
@@ -363,19 +493,20 @@ const arms = [
     <a href="https://github.com/mzizi-dev/mzizi/pull/102">#102</a> and{" "}
     <a href="https://github.com/mzizi-dev/mzizi/pull/99">#99</a>). The rest of
     the text operations (C6) reached <code>main</code> in the fourth release,
-    tagged <a href="https://github.com/mzizi-dev/mzizi/releases/tag/v0.8.0">v0.8.0</a>{" "}
+    tagged{" "}
+    <a href="https://github.com/mzizi-dev/mzizi/releases/tag/v0.8.0">v0.8.0</a>{" "}
     (<a href="https://github.com/mzizi-dev/mzizi/pull/109">#109</a>, with{" "}
     <a href="https://github.com/mzizi-dev/mzizi/pull/106">#106</a>,{" "}
     <a href="https://github.com/mzizi-dev/mzizi/pull/105">#105</a> and{" "}
     <a href="https://github.com/mzizi-dev/mzizi/pull/108">#108</a>).
   </p>
   <p>
-    Next is M2, a working programming language: modules and imports across
-    files (P1) and the standard library (P2) first, which the public suites
-    wait on, then lowering, errors mapped back to <code>.mz</code> and Rust
-    crate interop (P3–P6). No pull request toward M2 is open on 29 October, and
-    the tracker marks P1 and P2 ❌. Anything in the third column below is not
-    merged, and Mzizi does not have it.
+    Next is M2, a working programming language: modules and imports across files
+    (P1) and the standard library (P2) first, which the public suites wait on,
+    then lowering, errors mapped back to <code>.mz</code> and Rust crate interop
+    (P3–P6). No pull request toward M2 is open on 29 October, and the tracker
+    marks P1 and P2 ❌. Anything in the third column below is not merged, and
+    Mzizi does not have it.
   </p>
 
   <Progress />
@@ -383,27 +514,29 @@ const arms = [
   <h3>The owner's decisions, 2026-10-07</h3>
 
   <p>
-    From the tracking issue's{" "}
-    <a href={DECISIONS_FIRST_HREF}>first</a> and{" "}
-    <a href={DECISIONS_HREF}>second</a> rounds of decisions, as decided, not
-    as built:
+    From the tracking issue's <a href={DECISIONS_FIRST_HREF}>first</a> and{" "}
+    <a href={DECISIONS_HREF}>second</a> rounds of decisions, as decided, not as
+    built:
   </p>
 
   <ul class="spaced">
-    {decisions.map((d) => <li>{d}</li>)}
+    {decisions.map((d) => (
+      <li>{d}</li>
+    ))}
   </ul>
 
   <p>
     <strong>One informal timing, not a benchmark.</strong>{" "}
-    <a href={DECISIONS_HREF}>The issue records</a> <code>fib(40)</code> timed
-    on one 4-core virtual machine, about five runs each, with high noise: Rust
-    in release mode about 390 ms, Rust with overflow checks on about 690 ms,
-    and the program the foundation slice lowers from Mzizi about 730 ms. On
-    that machine Mzizi was slower than Rust's default, and about level with
-    Rust under the same overflow checks. It is context for the overflow
-    decision above, not a result. The performance suite has since landed on{" "}
-    <code>main</code> (<a href="https://github.com/mzizi-dev/mzizi/pull/85">#85</a>,
-    in the 8 October release) with no timing committed.
+    <a href={DECISIONS_HREF}>The issue records</a> <code>fib(40)</code> timed on
+    one 4-core virtual machine, about five runs each, with high noise: Rust in
+    release mode about 390 ms, Rust with overflow checks on about 690 ms, and
+    the program the foundation slice lowers from Mzizi about 730 ms. On that
+    machine Mzizi was slower than Rust's default, and about level with Rust
+    under the same overflow checks. It is context for the overflow decision
+    above, not a result. The performance suite has since landed on{" "}
+    <code>main</code> (
+    <a href="https://github.com/mzizi-dev/mzizi/pull/85">#85</a>, in the 8
+    October release) with no timing committed.
   </p>
 
   <div class="scroller">
@@ -415,16 +548,14 @@ const arms = [
         </tr>
       </thead>
       <tbody>
-        {
-          tracker.map((t) => (
-            <tr>
-              <th scope="row">{t.area}</th>
-              <td>
-                {t.mark} {t.mzizi}
-              </td>
-            </tr>
-          ))
-        }
+        {tracker.map((t) => (
+          <tr>
+            <th scope="row">{t.area}</th>
+            <td>
+              {t.mark} {t.mzizi}
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -449,14 +580,12 @@ const arms = [
         </tr>
       </thead>
       <tbody>
-        {
-          goals.map((g) => (
-            <tr>
-              <th scope="row">{g.name}</th>
-              <td>{g.why}</td>
-            </tr>
-          ))
-        }
+        {goals.map((g) => (
+          <tr>
+            <th scope="row">{g.name}</th>
+            <td>{g.why}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -465,16 +594,17 @@ const arms = [
 
   <Card className="flow my-6">
     <p>
-      <strong>Kill criterion</strong>
-      (<a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0009-comparison-benchmark.md"
-        >RFC-0009</a
-      > §6, owner decision 2026-09-29): Mzizi against the best existing language
+      <strong>Kill criterion</strong>(
+      <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0009-comparison-benchmark.md">
+        RFC-0009
+      </a>{" "}
+      §6, owner decision 2026-09-29): Mzizi against the best existing language
       for each kind of task. Within a gating family (<code>ui-spec</code> or{" "}
       <code>backend</code>), the bar on each metric is the best value any
       existing language reached. Mzizi must beat it on two of the three metrics,
-      on held-out tasks, with the ~7B open-weight model. A win counts only when a
-      paired bootstrap's 95% interval for the difference excludes zero. Phase 0
-      passes only if both families pass.
+      on held-out tasks, with the ~7B open-weight model. A win counts only when
+      a paired bootstrap's 95% interval for the difference excludes zero. Phase
+      0 passes only if both families pass.
     </p>
     <p>
       <strong>Task families</strong> (RFC-0009 §2), never pooled:{" "}
@@ -483,33 +613,34 @@ const arms = [
       <code>backend</code> is HTTP handlers and services, grounded in the API
       gateway and scored by HTTP probes. Both gate, on held-out tasks. Mzizi's
       own components are the ground truth for the public UI tasks.{" "}
-      <code>ui-port</code>, porting a React <code>spec.tsx</code> as the first two pilots
-      did, is for development and comparison with the pilots only, and the public
-      suites (MultiPL-E, EvalPlus, Aider polyglot, BaxBench) give comparability
-      with the field and never gate.
+      <code>ui-port</code>, porting a React <code>spec.tsx</code> as the first
+      two pilots did, is for development and comparison with the pilots only,
+      and the public suites (MultiPL-E, EvalPlus, Aider polyglot, BaxBench) give
+      comparability with the field and never gate.
     </p>
     <p>
-      <strong>Defect:</strong> code that checks cleanly but is behaviourally wrong
-      — it passes its check and fails a fact against the reference (a UI fact, or
-      an HTTP probe for a backend task). A
-      syntax or compile error is not a defect for this metric; it is the ordinary
-      friction the error-density goal exists to reduce. The metric measures what gets{" "}
+      <strong>Defect:</strong> code that checks cleanly but is behaviourally
+      wrong — it passes its check and fails a fact against the reference (a UI
+      fact, or an HTTP probe for a backend task). A syntax or compile error is
+      not a defect for this metric; it is the ordinary friction the
+      error-density goal exists to reduce. The metric measures what gets{" "}
       <em>past</em> the compiler wrong.
     </p>
     <p>
-      <strong>Visibility:</strong> the harness is public — runner, metric definitions,
-      scoring code, fixture format. The held-out task set and its expected outputs
-      are not: they are to live in a separate private repository, which has not
-      been created yet. That is a measurement-validity
-      requirement rather than a secrecy preference: a public task set gets scraped
-      into training data, after which the benchmark measures memorisation, a contaminated
-      benchmark looks like a successful one, and the kill criterion could never fire.
+      <strong>Visibility:</strong> the harness is public — runner, metric
+      definitions, scoring code, fixture format. The held-out task set and its
+      expected outputs are not: they are to live in a separate private
+      repository, which has not been created yet. That is a measurement-validity
+      requirement rather than a secrecy preference: a public task set gets
+      scraped into training data, after which the benchmark measures
+      memorisation, a contaminated benchmark looks like a successful one, and
+      the kill criterion could never fire.
     </p>
     <p>
       <strong>Publication</strong> (RFC-0009 §7): every run is published,
       whichever way it falls, with a <code>PLAN.md</code> committed before the
-      first episode and a <code>RUN.md</code> after. A held-out run publishes its
-      scores on the day; its task texts are published when that task set is
+      first episode and a <code>RUN.md</code> after. A held-out run publishes
+      its scores on the day; its task texts are published when that task set is
       retired.
     </p>
   </Card>
@@ -518,9 +649,10 @@ const arms = [
 
   <p>
     What Mzizi is measured against, from RFC-0009 §1, with each arm's state in{" "}
-    <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/arms"
-      ><code>benchmarks/arms/</code></a
-    >. This is the benchmark's design, not a result: nothing has been measured
+    <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/arms">
+      <code>benchmarks/arms/</code>
+    </a>
+    . This is the benchmark's design, not a result: nothing has been measured
     against TypeScript, Python, Go, C++ or a Rust backend.
   </p>
 
@@ -535,16 +667,16 @@ const arms = [
         </tr>
       </thead>
       <tbody>
-        {
-          arms.map((a) => (
-            <tr>
-              <th scope="row"><code>{a.id}</code></th>
-              <td>{a.family}</td>
-              <td>{a.lang}</td>
-              <td class="state">{a.state}</td>
-            </tr>
-          ))
-        }
+        {arms.map((a) => (
+          <tr>
+            <th scope="row">
+              <code>{a.id}</code>
+            </th>
+            <td>{a.family}</td>
+            <td>{a.lang}</td>
+            <td class="state">{a.state}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -566,19 +698,17 @@ const arms = [
         </tr>
       </thead>
       <tbody>
-        {
-          phases.map((p) => (
-            <tr>
-              <th scope="row">
-                {p.n}
-                <br />
-                <span class="state">{p.title}</span>
-              </th>
-              <td class="state">{p.state}</td>
-              <td>{p.body}</td>
-            </tr>
-          ))
-        }
+        {phases.map((p) => (
+          <tr>
+            <th scope="row">
+              {p.n}
+              <br />
+              <span class="state">{p.title}</span>
+            </th>
+            <td class="state">{p.state}</td>
+            <td>{p.body}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -587,12 +717,12 @@ const arms = [
     The owner decided that Mzizi builds to three targets: Cloudflare Workers
     (wasm32), containers (a standard OCI image, built with Docker by default and
     run by any OCI runtime, such as on Fly machines), and bare metal (a native
-    Linux binary). Every backend sits behind a trait with an adapter per
-    side, so a Cloudflare-hosted store and a Fly-hosted store are reachable from
-    either. The charter's Phase 1 text above, which names containers reached from
-    a Worker, is quoted as written. RFC-0016 (a draft, #123) designs the three
-    targets; the owner approved it as design only on 21 October 2026, and the
-    charter amendment and every build wave wait for the Phase 0 gate. Built
+    Linux binary). Every backend sits behind a trait with an adapter per side,
+    so a Cloudflare-hosted store and a Fly-hosted store are reachable from
+    either. The charter's Phase 1 text above, which names containers reached
+    from a Worker, is quoted as written. RFC-0016 (a draft, #123) designs the
+    three targets; the owner approved it as design only on 21 October 2026, and
+    the charter amendment and every build wave wait for the Phase 0 gate. Built
     today: a native axum service and a native program. There is no container
     image and no Workers target, and no container or bare-metal build work has
     started.
@@ -603,8 +733,9 @@ const arms = [
   <ul class="spaced">
     <li>Not a competing tensor or ML runtime. Candle is the dependency.</li>
     <li>
-      Not a native cross-platform renderer in Phase 0 or 1. Interop with
-      an existing renderer first; a native renderer only if interop is proven insufficient.
+      Not a native cross-platform renderer in Phase 0 or 1. Interop with an
+      existing renderer first; a native renderer only if interop is proven
+      insufficient.
     </li>
     <li>
       Not post-quantum cryptography. Named as a future research thread and
@@ -627,38 +758,37 @@ const arms = [
         </tr>
       </thead>
       <tbody>
-        {
-          rfcs.map((r) => (
-            <tr>
-              <th scope="row">
-                <a
-                  href={`https://github.com/mzizi-dev/mzizi/blob/main/design/${r.file}`}
-                >
-                  {r.id}
-                </a>
-              </th>
-              <td>{r.what}</td>
-            </tr>
-          ))
-        }
+        {rfcs.map((r) => (
+          <tr>
+            <th scope="row">
+              <a
+                href={`https://github.com/mzizi-dev/mzizi/blob/main/design/${r.file}`}
+              >
+                {r.id}
+              </a>
+            </th>
+            <td>{r.what}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
 
   <p>
-    RFC-0005 is reserved and unwritten. RFC-0013 (<a
-      href="https://github.com/mzizi-dev/mzizi/pull/76">#76</a
-    >) reached <code>main</code> in the 8 October release, and it stays a draft until the
+    RFC-0005 is reserved and unwritten. RFC-0013 (
+    <a href="https://github.com/mzizi-dev/mzizi/pull/76">#76</a>) reached{" "}
+    <code>main</code> in the 8 October release, and it stays a draft until the
     owner accepts it. Beside the RFCs,{" "}
-    <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/LANGUAGE-SURVEY.md"
-      ><code>design/LANGUAGE-SURVEY.md</code></a
-    > surveys the top 10 languages feature by feature
-    as design input for RFC-0013 and the tier RFCs after it. Nothing in it is
-    implemented or measured. The Mzizi Roots components have their own
-    RFC in the registry:{" "}
-    <a href="https://github.com/mzizi-dev/mzizi-registry/blob/main/docs/roots/RFC-roots.md"
-      ><code>mzizi-registry/docs/roots/RFC-roots.md</code></a
-    >.
+    <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/LANGUAGE-SURVEY.md">
+      <code>design/LANGUAGE-SURVEY.md</code>
+    </a>{" "}
+    surveys the top 10 languages feature by feature as design input for RFC-0013
+    and the tier RFCs after it. Nothing in it is implemented or measured. The
+    Mzizi Roots components have their own RFC in the registry:{" "}
+    <a href="https://github.com/mzizi-dev/mzizi-registry/blob/main/docs/roots/RFC-roots.md">
+      <code>mzizi-registry/docs/roots/RFC-roots.md</code>
+    </a>
+    .
   </p>
 
   <h2 id="trying-it">Trying it</h2>
@@ -666,25 +796,29 @@ const arms = [
   <p>
     The toolchain's compiler, which implements the language, is the{" "}
     <code>mz</code> binary in{" "}
-    <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>. Building it
-    is one command against a checkout — no toolchain beyond stable Rust:
+    <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>. Building
+    it is one command against a checkout — no toolchain beyond stable Rust:
   </p>
 
-  <code class="cmd lead">cargo build --release --manifest-path compiler/Cargo.toml</code>
+  <code class="cmd lead">
+    cargo build --release --manifest-path compiler/Cargo.toml
+  </code>
 
   <p>
-    The surface an agent should use is <code>mz check --agent</code>: whole-program
-    NDJSON in a deterministic order, at most one diagnostic per real error, every
-    message written for a reader with no prior context, and machine-applicable
-    fixes tagged <code>exact</code> or <code>guess</code>. Below is real, captured
-    output — not a mock-up — from running it against{" "}
-    <a
-      href="https://github.com/mzizi-dev/mzizi/blob/main/examples/connectivity_bar.mz"
-      ><code>examples/connectivity_bar.mz</code></a
-    >, one of the repository's two component examples, at{" "}
+    The surface an agent should use is <code>mz check --agent</code>:
+    whole-program NDJSON in a deterministic order, at most one diagnostic per
+    real error, every message written for a reader with no prior context, and
+    machine-applicable fixes tagged <code>exact</code> or <code>guess</code>.
+    Below is real, captured output — not a mock-up — from running it against{" "}
+    <a href="https://github.com/mzizi-dev/mzizi/blob/main/examples/connectivity_bar.mz">
+      <code>examples/connectivity_bar.mz</code>
+    </a>
+    , one of the repository's two component examples, at{" "}
     <code>{MEASURED_COMMIT}</code> (now v0.12.0,{" "}
-    <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}><code>{LANG_COMMIT}</code></a
-    >).
+    <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
+      <code>{LANG_COMMIT}</code>
+    </a>
+    ).
   </p>
 
   <p>Clean input, run through the whole pipeline:</p>
@@ -707,8 +841,8 @@ const arms = [
 
   <p>
     One diagnostic, one line, the exact character span, a plain-language
-    explanation, and a machine-applicable fix an agent can apply without asking a
-    human to interpret the error first — that is the dense-error design goal
+    explanation, and a machine-applicable fix an agent can apply without asking
+    a human to interpret the error first — that is the dense-error design goal
     above, not as a claim but as something you can reproduce from the commit
     linked above. Other useful commands against the same file:
   </p>
@@ -727,53 +861,60 @@ const arms = [
     <code>mz test</code> and <code>mz fmt</code>. The binary above dispatches{" "}
     <code>check</code>, <code>fix</code>, <code>contract</code>,{" "}
     <code>outline</code>, <code>build</code>, <code>run</code> and{" "}
-    <code>harness</code>, plus <code>hash</code> and <code>ir</code> for
-    reading the IR.
+    <code>harness</code>, plus <code>hash</code> and <code>ir</code> for reading
+    the IR.
   </p>
 
-  <h3 id="programs">A program, with <code>mz run</code></h3>
+  <h3 id="programs">
+    A program, with <code>mz run</code>
+  </h3>
 
   <p>
     A <code>program</code> file holds functions, with <code>fn main</code> as
     its entry point. <code>mz run</code> checks it, lowers it to a Cargo package
     with no dependencies, builds it with <code>cargo build --offline</code> and
-    runs it, exiting with the program's status. Integer overflow and division
-    by zero stop the program with <code>MZ0991</code> and exit 101; a{" "}
+    runs it, exiting with the program's status. Integer overflow and division by
+    zero stop the program with <code>MZ0991</code> and exit 101; a{" "}
     <code>float</code> follows IEEE 754 and never traps. Below is{" "}
     <code>examples/numbers.mz</code>, unedited, and what <code>mz run</code>{" "}
-    printed for it at <code>{MEASURED_COMMIT}</code> (now v0.12.0, <code>{LANG_COMMIT}</code>; not run again). CI runs it and the other
-    example programs (<code>hello</code>, <code>fib</code>,{" "}
-    <code>control</code> for loops and <code>match</code>, and{" "}
-    <code>errors</code> for <code>result</code> and <code>try</code>) and
-    compares each with its committed <code>.expected</code> file.
+    printed for it at <code>{MEASURED_COMMIT}</code> (now v0.12.0,{" "}
+    <code>{LANG_COMMIT}</code>; not run again). CI runs it and the other example
+    programs (<code>hello</code>, <code>fib</code>, <code>control</code> for
+    loops and <code>match</code>, and <code>errors</code> for{" "}
+    <code>result</code> and <code>try</code>) and compares each with its
+    committed <code>.expected</code> file.
   </p>
 
   <ProgramRun program={numbersProgram} />
 
   <p>
-    Records (RFC-0013 §11, C8) are the next example: <code>examples/records.mz</code>,
-    unedited, with the output <code>mz run</code> printed for it at{" "}
-    <code>{MEASURED_COMMIT}</code> (now v0.12.0, <code>{LANG_COMMIT}</code>; not run again). Its fields are read and assigned, its methods read{" "}
-    <code>self</code>, and its <code>always</code> clause holds for every value.
-    CI compares it with <code>examples/records.expected</code>.
+    Records (RFC-0013 §11, C8) are the next example:{" "}
+    <code>examples/records.mz</code>, unedited, with the output{" "}
+    <code>mz run</code> printed for it at <code>{MEASURED_COMMIT}</code> (now
+    v0.12.0, <code>{LANG_COMMIT}</code>; not run again). Its fields are read and
+    assigned, its methods read <code>self</code>, and its <code>always</code>{" "}
+    clause holds for every value. CI compares it with{" "}
+    <code>examples/records.expected</code>.
   </p>
 
   <ProgramRun program={recordsProgram} />
 
-  <h3 id="harness">The language harness, with <code>mz harness</code></h3>
+  <h3 id="harness">
+    The language harness, with <code>mz harness</code>
+  </h3>
 
   <p>
-    The language harness is the spine of the language (RFC-0012): every
-    feature is defined once, as an entry in the compiler, and that entry is
-    what an agent reads. Its first slice is built.{" "}
-    <code>compiler/src/harness.rs</code> registers 197 entries on{" "}
-    <code>main</code> measured at <code>{MEASURED_COMMIT}</code> (now v0.12.0, <code>{LANG_COMMIT}</code>): the <code>program</code> kind and everything a
-    program has (types, operators, methods, statement forms,{" "}
-    <code>result</code> and <code>try</code>), the nine <code>mz</code>{" "}
-    commands, and 80 diagnostic codes, each with its <code>say</code> text, fix
-    kinds and a trigger. <code>component</code> and <code>service</code> are
-    registered at kind level only, and their 49 codes are on a pending list
-    that a test lets only shrink.
+    The language harness is the spine of the language (RFC-0012): every feature
+    is defined once, as an entry in the compiler, and that entry is what an
+    agent reads. Its first slice is built. <code>compiler/src/harness.rs</code>{" "}
+    registers 197 entries on <code>main</code> measured at{" "}
+    <code>{MEASURED_COMMIT}</code> (now v0.12.0, <code>{LANG_COMMIT}</code>):
+    the <code>program</code> kind and everything a program has (types,
+    operators, methods, statement forms, <code>result</code> and{" "}
+    <code>try</code>), the nine <code>mz</code> commands, and 80 diagnostic
+    codes, each with its <code>say</code> text, fix kinds and a trigger.{" "}
+    <code>component</code> and <code>service</code> are registered at kind level
+    only, and their 49 codes are on a pending list that a test lets only shrink.
   </p>
 
   <div class="terminal">
@@ -783,27 +924,28 @@ const arms = [
 
   <p>
     <code>mz harness definition</code> prints every entry as JSON, and{" "}
-    <code>mz harness entry &lt;name&gt;</code> prints one
-    (<code>mz harness entry try</code>, <code>mz harness entry MZ0950</code>).
+    <code>mz harness entry &lt;name&gt;</code> prints one (
+    <code>mz harness entry try</code>, <code>mz harness entry MZ0950</code>).
     What is enforced: <code>mz</code> dispatches on the harness's command table;
     the program parser and checker read the type names, operators and method
-    signatures from the same tables; and tests fail when the compiler can emit
-    a code with no entry, when a trigger stops raising its code with a declared
-    fix kind, or when an example stops checking or printing its stated output.
-    A pull request that adds a feature must add its entry. What is written by
-    hand and not compared with the checker: each code's <code>say</code> text
-    and each feature's teaching text. Not built: the plugin host, and the
-    skills and benchmark guides generated from the definition. Whether an
-    agent taught by the harness does better is a hypothesis the benchmark is
-    designed to test (RFC-0012 §9); nothing has measured it.
+    signatures from the same tables; and tests fail when the compiler can emit a
+    code with no entry, when a trigger stops raising its code with a declared
+    fix kind, or when an example stops checking or printing its stated output. A
+    pull request that adds a feature must add its entry. What is written by hand
+    and not compared with the checker: each code's <code>say</code> text and
+    each feature's teaching text. Not built: the plugin host, and the skills and
+    benchmark guides generated from the definition. Whether an agent taught by
+    the harness does better is a hypothesis the benchmark is designed to test
+    (RFC-0012 §9); nothing has measured it.
   </p>
 
   <p>
     <code>mz build</code> takes a service only. Against the repository's example
     service,{" "}
-    <a href="https://github.com/mzizi-dev/mzizi/blob/main/examples/registry.mz"
-      ><code>examples/registry.mz</code></a
-    >, at <code>{MEASURED_COMMIT}</code> (now v0.12.0):
+    <a href="https://github.com/mzizi-dev/mzizi/blob/main/examples/registry.mz">
+      <code>examples/registry.mz</code>
+    </a>
+    , at <code>{MEASURED_COMMIT}</code> (now v0.12.0):
   </p>
 
   <div class="terminal">
@@ -812,7 +954,9 @@ const arms = [
   </div>
 
   <div class="terminal">
-    <p class="terminal-cmd">$ mz build examples/registry.mz --out out/registry</p>
+    <p class="terminal-cmd">
+      $ mz build examples/registry.mz --out out/registry
+    </p>
     <pre><code>{buildOutput}</code></pre>
   </div>
 
@@ -823,11 +967,10 @@ const arms = [
   </p>
 
   <p>
-    Start with <a href={CHARTER}>CHARTER.md</a> (v0.4, "Mzizi: a
-    general-purpose programming language"), which carries the full thesis, the
-    phasing, the resolved benchmark decisions and the questions still open, and
-    then <a href={TRACKER}>LANGUAGE-TRACKER.md</a> for what still has to be
-    built.
+    Start with <a href={CHARTER}>CHARTER.md</a> (v0.4, "Mzizi: a general-purpose
+    programming language"), which carries the full thesis, the phasing, the
+    resolved benchmark decisions and the questions still open, and then{" "}
+    <a href={TRACKER}>LANGUAGE-TRACKER.md</a> for what still has to be built.
   </p>
 </Site>
 
