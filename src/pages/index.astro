@@ -66,8 +66,13 @@ import {
  * and its real all-pass result are in the HTML, built below.
  */
 
-const [{ total }, records] = await Promise.all([getComponents(), getComponentRecords()]);
-const rustCount = [...records.values()].filter((record) => record.rust !== null).length;
+const [{ total }, records] = await Promise.all([
+  getComponents(),
+  getComponentRecords(),
+]);
+const rustCount = [...records.values()].filter(
+  (record) => record.rust !== null,
+).length;
 // Asked at build time (and dated in the provenance line below), never typed
 // in: a crate's state and the CLI's version change without an edit here.
 // The crates are the ones the Rust documents name, per component; never one
@@ -79,7 +84,8 @@ const [crates, cli] = await Promise.all([
 const cliVersion = cli.state === "published" ? cli.version : null;
 
 const CHARTER = "https://github.com/mzizi-dev/mzizi/blob/main/CHARTER.md";
-const TRACKER = "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
+const TRACKER =
+  "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
 // The language commit the figures below link to: the tag v0.12.0, which
 // scripts/check-facts.py holds to this commit. The figures were measured at
 // MEASURED_COMMIT, 2b36c8f, which the language repository's rewritten history
@@ -219,7 +225,10 @@ const direction = [
 // at mzizi-dev/mzizi 9a88e1d. "exists" means a directory under
 // benchmarks/arms/, "not added yet" means RFC-0009 proposes it and there is no
 // directory. Nothing here has a result; the results are benchmarks/results/.
-type Arm = { lang: string; state: "exists" | "exists, never run" | "not added yet" };
+type Arm = {
+  lang: string;
+  state: "exists" | "exists, never run" | "not added yet";
+};
 const families: {
   id: string;
   title: string;
@@ -234,20 +243,23 @@ const families: {
     title: "UI components",
     role: "Gating, on held-out tasks",
     gating: true,
-    input: "A component written from a language-neutral spec.md: prose and a table of its variants, classes, defaults and slot. No arm is handed code in its own language.",
+    input:
+      "A component written from a language-neutral spec.md: prose and a table of its variants, classes, defaults and slot. No arm is handed code in its own language.",
     arms: [
       { lang: "Rust · Dioxus 0.7.10", state: "exists" },
       { lang: "Rust · Leptos 0.8.21", state: "exists, never run" },
       { lang: "TypeScript · React", state: "exists, never run" },
     ],
-    mzizi: "The Mzizi arm exists. The React arm's pins are taken from the registry's lockfile.",
+    mzizi:
+      "The Mzizi arm exists. The React arm's pins are taken from the registry's lockfile.",
   },
   {
     id: "backend",
     title: "Backend handlers and services",
     role: "Gating, on held-out tasks",
     gating: true,
-    input: "HTTP routing, validation, a small stateful service and error paths, from a spec.md, scored by HTTP probes that do not care what language answered.",
+    input:
+      "HTTP routing, validation, a small stateful service and error paths, from a spec.md, scored by HTTP probes that do not care what language answered.",
     arms: [
       { lang: "TypeScript · Hono", state: "not added yet" },
       { lang: "Python · FastAPI", state: "not added yet" },
@@ -255,28 +267,33 @@ const families: {
       { lang: "C++20 · cpp-httplib", state: "not added yet" },
       { lang: "Rust · axum", state: "not added yet" },
     ],
-    mzizi: "The Mzizi arm, mzizi-be, exists, with the probe crate (mzprobe) and the first backend task, B1. It has never run: the runner does not score an episode with probes yet, and tasks B2–B5 are not written.",
+    mzizi:
+      "The Mzizi arm, mzizi-be, exists, with the probe crate (mzprobe) and the first backend task, B1. It has never run: the runner does not score an episode with probes yet, and tasks B2–B5 are not written.",
   },
   {
     id: "ui-port",
     title: "Porting a React component",
     role: "Development only, never gating",
     gating: false,
-    input: "A registry component handed over as its spec.tsx, as the first two pilots did. Kept so a new run can be compared with the pilots.",
+    input:
+      "A registry component handed over as its spec.tsx, as the first two pilots did. Kept so a new run can be compared with the pilots.",
     arms: [
       { lang: "Rust · Dioxus", state: "exists" },
       { lang: "Rust · Leptos", state: "exists, never run" },
     ],
-    mzizi: "The first two pilots ran here, against Dioxus only. Pilots 3 and 4 gave a spec instead (ui-spec), not this task.",
+    mzizi:
+      "The first two pilots ran here, against Dioxus only. Pilots 3 and 4 gave a spec instead (ui-spec), not this task.",
   },
   {
     id: "public",
     title: "Public suites",
     role: "Comparability, never gating",
     gating: false,
-    input: "MultiPL-E, EvalPlus, Aider polyglot and BaxBench, in their own languages (TypeScript, Python, Go, C++ and Rust among them). Their tasks are in every model's training data, so they never decide anything.",
+    input:
+      "MultiPL-E, EvalPlus, Aider polyglot and BaxBench, in their own languages (TypeScript, Python, Go, C++ and Rust among them). Their tasks are in every model's training data, so they never decide anything.",
     arms: [],
-    mzizi: "Blocked. A program with functions runs since the 8 October release, and it has text operations (C6, complete since v0.8.0), lists, maps, sets and records with methods (C7, C8). These suites still need a standard library in a program (P2), which Mzizi does not have on main yet (RFC-0009 §8; LANGUAGE-TRACKER.md).",
+    mzizi:
+      "Blocked. A program with functions runs since the 8 October release, and it has text operations (C6, complete since v0.8.0), lists, maps, sets and records with methods (C7, C8). These suites still need a standard library in a program (P2), which Mzizi does not have on main yet (RFC-0009 §8; LANGUAGE-TRACKER.md).",
   },
 ];
 
@@ -345,19 +362,30 @@ const toolchain = [
         <p>Change a touch height. The contract answers.</p>
       </div>
       <div class="bench-src" id="bench-src" set:html={benchSrc} />
-      <div class="bench-term" id="bench-term" aria-live="polite" set:html={benchTerm} />
+      <div
+        class="bench-term"
+        id="bench-term"
+        aria-live="polite"
+        set:html={benchTerm}
+      />
       <div class="bench-foot">
-        Messages are verbatim from <code>mz contract</code>, checked against a real
-        run at <code>{MEASURED_COMMIT}</code> (now <a href={`https://github.com/mzizi-dev/mzizi/blob/${LANG_COMMIT}/primitives/button.mz`}>{LANG_COMMIT}</a>, v0.12.0).
-        The check is re-implemented in this page's script so you can play with it.
-        Each step changes a size's class and its height together (<code>h-12</code>{" "}
-        and 48 to <code>h-11</code> and 44): change the height alone and{" "}
-        <code>mz check</code> stops first, with MZ0313, because the class still
-        renders the old height.{" "}
-        <code>0ms</code> is wall-clock time for the contract check alone, rounded
-        down to whole milliseconds; reading the file and starting the process are
-        not included.
-        <button class="bench-reset" id="bench-reset" type="button">Reset</button>
+        Messages are verbatim from <code>mz contract</code>, checked against a
+        real run at <code>{MEASURED_COMMIT}</code> (now{" "}
+        <a
+          href={`https://github.com/mzizi-dev/mzizi/blob/${LANG_COMMIT}/primitives/button.mz`}
+        >
+          {LANG_COMMIT}
+        </a>
+        , v0.12.0). The check is re-implemented in this page's script so you can
+        play with it. Each step changes a size's class and its height together (
+        <code>h-12</code> and 48 to <code>h-11</code> and 44): change the height
+        alone and <code>mz check</code> stops first, with MZ0313, because the
+        class still renders the old height. <code>0ms</code> is wall-clock time
+        for the contract check alone, rounded down to whole milliseconds;
+        reading the file and starting the process are not included.
+        <button class="bench-reset" id="bench-reset" type="button">
+          Reset
+        </button>
       </div>
     </div>
   </Hero>
@@ -371,186 +399,256 @@ const toolchain = [
     >
       <h2 id="status-title">Status: four pilots, no advantage yet</h2>
       <p class="status-lead">
-        <strong>Phase 0 is not complete, and the kill-criterion run has not happened.</strong>{" "}
-        Nothing has been measured against the best language for each kind of task. Two pilots on
-        2026-09-27 show no measurable advantage for Mzizi. Two more on 2026-10-29, with a frontier
-        model and a smaller one, were clean at the first check on nearly every episode on the
-        public button, badge and card tasks: the metrics sit at the ceiling, and they separated no arms. The run waits on held-out tasks, a
-        registered plan and the backend arms (<a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/READINESS.md"><code>benchmarks/READINESS.md</code></a>).
+        <strong>
+          Phase 0 is not complete, and the kill-criterion run has not happened.
+        </strong>{" "}
+        Nothing has been measured against the best language for each kind of
+        task. Two pilots on 2026-09-27 show no measurable advantage for Mzizi.
+        Two more on 2026-10-29, with a frontier model and a smaller one, were
+        clean at the first check on nearly every episode on the public button,
+        badge and card tasks: the metrics sit at the ceiling, and they separated
+        no arms. The run waits on held-out tasks, a registered plan and the
+        backend arms (
+        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/READINESS.md">
+          <code>benchmarks/READINESS.md</code>
+        </a>
+        ).
       </p>
       <p class="status-lead">
-        <strong>Mzizi is not yet a working programming language.</strong> A program computes
-        (M1 is met); modules, a standard library and concurrency are not built.{" "}
-        <a href={TRACKER}><strong>What still has to be built</strong></a>.
+        <strong>Mzizi is not yet a working programming language.</strong> A
+        program computes (M1 is met); modules, a standard library and
+        concurrency are not built.{" "}
+        <a href={TRACKER}>
+          <strong>What still has to be built</strong>
+        </a>
+        .
       </p>
       <details class="status-full">
         <summary>The full account</summary>
-      <p>
-        <strong>Phase 0 has one goal: to build Mzizi as a programming language,
-          measured against the best existing language for each kind of
-          task</strong>: UI components against Rust (Dioxus, Leptos) and
-        TypeScript (React), and backend handlers against TypeScript, Python, Go,
-        C++ and Rust{" "}(<a href="#benchmark">below</a>). Nothing has been
-        measured against that yet.
-      </p>
-      <p>
-        What exists is the front end of a language whose first domain is UI
-        components, in its toolchain: the <code>mz</code> compiler has a lexer, a
-        recovering parser, a resolver, an agent diagnostic protocol with{" "}
-        <code>mz fix</code> to apply its exact fixes, and a content-addressed IR,
-        and nine primitives are written in Mzizi itself. Contract blocks are
-        evaluated (see the bench above). The first backend slice is in too: a{" "}
-        <code>service</code> with HTTP routes and handlers, which{" "}
-        <code>mz contract</code> runs in process and <code>mz build</code> lowers
-        to a local Rust + axum package that CI compiles, tests and serves. Since
-        the 8 October release (#96), a <code>program</code> computes:{" "}
-        <code>mz run</code> checks it, lowers it to a Rust package with no
-        dependencies, builds it and runs it (an example is below). No component
-        lowers yet, and there is no Workers, Containers or WebAssembly target.
-      </p>
-      <p>
-        <strong>Mzizi is not yet a working programming language.</strong> In a
-        program, Mzizi has expressions, bindings, functions, control flow, error
-        handling, text operations, collections and records with methods, over <code>int</code>,{" "}
-        <code>float</code>, <code>bool</code>, <code>text</code> and enums. The
-        tracker marks C1–C10 ✅ on <code>main</code>, so M1, a language that
-        computes, is met. On main it has no modules, standard library or
-        concurrency yet. <a href={TRACKER}><strong>What still has to be built</strong></a>{" "}
-        (<code>LANGUAGE-TRACKER.md</code>) is the one list, stacked against
-        Python, Go, C++, TypeScript and Rust, with two milestones: M1, a language
-        that computes (met), and M2, a working programming language. M2 is not
-        reached: it needs modules and a standard library first (<a href="#toward-m2">in progress toward M2</a>, below).
-      </p>
-      <p>
-        <strong>The language harness is the spine of the language.</strong> Every
-        feature a program has registers an entry in the compiler, and{" "}
-        on <code>main</code>, <code>mz harness definition</code> prints them as JSON: 197 entries,
-        79 distinct diagnostic codes, measured at <code>2b36c8f</code> (now v0.12.0, <code>9766929</code>), unchanged since v0.9.0; 49 codes are pending. Tests enforce that every code the compiler
-        can emit has an entry (or, for a component's or a service's codes, is on
-        a frozen pending list) and that every entry's examples and triggers still
-        do what they say. Each code's <code>say</code> text and each feature's
-        teaching text are written by hand and not compared with the checker, and
-        the plugin host and the generated skills are not built. Whether an agent
-        taught by the harness writes Mzizi more reliably is a hypothesis the
-        benchmark is designed to test; nothing has measured it.
-      </p>
-      <p>
-        <strong
-          >Four pilot runs show no measurable advantage for Mzizi.</strong
-        > The first two, on 2026-09-27, were the first tests inside Phase 0, not its goal: each ported
-        registry UI components (a button and a badge were scored) into Mzizi and
-        into Rust with Dioxus. With a frontier model, the two arms were
-        indistinguishable on clean compiles and defects, and Mzizi used about 8%
-        fewer tokens. With a ~7B open-weight model, the size the design targets,
-        Mzizi did worse on all three metrics (2 of 6 clean compiles against
-        Dioxus's 4 of 6). Both pilots are tiny (pilot 1 ran three tasks with one
-        seed; pilot 2 scored two tasks with three seeds), and neither is the
-        Phase 0 number.{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-09-27-pilot-2/RUN.md"
-          >The write-up</a
-        > names the three failure mechanisms and what has to change before a run
-        that tests the kill criterion.
-      </p>
-      <p>
-        <strong>Pilots 3 and 4, on 2026-10-29, separated no arms.</strong> Each gave a fresh
-        model, per episode, a spec for the public <code>button</code>, <code>badge</code> and{" "}
-        <code>card</code> tasks, authored in Mzizi and in React, three seeds each (pilot 3 also
-        ran one more Rust arm on <code>button</code> only, 21 episodes in all; pilot 4 ran 18).
-        Pilot 3 used a frontier model: every episode compiled clean, one Mzizi <code>card</code>{" "}
-        added a slot the spec does not list (1 defect), and one needed a second iteration
-        after <code>MZ0712</code>. Pilot 4 used a smaller Claude model: all 18 were clean at the
-        first check, and one Mzizi <code>card</code> declared one slot where the spec lists seven
-        (1 defect). The metrics sit at the ceiling, so the arms are not separated and nothing
-        can be read from one defect in nine episodes. Tokens were not measured. Neither pilot is
-        the kill-criterion run: the tasks are public, the ~7B open-weight model was not used, the{" "}
-        <code>backend</code> family has not run, and the author model shares a vendor with the
-        language's. Write-ups: <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-3-frontier/RUN.md">pilot 3</a> and{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-4-haiku/RUN.md">pilot 4</a>.
-      </p>
-      <p>
-        <strong>Phase 0 is not complete, and the kill-criterion run has not
-          happened.</strong> Most of the fixes pilot 2 asked for have landed since:{" "}
-        <code>mz fix</code>; diagnostics for the React idioms Mzizi has no form for
-        (MZ0106, MZ0312); a declared <code>height</code> that disagrees with its
-        class is now a compile error (MZ0313); relative paths in the diagnostics
-        an agent reads; a <code>slot_set</code> fact and a <code>card</code> task;
-        and a kill-criterion driver that will not start without a pre-registered{" "}
-        <code>PLAN.md</code>.{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/READINESS.md"
-          ><code>benchmarks/READINESS.md</code></a
-        > audits each one. The runner now reads every arm from{" "}
-        <code>arm.toml</code>, hands the <code>ui-spec</code> family a
-        language-neutral <code>spec.md</code>, and has a React arm, whose pins
-        now come from the registry's lockfile, with the UI guides balanced to
-        within 5%. The run still waits on: held-out tasks, in a private
-        repository that does not exist yet; the <code>PLAN.md</code> itself; the
-        Leptos and React arms run end to end; and, for the backend family, probe
-        scoring in the runner, tasks B2–B5 and the other-language arms.
-      </p>
-      <p>
-        <strong>The kill criterion is Mzizi against the best existing language for
-          each kind of task</strong>
-        (<a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0009-comparison-benchmark.md"
-          >RFC-0009</a
-        > §6). The aim is to rank with the top languages, not only to beat Dioxus
-        or Leptos. Within a task family, the bar on each of the three metrics is
-        the best value any existing language reached, and Mzizi must beat it on
-        two of the three, on held-out tasks, with the ~7B model. A win counts only
-        when a paired bootstrap's 95% interval for the difference excludes zero.
-        Phase 0 passes only if both gating families, UI (<code>ui-spec</code>) and{" "}
-        <code>backend</code>, pass. None of that has been measured. If it shows no
-        measurable advantage, nothing downstream matters. Treat every claim on
-        this site as a design intent with an argument behind it, not a result.
-      </p>
-      <p>
-        Every run is published, whichever way it falls. Each one lands in{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results"
-          ><code>benchmarks/results/</code></a
-        > in <code>mzizi-dev/mzizi</code>, raw episodes included. A held-out run
-        publishes its scores on the day; its task texts are published when that
-        task set is retired.
-      </p>
+        <p>
+          <strong>
+            Phase 0 has one goal: to build Mzizi as a programming language,
+            measured against the best existing language for each kind of task
+          </strong>
+          : UI components against Rust (Dioxus, Leptos) and TypeScript (React),
+          and backend handlers against TypeScript, Python, Go, C++ and Rust (
+          <a href="#benchmark">below</a>). Nothing has been measured against
+          that yet.
+        </p>
+        <p>
+          What exists is the front end of a language whose first domain is UI
+          components, in its toolchain: the <code>mz</code> compiler has a
+          lexer, a recovering parser, a resolver, an agent diagnostic protocol
+          with <code>mz fix</code> to apply its exact fixes, and a
+          content-addressed IR, and nine primitives are written in Mzizi itself.
+          Contract blocks are evaluated (see the bench above). The first backend
+          slice is in too: a <code>service</code> with HTTP routes and handlers,
+          which <code>mz contract</code> runs in process and{" "}
+          <code>mz build</code> lowers to a local Rust + axum package that CI
+          compiles, tests and serves. Since the 8 October release (#96), a{" "}
+          <code>program</code> computes: <code>mz run</code> checks it, lowers
+          it to a Rust package with no dependencies, builds it and runs it (an
+          example is below). No component lowers yet, and there is no Workers,
+          Containers or WebAssembly target.
+        </p>
+        <p>
+          <strong>Mzizi is not yet a working programming language.</strong> In a
+          program, Mzizi has expressions, bindings, functions, control flow,
+          error handling, text operations, collections and records with methods,
+          over <code>int</code>, <code>float</code>, <code>bool</code>,{" "}
+          <code>text</code> and enums. The tracker marks C1–C10 ✅ on{" "}
+          <code>main</code>, so M1, a language that computes, is met. On main it
+          has no modules, standard library or concurrency yet.{" "}
+          <a href={TRACKER}>
+            <strong>What still has to be built</strong>
+          </a>{" "}
+          (<code>LANGUAGE-TRACKER.md</code>) is the one list, stacked against
+          Python, Go, C++, TypeScript and Rust, with two milestones: M1, a
+          language that computes (met), and M2, a working programming language.
+          M2 is not reached: it needs modules and a standard library first (
+          <a href="#toward-m2">in progress toward M2</a>, below).
+        </p>
+        <p>
+          <strong>The language harness is the spine of the language.</strong>{" "}
+          Every feature a program has registers an entry in the compiler, and on{" "}
+          <code>main</code>, <code>mz harness definition</code> prints them as
+          JSON: 197 entries, 79 distinct diagnostic codes, measured at{" "}
+          <code>2b36c8f</code> (now v0.12.0, <code>9766929</code>), unchanged
+          since v0.9.0; 49 codes are pending. Tests enforce that every code the
+          compiler can emit has an entry (or, for a component's or a service's
+          codes, is on a frozen pending list) and that every entry's examples
+          and triggers still do what they say. Each code's <code>say</code> text
+          and each feature's teaching text are written by hand and not compared
+          with the checker, and the plugin host and the generated skills are not
+          built. Whether an agent taught by the harness writes Mzizi more
+          reliably is a hypothesis the benchmark is designed to test; nothing
+          has measured it.
+        </p>
+        <p>
+          <strong>
+            Four pilot runs show no measurable advantage for Mzizi.
+          </strong>{" "}
+          The first two, on 2026-09-27, were the first tests inside Phase 0, not
+          its goal: each ported registry UI components (a button and a badge
+          were scored) into Mzizi and into Rust with Dioxus. With a frontier
+          model, the two arms were indistinguishable on clean compiles and
+          defects, and Mzizi used about 8% fewer tokens. With a ~7B open-weight
+          model, the size the design targets, Mzizi did worse on all three
+          metrics (2 of 6 clean compiles against Dioxus's 4 of 6). Both pilots
+          are tiny (pilot 1 ran three tasks with one seed; pilot 2 scored two
+          tasks with three seeds), and neither is the Phase 0 number.{" "}
+          <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-09-27-pilot-2/RUN.md">
+            The write-up
+          </a>{" "}
+          names the three failure mechanisms and what has to change before a run
+          that tests the kill criterion.
+        </p>
+        <p>
+          <strong>Pilots 3 and 4, on 2026-10-29, separated no arms.</strong>{" "}
+          Each gave a fresh model, per episode, a spec for the public{" "}
+          <code>button</code>, <code>badge</code> and <code>card</code> tasks,
+          authored in Mzizi and in React, three seeds each (pilot 3 also ran one
+          more Rust arm on <code>button</code> only, 21 episodes in all; pilot 4
+          ran 18). Pilot 3 used a frontier model: every episode compiled clean,
+          one Mzizi <code>card</code> added a slot the spec does not list (1
+          defect), and one needed a second iteration after <code>MZ0712</code>.
+          Pilot 4 used a smaller Claude model: all 18 were clean at the first
+          check, and one Mzizi <code>card</code> declared one slot where the
+          spec lists seven (1 defect). The metrics sit at the ceiling, so the
+          arms are not separated and nothing can be read from one defect in nine
+          episodes. Tokens were not measured. Neither pilot is the
+          kill-criterion run: the tasks are public, the ~7B open-weight model
+          was not used, the <code>backend</code> family has not run, and the
+          author model shares a vendor with the language's. Write-ups:{" "}
+          <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-3-frontier/RUN.md">
+            pilot 3
+          </a>{" "}
+          and{" "}
+          <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-4-haiku/RUN.md">
+            pilot 4
+          </a>
+          .
+        </p>
+        <p>
+          <strong>
+            Phase 0 is not complete, and the kill-criterion run has not
+            happened.
+          </strong>{" "}
+          Most of the fixes pilot 2 asked for have landed since:{" "}
+          <code>mz fix</code>; diagnostics for the React idioms Mzizi has no
+          form for (MZ0106, MZ0312); a declared <code>height</code> that
+          disagrees with its class is now a compile error (MZ0313); relative
+          paths in the diagnostics an agent reads; a <code>slot_set</code> fact
+          and a <code>card</code> task; and a kill-criterion driver that will
+          not start without a pre-registered <code>PLAN.md</code>.{" "}
+          <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/READINESS.md">
+            <code>benchmarks/READINESS.md</code>
+          </a>{" "}
+          audits each one. The runner now reads every arm from{" "}
+          <code>arm.toml</code>, hands the <code>ui-spec</code> family a
+          language-neutral <code>spec.md</code>, and has a React arm, whose pins
+          now come from the registry's lockfile, with the UI guides balanced to
+          within 5%. The run still waits on: held-out tasks, in a private
+          repository that does not exist yet; the <code>PLAN.md</code> itself;
+          the Leptos and React arms run end to end; and, for the backend family,
+          probe scoring in the runner, tasks B2–B5 and the other-language arms.
+        </p>
+        <p>
+          <strong>
+            The kill criterion is Mzizi against the best existing language for
+            each kind of task
+          </strong>
+          (
+          <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0009-comparison-benchmark.md">
+            RFC-0009
+          </a>{" "}
+          §6). The aim is to rank with the top languages, not only to beat
+          Dioxus or Leptos. Within a task family, the bar on each of the three
+          metrics is the best value any existing language reached, and Mzizi
+          must beat it on two of the three, on held-out tasks, with the ~7B
+          model. A win counts only when a paired bootstrap's 95% interval for
+          the difference excludes zero. Phase 0 passes only if both gating
+          families, UI (<code>ui-spec</code>) and <code>backend</code>, pass.
+          None of that has been measured. If it shows no measurable advantage,
+          nothing downstream matters. Treat every claim on this site as a design
+          intent with an argument behind it, not a result.
+        </p>
+        <p>
+          Every run is published, whichever way it falls. Each one lands in{" "}
+          <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results">
+            <code>benchmarks/results/</code>
+          </a>{" "}
+          in <code>mzizi-dev/mzizi</code>, raw episodes included. A held-out run
+          publishes its scores on the day; its task texts are published when
+          that task set is retired.
+        </p>
       </details>
     </Alert>
 
     <ul class="figs">
-      <li class="fig"><b>771</b><span>tests, 38 suites (770 pass, 1 ignored)</span></li>
-      <li class="fig"><b>29</b><span>contract clauses in the nine primitives, all passing</span></li>
-      <li class="fig"><b>33,540</b><span>lines of Rust in the compiler</span></li>
-      <li class="fig"><b>4</b><span>pilots run, 0 showing an advantage</span></li>
+      <li class="fig">
+        <b>771</b>
+        <span>tests, 38 suites (770 pass, 1 ignored)</span>
+      </li>
+      <li class="fig">
+        <b>29</b>
+        <span>contract clauses in the nine primitives, all passing</span>
+      </li>
+      <li class="fig">
+        <b>33,540</b>
+        <span>lines of Rust in the compiler</span>
+      </li>
+      <li class="fig">
+        <b>4</b>
+        <span>pilots run, 0 showing an advantage</span>
+      </li>
     </ul>
     <p class="provenance">
       <span>
-        Compiler figures from a fresh build of <code>mzizi-dev/mzizi</code> measured at{" "}
-        <code>{MEASURED_COMMIT}</code>, a commit no longer in the repository's history: the same release is{" "}
-        <code>v0.12.0</code>, <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}><code>{LANG_COMMIT}</code></a>,{" "}
-        and <code>compiler/</code> is unchanged between it and <code>main</code> (<code>f9bea2b</code>, v0.13.0). The
-        test count was re-measured at <code>main</code> on 12 November 2026 on Linux (16 GB):{" "}
-        <code>cargo test --workspace</code> ran 771 tests in 38 suites (cargo's result blocks, 30 of them holding tests);
-        770 passed, none failed, and one is ignored because it needs <code>axum</code> and <code>tokio</code> in the cargo
-        cache (the language's <code>lowering</code> job runs it). Lines in <code>compiler/src</code> (33,540, counted at <code>main</code>), the
-        harness definition (197 entries, 49 pending codes, the same SHA-256) and <code>mz contract</code> over{" "}
-        <code>primitives/*.mz</code> are as at <code>v0.12.0</code>. The earlier macOS run of 767 tests killed one, a range too
-        long to hold in memory; on this machine it passed. Pilots from{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results"
-          ><code>benchmarks/results/</code></a
-        >: two dated 2026-09-27 and two dated 2026-10-29.
+        Compiler figures from a fresh build of <code>mzizi-dev/mzizi</code>{" "}
+        measured at <code>{MEASURED_COMMIT}</code>, a commit no longer in the
+        repository's history: the same release is <code>v0.12.0</code>,{" "}
+        <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
+          <code>{LANG_COMMIT}</code>
+        </a>
+        , and <code>compiler/</code> is unchanged between it and{" "}
+        <code>main</code> (<code>f9bea2b</code>, v0.13.0). The test count was
+        {" re-measured at "}
+        <code>main</code> on 12 November 2026 on Linux (16 GB):{" "}
+        <code>cargo test --workspace</code> ran 771 tests in 38 suites (cargo's
+        result blocks, 30 of them holding tests); 770 passed, none failed, and
+        one is ignored because it needs <code>axum</code> and <code>tokio</code>{" "}
+        in the cargo cache (the language's <code>lowering</code> job runs it).
+        Lines in <code>compiler/src</code> (33,540, counted at <code>main</code>
+        ), the harness definition (197 entries, 49 pending codes, the same
+        SHA-256) and <code>mz contract</code> over <code>primitives/*.mz</code>{" "}
+        are as at <code>v0.12.0</code>. The earlier macOS run of 767 tests
+        killed one, a range too long to hold in memory; on this machine it
+        passed. Pilots from{" "}
+        <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results">
+          <code>benchmarks/results/</code>
+        </a>
+        : two dated 2026-09-27 and two dated 2026-10-29.
       </span>
     </p>
 
     <details class="status-more">
       <summary>A program that runs, and where the work stands</summary>
-    <h2 class="progress-title" id="program">A program, on main since the 8 October release</h2>
-    <p>
-      One of the example programs CI runs, unedited: a function that fails with
-      an error, a caller that handles it with <code>match</code>, one that
-      propagates it with <code>try</code>, and a <code>main</code> that returns
-      a result. The output is what <code>mz run</code> printed.
-    </p>
-    <ProgramRun program={errorsProgram} />
+      <h2 class="progress-title" id="program">
+        A program, on main since the 8 October release
+      </h2>
+      <p>
+        One of the example programs CI runs, unedited: a function that fails
+        with an error, a caller that handles it with <code>match</code>, one
+        that propagates it with <code>try</code>, and a <code>main</code> that
+        returns a result. The output is what <code>mz run</code> printed.
+      </p>
+      <ProgramRun program={errorsProgram} />
 
-    <h2 class="progress-title" id="where">Where it stands: shipped, next, and in progress</h2>
-    <Progress />
+      <h2 class="progress-title" id="where">
+        Where it stands: shipped, next, and in progress
+      </h2>
+      <Progress />
     </details>
   </Section>
 
@@ -561,87 +659,113 @@ const toolchain = [
       description="Mzizi aims to be the language you choose instead of TypeScript, Python or C++. Phase 0 builds it as a programming language, measured against the best existing language for each kind of task. This is the question the benchmark puts, not a table of results: nothing below has been measured yet."
     />
     <ul class="card-list families">
-      {
-        families.map((f) => (
-          <li>
-            <Card padding="sm" className="h-full flow">
-              <Badge variant={f.gating ? "default" : "outline"} size="sm">
-                {f.role}
-              </Badge>
-              <h3>
-                {f.title}
-                {f.id !== "public" && (
-                  <>
-                    {" "}
-                    <code>{f.id}</code>
-                  </>
-                )}
-              </h3>
-              <p>{f.input}</p>
-              {f.arms.length > 0 && (
-                <ul class="arms" aria-label={`Languages ${f.id} measures Mzizi against`}>
-                  {f.arms.map((a) => (
-                    <li>
-                      <span>{a.lang}</span>
-                      <span class="state">{a.state}</span>
-                    </li>
-                  ))}
-                </ul>
+      {families.map((f) => (
+        <li>
+          <Card padding="sm" className="h-full flow">
+            <Badge variant={f.gating ? "default" : "outline"} size="sm">
+              {f.role}
+            </Badge>
+            <h3>
+              {f.title}
+              {f.id !== "public" && (
+                <>
+                  {" "}
+                  <code>{f.id}</code>
+                </>
               )}
-              <p class="state">{f.mzizi}</p>
-            </Card>
-          </li>
-        ))
-      }
+            </h3>
+            <p>{f.input}</p>
+            {f.arms.length > 0 && (
+              <ul
+                class="arms"
+                aria-label={`Languages ${f.id} measures Mzizi against`}
+              >
+                {f.arms.map((a) => (
+                  <li>
+                    <span>{a.lang}</span>
+                    <span class="state">{a.state}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="state">{f.mzizi}</p>
+          </Card>
+        </li>
+      ))}
     </ul>
     <Card className="flow mt-6">
       <p>
-        <strong>The bar.</strong> Within each gating family, the bar on each of the
-        three metrics (tokens, iterations to a clean check, defect rate) is the best
-        value any of those languages reaches, and Mzizi has to beat it on two of the
-        three, on held-out tasks, with the ~7B open-weight model. Phase 0 passes only
-        if both <code>ui-spec</code> and <code>backend</code> pass. The RFC says what
-        to expect first: on today's compiler, a loss is the likely outcome (§6.5).
+        <strong>The bar.</strong> Within each gating family, the bar on each of
+        the three metrics (tokens, iterations to a clean check, defect rate) is
+        the best value any of those languages reaches, and Mzizi has to beat it
+        on two of the three, on held-out tasks, with the ~7B open-weight model.
+        Phase 0 passes only if both <code>ui-spec</code> and{" "}
+        <code>backend</code> pass. The RFC says what to expect first: on today's
+        compiler, a loss is the likely outcome (§6.5).
       </p>
       <p>
         <strong>Every run is published</strong>, whichever way it falls, in{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results"
-          ><code>benchmarks/results/</code></a
-        >. The latest are{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-3-frontier/RUN.md">pilot 3</a> and{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-4-haiku/RUN.md">pilot 4</a>, which declare no pass or
-        fail and separated no arms; the last to compare the arms on a ~7B model is{" "}
-        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-09-27-pilot-2/RUN.md">pilot 2's write-up</a
-        >, whose result, stated first, is that “this pilot does not show a measurable
-        advantage for Mzizi.”
+        <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results">
+          <code>benchmarks/results/</code>
+        </a>
+        . The latest are{" "}
+        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-3-frontier/RUN.md">
+          pilot 3
+        </a>{" "}
+        and{" "}
+        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-10-29-pilot-4-haiku/RUN.md">
+          pilot 4
+        </a>
+        , which declare no pass or fail and separated no arms; the last to
+        compare the arms on a ~7B model is{" "}
+        <a href="https://github.com/mzizi-dev/mzizi/blob/main/benchmarks/results/2026-09-27-pilot-2/RUN.md">
+          pilot 2's write-up
+        </a>
+        , whose result, stated first, is that “this pilot does not show a
+        measurable advantage for Mzizi.”
       </p>
     </Card>
     <p class="section-links">
-      <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0009-comparison-benchmark.md"
-        >RFC-0009, the comparison benchmark →</a
-      >
-      {" "}<a href={CHARTER}>The charter, v0.4 §4 →</a>
-      {" "}<a href={TRACKER}>What still has to be built →</a>
+      <a href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0009-comparison-benchmark.md">
+        RFC-0009, the comparison benchmark →
+      </a>{" "}
+      <a href={CHARTER}>The charter, v0.4 §4 →</a>{" "}
+      <a href={TRACKER}>What still has to be built →</a>
     </p>
   </Section>
 
   <Section id="why" bg="secondary" border>
-    <SectionHeader eyebrow="Why" title="Rust underneath, machine authorship on top" />
+    <SectionHeader
+      eyebrow="Why"
+      title="Rust underneath, machine authorship on top"
+    />
     <div class="grid-3 pillars">
       <Card className="flow">
         <h3>Rust is the platform</h3>
-        <p>No borrows, lifetimes or ownership in what you write. Today only a service lowers, to a local Rust + axum package; no component lowers yet.</p>
+        <p>
+          No borrows, lifetimes or ownership in what you write. Today only a
+          service lowers, to a local Rust + axum package; no component lowers
+          yet.
+        </p>
       </Card>
       <Card className="flow">
         <h3>A different bottleneck</h3>
-        <p>Built for an agent iterating against a compiler: error density and tokens read are first-order metrics.</p>
+        <p>
+          Built for an agent iterating against a compiler: error density and
+          tokens read are first-order metrics.
+        </p>
       </Card>
       <Card className="flow">
         <h3>Small models first</h3>
-        <p>The headline model is a ~7B open-weight one. A design intent, not a result.</p>
+        <p>
+          The headline model is a ~7B open-weight one. A design intent, not a
+          result.
+        </p>
       </Card>
     </div>
-    <p class="section-links"><a href="/language">The argument, in full →</a></p>
+    <p class="section-links">
+      <a href="/language">The argument, in full →</a>
+    </p>
   </Section>
 
   <Section id="contracts">
@@ -649,18 +773,26 @@ const toolchain = [
     <div class="grid-3 pillars">
       <Card className="flow">
         <Badge variant="outline" className="mb-3">Today</Badge>
-        <p><code>primitives/button.mz</code> says every size is at least 48px tall. Break one and <code>mz contract</code> names the line.</p>
+        <p>
+          <code>primitives/button.mz</code> says every size is at least 48px
+          tall. Break one and <code>mz contract</code> names the line.
+        </p>
       </Card>
       <Card className="flow">
         <Badge variant="outline" className="mb-3">The rule</Badge>
-        <p>Components and services carry one today. Language functions and records are design, not code.</p>
+        <p>
+          Components and services carry one today. Language functions and
+          records are design, not code.
+        </p>
       </Card>
       <Card className="flow">
         <Badge variant="outline" className="mb-3">Not yet</Badge>
         <p>It checks declarations against the contract, nothing rendered.</p>
       </Card>
     </div>
-    <p class="section-links"><a href="#bench">Try it in the bench ↑</a></p>
+    <p class="section-links">
+      <a href="#bench">Try it in the bench ↑</a>
+    </p>
   </Section>
 
   <Section id="what-it-is" bg="secondary" border>
@@ -679,46 +811,40 @@ const toolchain = [
       ]}
     >
       <ul slot="is" class="card-list">
-        {
-          isList.map((n) => (
-            <li>
-              <Card padding="sm" className="h-full">
-                <details class="fold">
-                  <summary>{n.what}</summary>
-                  <p>{n.note}</p>
-                </details>
-              </Card>
-            </li>
-          ))
-        }
+        {isList.map((n) => (
+          <li>
+            <Card padding="sm" className="h-full">
+              <details class="fold">
+                <summary>{n.what}</summary>
+                <p>{n.note}</p>
+              </details>
+            </Card>
+          </li>
+        ))}
       </ul>
       <ul slot="isnt" class="card-list">
-        {
-          isntList.map((n) => (
-            <li>
-              <Card padding="sm" className="h-full">
-                <details class="fold">
-                  <summary>{n.what}</summary>
-                  <p>{n.note}</p>
-                </details>
-              </Card>
-            </li>
-          ))
-        }
+        {isntList.map((n) => (
+          <li>
+            <Card padding="sm" className="h-full">
+              <details class="fold">
+                <summary>{n.what}</summary>
+                <p>{n.note}</p>
+              </details>
+            </Card>
+          </li>
+        ))}
       </ul>
       <ul slot="direction" class="card-list">
-        {
-          direction.map((d) => (
-            <li>
-              <Card padding="sm" className="h-full">
-                <details class="fold">
-                  <summary>{d.what}</summary>
-                  <p>{d.note}</p>
-                </details>
-              </Card>
-            </li>
-          ))
-        }
+        {direction.map((d) => (
+          <li>
+            <Card padding="sm" className="h-full">
+              <details class="fold">
+                <summary>{d.what}</summary>
+                <p>{d.note}</p>
+              </details>
+            </Card>
+          </li>
+        ))}
       </ul>
     </StaticTabs>
     <p class="section-links">
@@ -733,22 +859,22 @@ const toolchain = [
       description="The toolchain is not the language. The mz compiler implements it; the rest gives an agent a denser loop, measures whether the language works, and puts the components and docs within an agent's reach. Each is meant to attach natively to the harness at the core of the language, whose first slice (mz harness) is built and whose plugin host is not."
     />
     <ul class="card-list">
-      {
-        toolchain.map((t) => (
-          <li>
-            <Card padding="sm" className="h-full">
-              <Badge variant="outline" size="sm" className="mb-2">{t.kind}</Badge>
-              <a class="card-title" href={t.href}>
-                {t.name}
-              </a>
-              <details class="fold">
-                <summary>What it does</summary>
-                <p>{t.note}</p>
-              </details>
-            </Card>
-          </li>
-        ))
-      }
+      {toolchain.map((t) => (
+        <li>
+          <Card padding="sm" className="h-full">
+            <Badge variant="outline" size="sm" className="mb-2">
+              {t.kind}
+            </Badge>
+            <a class="card-title" href={t.href}>
+              {t.name}
+            </a>
+            <details class="fold">
+              <summary>What it does</summary>
+              <p>{t.note}</p>
+            </details>
+          </Card>
+        </li>
+      ))}
     </ul>
   </Section>
 
@@ -759,59 +885,87 @@ const toolchain = [
       description="Built to support the language, as its UI layer (Rust first) and where its output is meant to land. Supplying the benchmark's UI tasks is one of their jobs, not what they are."
     />
     <p class="lede">
-      The UI layer Mzizi's output is meant to land on, Rust first, and the fixed ground
-      truth the benchmark's UI tasks are drawn from. React builds stay installable; new
-      work goes to Rust.
+      The UI layer Mzizi's output is meant to land on, Rust first, and the fixed
+      ground truth the benchmark's UI tasks are drawn from. React builds stay
+      installable; new work goes to Rust.
     </p>
 
     <ul class="figs">
-      <li class="fig"><b>{rustCount}</b><span>components in Rust, as Mzizi Roots</span></li>
-      <li class="fig"><b>{total}</b><span>components in the registry, each with a React build</span></li>
+      <li class="fig">
+        <b>{rustCount}</b>
+        <span>components in Rust, as Mzizi Roots</span>
+      </li>
+      <li class="fig">
+        <b>{total}</b>
+        <span>components in the registry, each with a React build</span>
+      </li>
     </ul>
 
     <div class="flow roots-install">
       <p>
         A Roots component's Rust source is served at{" "}
-        <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>, and each document names the
-        crate its component ships in:
+        <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>, and each document names
+        the crate its component ships in:
       </p>
       <RustCrates crates={crates} />
 
       <p>
-        <a href="/cli#install">How to install either build →</a> The React build of
-        every component installs with shadcn:
+        <a href="/cli#install">How to install either build →</a> The React build
+        of every component installs with shadcn:
       </p>
 
-      <code class="cmd lead"
-        >npx shadcn@latest add <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span></code
-      >
+      <code class="cmd lead">
+        npx shadcn@latest add{" "}
+        <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
+      </code>
 
       <p class="provenance">
         <span>
-          Counts read from <code>{CANONICAL_BASE}/ui</code> and <code>/rs/&lt;name&gt;</code>, and crates.io checked, when this page was built,{" "}
-          <time datetime={builtAt}>{builtAt}</time>.
+          Counts read from <code>{CANONICAL_BASE}/ui</code> and{" "}
+          <code>/rs/&lt;name&gt;</code>, and crates.io checked, when this page
+          was built, <time datetime={builtAt}>{builtAt}</time>.
         </span>
         <a href={`${CANONICAL_BASE}/ui`}>Read the JSON</a>
       </p>
     </div>
 
     <div class="button-row">
-      <a class={buttonVariants({ variant: "primary" })} href="/components#roots"
-        >The {rustCount} Roots components</a
+      <a
+        class={buttonVariants({ variant: "primary" })}
+        href="/components#roots"
       >
-      <a class={buttonVariants({ variant: "outline" })} href="/components">Browse all {total}</a>
-      <a class={buttonVariants({ variant: "ghost" })} href="/playground">Previews →</a>
-      <a class={buttonVariants({ variant: "ghost" })} href="/architecture">The DNA helix →</a>
-      <a class={buttonVariants({ variant: "ghost" })} href="/tokens">The tokens →</a>
+        The {rustCount} Roots components
+      </a>
+      <a class={buttonVariants({ variant: "outline" })} href="/components">
+        Browse all {total}
+      </a>
+      <a class={buttonVariants({ variant: "ghost" })} href="/playground">
+        Previews →
+      </a>
+      <a class={buttonVariants({ variant: "ghost" })} href="/architecture">
+        The DNA helix →
+      </a>
+      <a class={buttonVariants({ variant: "ghost" })} href="/tokens">
+        The tokens →
+      </a>
     </div>
   </Section>
 
   <Section id="where">
     <SectionHeader eyebrow="The estate" title="Where things are" />
-    <p class="lede">What is live, what is not yet, and what each repository holds.</p>
+    <p class="lede">
+      What is live, what is not yet, and what each repository holds.
+    </p>
     <div class="button-row">
-      <a class={buttonVariants({ variant: "primary" })} href="/ecosystem">The ecosystem, repository by repository</a>
-      <a class={buttonVariants({ variant: "outline" })} href="https://github.com/mzizi-dev">The org on GitHub</a>
+      <a class={buttonVariants({ variant: "primary" })} href="/ecosystem">
+        The ecosystem, repository by repository
+      </a>
+      <a
+        class={buttonVariants({ variant: "outline" })}
+        href="https://github.com/mzizi-dev"
+      >
+        The org on GitHub
+      </a>
     </div>
   </Section>
 
@@ -821,33 +975,41 @@ const toolchain = [
         <SectionHeader eyebrow="For agents" title="For agents" />
         <Card className="flow mt-6">
           <p>
-            <a href="/llms.txt"><code>/llms.txt</code></a> is the machine-readable
-            summary of this site and the ecosystem it points at: the same facts as
-            these pages, without the chrome.
+            <a href="/llms.txt">
+              <code>/llms.txt</code>
+            </a>{" "}
+            is the machine-readable summary of this site and the ecosystem it
+            points at: the same facts as these pages, without the chrome.
           </p>
           <p>
-            <a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a> names
-            the one public MCP server in this ecosystem. It is free and needs no sign-in,
-            except for the Fundi tools, which file into the console's issue desk and so
-            need a console user. Discover its tools with the standard{" "}
-            <code>tools/list</code> request rather than trusting any list written down
-            here, which can go stale.
+            <a href="/.well-known/mcp.json">
+              <code>/.well-known/mcp.json</code>
+            </a>{" "}
+            names the one public MCP server in this ecosystem. It is free and
+            needs no sign-in, except for the Fundi tools, which file into the
+            console's issue desk and so need a console user. Discover its tools
+            with the standard <code>tools/list</code> request rather than
+            trusting any list written down here, which can go stale.
           </p>
           <p>
-            Do not hardcode component counts, versions or token values read from any
-            page. The registry API, built from the registry's repository files, is
-            the only authoritative source for them.
+            Do not hardcode component counts, versions or token values read from
+            any page. The registry API, built from the registry's repository
+            files, is the only authoritative source for them.
           </p>
         </Card>
       </div>
       <div>
-        <SectionHeader eyebrow="Naming" title="One language, and what supports it" />
+        <SectionHeader
+          eyebrow="Naming"
+          title="One language, and what supports it"
+        />
         <Card className="flow mt-6">
           <p>
             <strong>Mzizi is a programming language.</strong> The toolchain (the{" "}
-            <code>mz</code> compiler, CLI, MCP server, skills, benchmark harness) supports it.
-            The components (<code>{total}</code> in the registry, Mzizi Roots) are its UI layer
-            and ship now; the language has not yet shown the advantage it is designed for.
+            <code>mz</code> compiler, CLI, MCP server, skills, benchmark
+            harness) supports it. The components (<code>{total}</code> in the
+            registry, Mzizi Roots) are its UI layer and ship now; the language
+            has not yet shown the advantage it is designed for.
           </p>
         </Card>
       </div>
@@ -878,7 +1040,10 @@ const toolchain = [
     let h = Object.assign({}, init);
 
     function esc(s) {
-      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     function evaluate() {
@@ -896,10 +1061,22 @@ const toolchain = [
         });
       }
       if (h.default !== 56) {
-        fails.push({ ln: 48, msg: "`button_size.default height is 56` does not hold — it is " + h.default + ", not 56" });
+        fails.push({
+          ln: 48,
+          msg:
+            "`button_size.default height is 56` does not hold — it is " +
+            h.default +
+            ", not 56",
+        });
       }
       if (h.sm !== 48) {
-        fails.push({ ln: 49, msg: "`button_size.sm height is 48` does not hold — it is " + h.sm + ", not 48" });
+        fails.push({
+          ln: 49,
+          msg:
+            "`button_size.sm height is 48` does not hold — it is " +
+            h.sm +
+            ", not 48",
+        });
       }
       return fails;
     }
@@ -922,7 +1099,10 @@ const toolchain = [
       for (const f of fails) bad[f.ln] = true;
 
       let src = "";
-      src += line(17, '  <span class="kw">enum</span> <span class="ty">button_size</span>');
+      src += line(
+        17,
+        '  <span class="kw">enum</span> <span class="ty">button_size</span>',
+      );
       order.forEach(function (k, i) {
         const low = h[k] < 48;
         src +=
@@ -938,13 +1118,13 @@ const toolchain = [
           k +
           ' height">−</button><output>' +
           h[k] +
-          "</output><button type=\"button\" data-k=\"" +
+          '</output><button type="button" data-k="' +
           k +
           '" data-d="4" aria-label="Increase ' +
           k +
           ' height">+</button></span></div>';
       });
-      src += line(23, "  <span class=\"kw\">end</span>");
+      src += line(23, '  <span class="kw">end</span>');
       src += line("&#8942;", "");
       src += line(46, '  <span class="kw">contract</span>');
       src += line(
@@ -962,14 +1142,22 @@ const toolchain = [
         '    <span class="ty">button_size</span>.sm height <span class="kw">is</span> <span class="num">48</span>',
         bad[49] ? "fail-ln" : "",
       );
-      src += line(50, '    <span class="ty">button_variant</span>.default class <span class="kw">contains</span> "bg-primary"');
+      src += line(
+        50,
+        '    <span class="ty">button_variant</span>.default class <span class="kw">contains</span> "bg-primary"',
+      );
       src += line(51, '    slot <span class="kw">is</span> "button"');
-      src += line(52, "  <span class=\"kw\">end</span>");
+      src += line(52, '  <span class="kw">end</span>');
       srcEl.innerHTML = src;
 
       let out = '<div class="cmd">$ mz contract primitives/button.mz</div>';
       fails.forEach(function (f) {
-        out += '<div class="e">button.mz:' + f.ln + ":5: error [MZ0603] " + esc(f.msg) + "</div>";
+        out +=
+          '<div class="e">button.mz:' +
+          f.ln +
+          ":5: error [MZ0603] " +
+          esc(f.msg) +
+          "</div>";
       });
       out +=
         '<div class="' +
@@ -986,9 +1174,14 @@ const toolchain = [
       const b = e.target.closest("button[data-k]");
       if (!b) return;
       const k = b.getAttribute("data-k");
-      h[k] = Math.max(24, Math.min(80, h[k] + Number(b.getAttribute("data-d"))));
+      h[k] = Math.max(
+        24,
+        Math.min(80, h[k] + Number(b.getAttribute("data-d"))),
+      );
       render();
-      const again = srcEl.querySelector('button[data-k="' + k + '"][data-d="' + b.getAttribute("data-d") + '"]');
+      const again = srcEl.querySelector(
+        'button[data-k="' + k + '"][data-d="' + b.getAttribute("data-d") + '"]',
+      );
       if (again) again.focus();
     });
     resetBtn.addEventListener("click", function () {

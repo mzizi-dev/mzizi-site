@@ -16,7 +16,11 @@
 import Site from "../layouts/Site.astro";
 import RustCrates from "../components/RustCrates.astro";
 import ProgramRun from "../components/ProgramRun.astro";
-import { controlProgram, PROGRAMS_COMMIT, PROGRAMS_RELEASE_COMMIT } from "../lib/programs";
+import {
+  controlProgram,
+  PROGRAMS_COMMIT,
+  PROGRAMS_RELEASE_COMMIT,
+} from "../lib/programs";
 import {
   getComponentRecords,
   rustCrates,
@@ -51,21 +55,28 @@ const atLeast = (version: string, floor: string) => {
   }
   return !prerelease;
 };
-const allPublished = crates.length > 0 && crates.every(({ status }) => status.state === "published");
+const allPublished =
+  crates.length > 0 &&
+  crates.every(({ status }) => status.state === "published");
 // Examples for the two largest crates, read from the API: `mz add <component>`
 // records that component's crate.
 const crateExamples = crates.slice(0, 2).map(({ name, components }) => ({
   crate: name,
   component: [...components].sort()[0],
 }));
-const installerShipped = cli.state === "published" && atLeast(cli.version, INSTALLER_SINCE);
+const installerShipped =
+  cli.state === "published" && atLeast(cli.version, INSTALLER_SINCE);
 // `--target astro` shipped in 0.7.0: it installs a component's pure `.astro`
 // from `/v1/astro/<name>`. Before that the CLI refused Astro projects.
 const ASTRO_SINCE = "0.7.0";
-const astroShipped = cli.state === "published" && atLeast(cli.version, ASTRO_SINCE);
+const astroShipped =
+  cli.state === "published" && atLeast(cli.version, ASTRO_SINCE);
 
 const mzCommands = [
-  { cmd: "mz check <file.mz>", what: "Does it compile. Human-readable diagnostics." },
+  {
+    cmd: "mz check <file.mz>",
+    what: "Does it compile. Human-readable diagnostics.",
+  },
   {
     cmd: "mz check --agent <file.mz>",
     what: "The same check as NDJSON: one line per real error with an exact span, a plain-language message and a fix tagged exact or guess, then a summary line.",
@@ -78,9 +89,18 @@ const mzCommands = [
     cmd: "mz fix <file.mz>",
     what: "Applies every fix tagged exact in one pass, writes the file, and re-checks it.",
   },
-  { cmd: "mz outline <file.mz>", what: "The interface only, as valid Mzizi: what an agent loads instead of reading the source." },
-  { cmd: "mz hash <file.mz>", what: "The root hash of the content-addressed IR, and the stored node count." },
-  { cmd: "mz ir <file.mz>", what: "Every IR node with its hash and structural path." },
+  {
+    cmd: "mz outline <file.mz>",
+    what: "The interface only, as valid Mzizi: what an agent loads instead of reading the source.",
+  },
+  {
+    cmd: "mz hash <file.mz>",
+    what: "The root hash of the content-addressed IR, and the stored node count.",
+  },
+  {
+    cmd: "mz ir <file.mz>",
+    what: "Every IR node with its hash and structural path.",
+  },
   {
     cmd: "mz build <file.mz> --out <dir>",
     what: "Lowers a service to a local Rust + axum package, which builds with Cargo and serves HTTP (RFC-0011 §8), or a program to a Cargo package with no dependencies (RFC-0013 §13). No component lowers yet, and there is no Workers, Containers or WebAssembly target.",
@@ -106,28 +126,35 @@ const mzCommands = [
   <div class="prose">
     <p>
       <code>mz</code> is the binary in{" "}
-      <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>. There is no
-      release and no published binary yet, so it is built from a checkout, with
-      nothing beyond stable Rust:
+      <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>. There is
+      no release and no published binary yet, so it is built from a checkout,
+      with nothing beyond stable Rust:
     </p>
   </div>
-  <code class="cmd lead">{"git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi/compiler"}</code>
-  <code class="cmd lead">cargo run --bin mz -- contract ../primitives/button.mz</code>
+  <code class="cmd lead">
+    {"git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi/compiler"}
+  </code>
+  <code class="cmd lead">
+    cargo run --bin mz -- contract ../primitives/button.mz
+  </code>
 
   <div class="scroller">
     <table>
       <thead>
-        <tr><th>Command</th><th>What it does</th></tr>
+        <tr>
+          <th>Command</th>
+          <th>What it does</th>
+        </tr>
       </thead>
       <tbody>
-        {
-          mzCommands.map((c) => (
-            <tr>
-              <td><code>{c.cmd}</code></td>
-              <td>{c.what}</td>
-            </tr>
-          ))
-        }
+        {mzCommands.map((c) => (
+          <tr>
+            <td>
+              <code>{c.cmd}</code>
+            </td>
+            <td>{c.what}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -135,18 +162,23 @@ const mzCommands = [
     Designed but not built: <code>mz refs</code>, <code>mz path</code>,{" "}
     <code>mz patch</code>, <code>mz diff</code>, <code>mz test</code>,{" "}
     <code>mz fmt</code> and <code>mz run --agent</code> (see{" "}
-    <a href="https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md"
-      >what still has to be built</a
-    >). More captured output is on{" "}
+    <a href="https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md">
+      what still has to be built
+    </a>
+    ). More captured output is on{" "}
     <a href="/language#trying-it">the language page</a>.
   </p>
 
-  <h3 id="mz-run"><code>mz run</code>: a program, built and run</h3>
+  <h3 id="mz-run">
+    <code>mz run</code>: a program, built and run
+  </h3>
   <div class="prose">
     <p>
-      On <code>main</code> since the 8 October release
-      (<a href="https://github.com/mzizi-dev/mzizi/pull/91">mzizi-dev/mzizi#91</a>).
-      A program has functions, <code>let</code> and <code>var</code>,{" "}
+      On <code>main</code> since the 8 October release (
+      <a href="https://github.com/mzizi-dev/mzizi/pull/91">
+        mzizi-dev/mzizi#91
+      </a>
+      ). A program has functions, <code>let</code> and <code>var</code>,{" "}
       <code>int</code>, <code>float</code>, <code>bool</code> and{" "}
       <code>text</code>, enums, <code>else when</code>, <code>match</code>,{" "}
       <code>for each</code> over a range, <code>while</code>, and errors as
@@ -157,10 +189,11 @@ const mzCommands = [
       <code>examples/control.mz</code> (FizzBuzz, <code>match</code> over an
       enum, an <code>int</code> and a <code>text</code>, loops with{" "}
       <code>break</code> and <code>continue</code>), unedited, and what{" "}
-      <code>mz run</code> printed for it at <code>{PROGRAMS_COMMIT}</code>{" "}
-      (a commit no longer in the repository's history; the same release is{" "}
-      <code>v0.12.0</code>, <code>{PROGRAMS_RELEASE_COMMIT}</code>, and nothing under{" "}
-      <code>examples/</code> or <code>compiler/</code> changed since; it was not run again):
+      <code>mz run</code> printed for it at <code>{PROGRAMS_COMMIT}</code> (a
+      commit no longer in the repository's history; the same release is{" "}
+      <code>v0.12.0</code>, <code>{PROGRAMS_RELEASE_COMMIT}</code>, and nothing
+      under <code>examples/</code> or <code>compiler/</code> changed since; it
+      was not run again):
     </p>
   </div>
   <code class="cmd lead">cargo run --bin mz -- run ../examples/control.mz</code>
@@ -169,26 +202,30 @@ const mzCommands = [
     <p>
       The other example programs (<code>hello</code>, <code>fib</code>,{" "}
       <code>numbers</code>, <code>errors</code>) are in{" "}
-      <a href="https://github.com/mzizi-dev/mzizi/tree/main/examples"
-        ><code>examples/</code></a
-      >; CI runs each one and compares its output with the committed{" "}
+      <a href="https://github.com/mzizi-dev/mzizi/tree/main/examples">
+        <code>examples/</code>
+      </a>
+      ; CI runs each one and compares its output with the committed{" "}
       <code>.expected</code> file.
     </p>
   </div>
 
-  <h3 id="mz-harness"><code>mz harness</code>: the language harness</h3>
+  <h3 id="mz-harness">
+    <code>mz harness</code>: the language harness
+  </h3>
   <div class="prose">
     <p>
-      The language harness is the spine of the language: every feature a
-      program has is registered once, in <code>compiler/src/harness.rs</code>,
-      and <code>mz harness</code> prints that definition for an agent to read
-      (197 entries, 79 distinct diagnostic codes, measured at{" "}
-      <code>{PROGRAMS_COMMIT}</code>, now <code>v0.12.0</code>). Tests hold the compiler and the entries together: a code with no
-      entry, a trigger that stops raising its code, or an example that stops
-      checking or printing its stated output fails the build. Each
-      code's <code>say</code> text and each feature's teaching text are written
-      by hand and not compared with the checker. A component's and a service's
-      codes are not registered yet, and the plugin host is not built.
+      The language harness is the spine of the language: every feature a program
+      has is registered once, in <code>compiler/src/harness.rs</code>, and{" "}
+      <code>mz harness</code> prints that definition for an agent to read (197
+      entries, 79 distinct diagnostic codes, measured at{" "}
+      <code>{PROGRAMS_COMMIT}</code>, now <code>v0.12.0</code>). Tests hold the
+      compiler and the entries together: a code with no entry, a trigger that
+      stops raising its code, or an example that stops checking or printing its
+      stated output fails the build. Each code's <code>say</code> text and each
+      feature's teaching text are written by hand and not compared with the
+      checker. A component's and a service's codes are not registered yet, and
+      the plugin host is not built.
     </p>
   </div>
   <code class="cmd lead">cargo run --bin mz -- harness entry try</code>
@@ -205,8 +242,8 @@ const mzCommands = [
   <code class="cmd lead">curl {CANONICAL_BASE}/rs/&lt;name&gt;</code>
   <div class="prose">
     <p>
-      Each document names the crate its component ships in, and the crate is
-      the install path, not the source. The crates the documents name today:
+      Each document names the crate its component ships in, and the crate is the
+      install path, not the source. The crates the documents name today:
     </p>
   </div>
   <RustCrates crates={crates} />
@@ -214,49 +251,64 @@ const mzCommands = [
     <p>
       {!allPublished && (
         <>
-          Until a crate is published, build against the source from the API or from{" "}
-          <a href="https://github.com/mzizi-dev/mzizi-registry/tree/main/mzizi-rs"
-            ><code>mzizi-registry/mzizi-rs</code></a
-          >.
+          Until a crate is published, build against the source from the API or
+          from{" "}
+          <a href="https://github.com/mzizi-dev/mzizi-registry/tree/main/mzizi-rs">
+            <code>mzizi-registry/mzizi-rs</code>
+          </a>
+          .
         </>
-      )}
-      {" "}<code>npx shadcn add</code> cannot install a Rust document: it rejects the
+      )}{" "}
+      <code>npx shadcn add</code> cannot install a Rust document: it rejects the
       schema.
     </p>
-    <p>The <a href="/components#roots">Roots list</a> shows every component with a Rust implementation.</p>
+    <p>
+      The <a href="/components#roots">Roots list</a> shows every component with
+      a Rust implementation.
+    </p>
   </div>
 
   <h3>React</h3>
   <div class="prose">
     <p>
-      Every component's React (TSX) build installs with shadcn, from its absolute
-      URL. Always the full URL: a bare name resolves against shadcn's own
-      registry and installs a different component.
+      Every component's React (TSX) build installs with shadcn, from its
+      absolute URL. Always the full URL: a bare name resolves against shadcn's
+      own registry and installs a different component.
     </p>
   </div>
-  <code class="cmd lead">npx shadcn@latest add <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span></code>
-  <p class="prose">For example: <code>{installCommand("button")}</code></p>
+  <code class="cmd lead">
+    npx shadcn@latest add{" "}
+    <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
+  </code>
+  <p class="prose">
+    For example: <code>{installCommand("button")}</code>
+  </p>
 
-  <h3 id="mzizi-add"><code>mz add</code>: {astroShipped ? "every target" : "React and Rust"}, one command</h3>
+  <h3 id="mzizi-add">
+    <code>mz add</code>: {astroShipped ? "every target" : "React and Rust"}, one
+    command
+  </h3>
   <div class="prose">
     <p>
-      {
-        installerShipped ? (
-          <>
-            <code>mz add &lt;name&gt;</code> ships in <code>@nyuchi/mzizi-cli</code>{" "}
-            from <code>{INSTALLER_SINCE}</code> (latest on npm: <code>{cli.state === "published" && cli.version}</code>).
-          </>
-        ) : (
-          <>
-            <code>mz add &lt;name&gt;</code> ships in <code>@nyuchi/mzizi-cli</code>{" "}
-            from <code>{INSTALLER_SINCE}</code>; npm could not be checked when this page was built.
-          </>
-        )
-      }{" "}
-      It detects whether a project is {astroShipped ? "React, Rust or Astro" : "React or Rust"}{" "}
-      (<code>--target</code> overrides), resolves registry dependencies by absolute URL, and refuses
-      what it cannot install honestly rather than guessing. No API key and no
-      sign-in.
+      {installerShipped ? (
+        <>
+          <code>mz add &lt;name&gt;</code> ships in{" "}
+          <code>@nyuchi/mzizi-cli</code> from <code>{INSTALLER_SINCE}</code>{" "}
+          (latest on npm:{" "}
+          <code>{cli.state === "published" && cli.version}</code>).
+        </>
+      ) : (
+        <>
+          <code>mz add &lt;name&gt;</code> ships in{" "}
+          <code>@nyuchi/mzizi-cli</code> from <code>{INSTALLER_SINCE}</code>;
+          npm could not be checked when this page was built.
+        </>
+      )}{" "}
+      It detects whether a project is{" "}
+      {astroShipped ? "React, Rust or Astro" : "React or Rust"} (
+      <code>--target</code> overrides), resolves registry dependencies by
+      absolute URL, and refuses what it cannot install honestly rather than
+      guessing. No API key and no sign-in.
     </p>
     <ul>
       <li>
@@ -269,11 +321,13 @@ const mzCommands = [
         crate the component's document names
         {crateExamples.length > 0 && (
           <>
-            {" "}(
+            {" "}
+            (
             {crateExamples.map((example, i) => (
               <>
                 {i > 0 && "; "}
-                <code>mz add {example.component}</code> records <code>{example.crate}</code>
+                <code>mz add {example.component}</code> records{" "}
+                <code>{example.crate}</code>
               </>
             ))}
             )
@@ -288,30 +342,28 @@ const mzCommands = [
         )}
       </li>
       <li>
-        {
-          astroShipped ? (
-            <>
-              <strong>Astro</strong> (from <code>{ASTRO_SINCE}</code>): installs the
-              component's pure <code>.astro</code> from{" "}
-              <code>{CANONICAL_BASE}/astro/&lt;name&gt;</code>, with every registry
-              file it imports, into <code>src/components/mzizi/</code>, and refuses by
-              name a component that has no <code>.astro</code> rather than install its
-              TSX.
-            </>
-          ) : cli.state === "unknown" ? (
-            <>
-              <strong>Astro:</strong> <code>--target astro</code> ships from{" "}
-              <code>{ASTRO_SINCE}</code>; npm could not be checked when this page was
-              built, so this page cannot say whether the latest has it.
-            </>
-          ) : (
-            <>
-              <strong>Astro:</strong> <code>--target astro</code> ships from{" "}
-              <code>{ASTRO_SINCE}</code>, which npm did not have when this page was
-              built; earlier versions refuse an Astro project.
-            </>
-          )
-        }
+        {astroShipped ? (
+          <>
+            <strong>Astro</strong> (from <code>{ASTRO_SINCE}</code>): installs
+            the component's pure <code>.astro</code> from{" "}
+            <code>{CANONICAL_BASE}/astro/&lt;name&gt;</code>, with every
+            registry file it imports, into <code>src/components/mzizi/</code>,
+            and refuses by name a component that has no <code>.astro</code>{" "}
+            rather than install its TSX.
+          </>
+        ) : cli.state === "unknown" ? (
+          <>
+            <strong>Astro:</strong> <code>--target astro</code> ships from{" "}
+            <code>{ASTRO_SINCE}</code>; npm could not be checked when this page
+            was built, so this page cannot say whether the latest has it.
+          </>
+        ) : (
+          <>
+            <strong>Astro:</strong> <code>--target astro</code> ships from{" "}
+            <code>{ASTRO_SINCE}</code>, which npm did not have when this page
+            was built; earlier versions refuse an Astro project.
+          </>
+        )}
       </li>
     </ul>
   </div>
@@ -319,19 +371,22 @@ const mzCommands = [
   <code class="cmd lead">npm install --global @nyuchi/mzizi-cli</code>
   <code class="cmd lead">cargo install mzizi-cli --locked</code>
 
-  <h2 id="agent">The agent commands: <code>mz plan</code> and friends</h2>
+  <h2 id="agent">
+    The agent commands: <code>mz plan</code> and friends
+  </h2>
   <div class="prose">
     <p>
-      The same <code>mz</code> binary (under its old name, <code>fundi</code>) reads your project off
-      disk and plans a Mzizi-aligned change against the registry and skills.{" "}
-      <code>explore</code> runs offline. <code>plan</code> and <code>chat</code>{" "}
-      read the MCP server; without an <code>ANTHROPIC_API_KEY</code>,{" "}
-      <code>plan</code> hands its context to the coding agent that ran it instead
-      of calling a model itself.
+      The same <code>mz</code> binary (under its old name, <code>fundi</code>)
+      reads your project off disk and plans a Mzizi-aligned change against the
+      registry and skills. <code>explore</code> runs offline. <code>plan</code>{" "}
+      and <code>chat</code> read the MCP server; without an{" "}
+      <code>ANTHROPIC_API_KEY</code>, <code>plan</code> hands its context to the
+      coding agent that ran it instead of calling a model itself.
     </p>
     <p>
       The CLI is free, with no gate, and so is the MCP server it reads: nothing
-      needs a sign-in except the Fundi tools (the <code>fundi</code> operation of <code>mzizi_execute</code>, and issue reports through{" "}
+      needs a sign-in except the Fundi tools (the <code>fundi</code> operation
+      of <code>mzizi_execute</code>, and issue reports through{" "}
       <code>mzizi_feedback</code>), which act as your console user.{" "}
       <code>mz login</code> exists for those alone.
     </p>
@@ -339,8 +394,9 @@ const mzCommands = [
 
   <p class="provenance">
     <span>
-      Rust count read from <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>; crates.io and
-      npm checked when this page was built, <time datetime={builtAt}>{builtAt}</time>.
+      Rust count read from <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>;
+      crates.io and npm checked when this page was built,{" "}
+      <time datetime={builtAt}>{builtAt}</time>.
     </span>
   </p>
 </Site>

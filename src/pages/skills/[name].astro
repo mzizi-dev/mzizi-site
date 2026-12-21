@@ -6,7 +6,12 @@
  */
 import { Separator } from "@bundu/ui/ui/separator";
 import Site from "../../layouts/Site.astro";
-import { getSkills, getSkill, builtAt, CANONICAL_BASE } from "../../lib/registry";
+import {
+  getSkills,
+  getSkill,
+  builtAt,
+  CANONICAL_BASE,
+} from "../../lib/registry";
 import { renderMarkdown } from "../../lib/markdown";
 
 export async function getStaticPaths() {
@@ -20,11 +25,16 @@ const body = renderMarkdown(skill.body_mdx);
 const url = `${CANONICAL_BASE}/skills/${skill.name}`;
 ---
 
-<Site title={skill.name} eyebrow="Skill" description={skill.description} lede={skill.description}>
+<Site
+  title={skill.name}
+  eyebrow="Skill"
+  description={skill.description}
+  lede={skill.description}
+>
   <p class="provenance">
     <span>
-      Bundle <code>{version}</code>, read from <code>{url}</code> when this page was built,{" "}
-      <time datetime={builtAt}>{builtAt}</time>.
+      Bundle <code>{version}</code>, read from <code>{url}</code> when this page
+      was built, <time datetime={builtAt}>{builtAt}</time>.
     </span>
     <a href={url}>Read the JSON</a>
   </p>
@@ -33,5 +43,7 @@ const url = `${CANONICAL_BASE}/skills/${skill.name}`;
 
   <article class="prose skill-body" set:html={body} />
 
-  <p><a href="/skills">← All skills</a></p>
+  <p>
+    <a href="/skills">← All skills</a>
+  </p>
 </Site>

@@ -34,68 +34,67 @@ const sorted = [...skills].sort((a, b) => a.name.localeCompare(b.name));
       <span class="stat-value">{version}</span>
       <span class="stat-label">Bundle served by the API</span>
     </li>
-    {
-      npm.state === "published" && (
-        <li>
-          <span class="stat-value">{npm.version}</span>
-          <span class="stat-label">Latest on npm</span>
-        </li>
-      )
-    }
+    {npm.state === "published" && (
+      <li>
+        <span class="stat-value">{npm.version}</span>
+        <span class="stat-label">Latest on npm</span>
+      </li>
+    )}
   </ul>
 
   <p class="provenance">
     <span>
       Read from <code>{CANONICAL_BASE}/skills</code>
-      {npm.state !== "unknown" && <> and the npm registry</>} when this page was built,{" "}
-      <time datetime={builtAt}>{builtAt}</time>.
+      {npm.state !== "unknown" && <> and the npm registry</>} when this page was
+      built, <time datetime={builtAt}>{builtAt}</time>.
     </span>
     <a href={`${CANONICAL_BASE}/skills`}>Read the JSON</a>
   </p>
 
-  {
-    npm.state === "published" && npm.version !== version && (
-      <Alert variant="warning" role="note" className="status prose text-body p-6">
-        <p>
+  {npm.state === "published" && npm.version !== version && (
+    <Alert variant="warning" role="note" className="status prose text-body p-6">
+      <p>
         The API serves bundle <code>{version}</code>; npm's latest{" "}
-        <code>@nyuchi/mzizi-skills</code> is <code>{npm.version}</code>. The pages
-        below show what the API serves. If they disagree with npm, the newer
-        package is the one being maintained.
+        <code>@nyuchi/mzizi-skills</code> is <code>{npm.version}</code>. The
+        pages below show what the API serves. If they disagree with npm, the
+        newer package is the one being maintained.
       </p>
-      </Alert>
-    )
-  }
+    </Alert>
+  )}
 
   <h2>All the skills</h2>
   <div class="cards">
-    {
-      sorted.map((skill) => (
-        <article class="component">
-          <header>
-            <h3>
-              <a href={`/skills/${skill.name}`}>{skill.name}</a>
-            </h3>
-          </header>
-          <p>{skill.description}</p>
-          <code class="cmd">{`${CANONICAL_BASE}/skills/${skill.name}`}</code>
-        </article>
-      ))
-    }
+    {sorted.map((skill) => (
+      <article class="component">
+        <header>
+          <h3>
+            <a href={`/skills/${skill.name}`}>{skill.name}</a>
+          </h3>
+        </header>
+        <p>{skill.description}</p>
+        <code class="cmd">{`${CANONICAL_BASE}/skills/${skill.name}`}</code>
+      </article>
+    ))}
   </div>
 
   <h2>Using them</h2>
   <div class="prose">
     <p>
       <strong>Through the MCP server</strong> at{" "}
-      <a href="https://mcp.mzizi.dev/mcp"><code>mcp.mzizi.dev/mcp</code></a>, which
-      serves the skills bundle as a tool (<code>mzizi_execute</code> with the <code>get_skills</code> operation); its{" "}
-      <code>version</code> field says which bundle it serves. It is free
-      with no sign-in, except the Fundi tools (the <code>fundi</code> operation, and issue reports through <code>mzizi_feedback</code>).
+      <a href="https://mcp.mzizi.dev/mcp">
+        <code>mcp.mzizi.dev/mcp</code>
+      </a>
+      , which serves the skills bundle as a tool (<code>mzizi_execute</code>{" "}
+      with the <code>get_skills</code> operation); its <code>version</code>{" "}
+      field says which bundle it serves. It is free with no sign-in, except the
+      Fundi tools (the <code>fundi</code> operation, and issue reports through{" "}
+      <code>mzizi_feedback</code>).
     </p>
     <p>
-      <strong>Over HTTP</strong>: <code>{CANONICAL_BASE}/skills</code> lists them,{" "}
-      <code>{CANONICAL_BASE}/skills/&lt;name&gt;</code> returns one with its full
-      body, and <code>/skills/summary</code> is the cheap version-drift check.
+      <strong>Over HTTP</strong>: <code>{CANONICAL_BASE}/skills</code> lists
+      them, <code>{CANONICAL_BASE}/skills/&lt;name&gt;</code> returns one with
+      its full body, and <code>/skills/summary</code> is the cheap version-drift
+      check.
     </p>
     <p>
       <strong>From npm</strong>: <code>@nyuchi/mzizi-skills</code>, then{" "}
@@ -104,18 +103,22 @@ const sorted = [...skills].sort((a, b) => a.name.localeCompare(b.name));
     </p>
     <p>
       <strong>As a plugin</strong>: the public <code>mzizi</code> plugin, in{" "}
-      <a href="https://github.com/mzizi-dev/mzizi-registry/tree/main/plugin"><code>mzizi-dev/mzizi-registry</code></a>,
-      installs the seven Markdown skills and connects the MCP server in one step. In Claude Code:{" "}
+      <a href="https://github.com/mzizi-dev/mzizi-registry/tree/main/plugin">
+        <code>mzizi-dev/mzizi-registry</code>
+      </a>
+      , installs the seven Markdown skills and connects the MCP server in one
+      step. In Claude Code:{" "}
       <code>/plugin marketplace add mzizi-dev/mzizi-registry</code>, then{" "}
-      <code>/plugin install mzizi@mzizi</code>. The five dev skills, with their shell scripts and
-      hooks, are a second plugin from the same marketplace, <code>mzizi-dev</code>:{" "}
-      <code>/plugin install mzizi-dev@mzizi</code>. Both carry the same bundle as the API.
+      <code>/plugin install mzizi@mzizi</code>. The five dev skills, with their
+      shell scripts and hooks, are a second plugin from the same marketplace,{" "}
+      <code>mzizi-dev</code>: <code>/plugin install mzizi-dev@mzizi</code>. Both
+      carry the same bundle as the API.
     </p>
     <p>
-      The MCP server needs nothing installed, so a client that cannot install a package
-      can still load the skills. How to connect Claude, ChatGPT, Codex, the Claude and
-      OpenAI APIs, Cursor, VS Code, Gemini CLI and others, and how the skills reach each,
-      is in the docs:{" "}
+      The MCP server needs nothing installed, so a client that cannot install a
+      package can still load the skills. How to connect Claude, ChatGPT, Codex,
+      the Claude and OpenAI APIs, Cursor, VS Code, Gemini CLI and others, and
+      how the skills reach each, is in the docs:{" "}
       <a href="https://docs.mzizi.dev/toolchain/connect">Connect a client</a>.
     </p>
   </div>

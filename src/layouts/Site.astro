@@ -111,8 +111,14 @@ const footerSections = [
     label: "The org",
     links: [
       { href: "https://github.com/mzizi-dev", label: "github.com/mzizi-dev" },
-      { href: "https://github.com/mzizi-dev/mzizi", label: "mzizi (the language)" },
-      { href: "https://github.com/mzizi-dev/mzizi-registry", label: "mzizi-registry" },
+      {
+        href: "https://github.com/mzizi-dev/mzizi",
+        label: "mzizi (the language)",
+      },
+      {
+        href: "https://github.com/mzizi-dev/mzizi-registry",
+        label: "mzizi-registry",
+      },
       { href: "/legal/privacy", label: "Privacy" },
       { href: "/legal/terms", label: "Terms of use" },
     ],
@@ -182,8 +188,16 @@ const crumbs =
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#F3F3F1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#F3F3F1"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0E0D0C"
+      media="(prefers-color-scheme: dark)"
+    />
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -239,7 +253,9 @@ const crumbs =
     <slot name="head" />
   </head>
   <body class={wide ? "wide" : undefined}>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
 
     <MineralStrip />
 
@@ -249,16 +265,14 @@ const crumbs =
         Mzizi
       </a>
       <nav class="site-nav-fast" aria-label="Primary">
-        {
-          fastNav.map((item) => (
-            <a
-              href={item.href}
-              aria-current={here === item.href ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))
-        }
+        {fastNav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={here === item.href ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
       </nav>
       <div class="site-nav-actions">
         <button
@@ -280,7 +294,11 @@ const crumbs =
             </button>
           </Tooltip>
           <Tooltip content="github.com/mzizi-dev" side="bottom">
-            <SocialIcon url="https://github.com/mzizi-dev" label="GitHub" size={20} />
+            <SocialIcon
+              url="https://github.com/mzizi-dev"
+              label="GitHub"
+              size={20}
+            />
           </Tooltip>
           <Tooltip content="Registry API" side="bottom">
             <a href="https://api.mzizi.dev/v1/ui" aria-label="Registry API">
@@ -341,16 +359,14 @@ const crumbs =
       <nav class="drawer-nav" aria-label="Mobile">
         <div class="drawer-section">
           <span class="drawer-eyebrow">Explore</span>
-          {
-            nav.map((item) => (
-              <a
-                href={item.href}
-                aria-current={here === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          }
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={here === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
         <div class="drawer-section">
           <span class="drawer-eyebrow">For agents</span>
@@ -359,36 +375,40 @@ const crumbs =
           <a href="https://api.mzizi.dev/v1/ui">Registry API</a>
         </div>
       </nav>
-      <a class="drawer-cta" href="/components">Browse components</a>
+      <a class="drawer-cta" href="/components">
+        Browse components
+      </a>
     </div>
 
     <main id="main">
-      {
-        bare ? (
-          <slot />
-        ) : (
-          <>
-            <Section space="tight" border container={false} class="page-head">
-              <div class="frame">
-                {crumbs.length > 1 && (
-                  <Breadcrumb items={crumbs} origin={canonical.origin} class="mb-6" />
-                )}
-                <SectionHeader
-                  as="h1"
-                  size="h1"
-                  eyebrow={eyebrow}
-                  title={title}
-                  description={lede}
-                  max="max-w-3xl"
+      {bare ? (
+        <slot />
+      ) : (
+        <>
+          <Section space="tight" border container={false} class="page-head">
+            <div class="frame">
+              {crumbs.length > 1 && (
+                <Breadcrumb
+                  items={crumbs}
+                  origin={canonical.origin}
+                  class="mb-6"
                 />
-              </div>
-            </Section>
-            <div class="frame flow page-body">
-              <slot />
+              )}
+              <SectionHeader
+                as="h1"
+                size="h1"
+                eyebrow={eyebrow}
+                title={title}
+                description={lede}
+                max="max-w-3xl"
+              />
             </div>
-          </>
-        )
-      }
+          </Section>
+          <div class="frame flow page-body">
+            <slot />
+          </div>
+        </>
+      )}
     </main>
 
     <footer data-pagefind-ignore>
@@ -396,7 +416,13 @@ const crumbs =
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="wordmark" href="/">
-              <img class="mark" src="/favicon.svg" alt="" width="24" height="24" />
+              <img
+                class="mark"
+                src="/favicon.svg"
+                alt=""
+                width="24"
+                height="24"
+              />
               Mzizi
             </a>
             <p>
@@ -405,36 +431,40 @@ const crumbs =
               section. Everything public is Apache-2.0.
             </p>
             <p class="footer-contact">
-              Contact:{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Security
-              reports:{" "}
+              Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              Security reports:{" "}
               <a href={`mailto:${SECURITY_EMAIL}`}>{SECURITY_EMAIL}</a>.
             </p>
             <div class="mineral-dots" aria-hidden="true">
-              {minerals.map((name) => <span class={`m-${name}`} />)}
+              {minerals.map((name) => (
+                <span class={`m-${name}`} />
+              ))}
             </div>
           </div>
-          {
-            footerSections.map((section) => (
-              <div class="footer-section">
-                <span class="footer-heading">{section.label}</span>
-                <ul>
-                  {section.links.map((link) => (
-                    <li>
-                      <a href={link.href}>{link.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+          {footerSections.map((section) => (
+            <div class="footer-section">
+              <span class="footer-heading">{section.label}</span>
+              <ul>
+                {section.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
         <div class="footer-bottom">
           <span>© {new Date().getFullYear()} Bundu Foundation</span>
           <div class="footer-social">
-            <SocialIcon url="https://github.com/mzizi-dev" label="Mzizi on GitHub" />
+            <SocialIcon
+              url="https://github.com/mzizi-dev"
+              label="Mzizi on GitHub"
+            />
             <div class="mineral-dots" aria-hidden="true">
-              {minerals.map((name) => <span class={`m-${name}`} />)}
+              {minerals.map((name) => (
+                <span class={`m-${name}`} />
+              ))}
             </div>
           </div>
         </div>
@@ -450,9 +480,13 @@ const crumbs =
       // `fastNav`), so small screens need a real drawer rather than the old
       // always-visible wrapping list, which is what made mobile unusable.
       const toggle = document.getElementById("nav-toggle") as HTMLButtonElement;
-      const closeBtn = document.getElementById("drawer-close") as HTMLButtonElement;
+      const closeBtn = document.getElementById(
+        "drawer-close",
+      ) as HTMLButtonElement;
       const drawer = document.getElementById("mobile-drawer") as HTMLElement;
-      const backdrop = document.getElementById("drawer-backdrop") as HTMLElement;
+      const backdrop = document.getElementById(
+        "drawer-backdrop",
+      ) as HTMLElement;
 
       let lastFocused: HTMLElement | null = null;
 
@@ -508,25 +542,43 @@ const crumbs =
       });
       closeBtn.addEventListener("click", closeDrawer);
       backdrop.addEventListener("click", closeDrawer);
-      drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeDrawer));
+      drawer
+        .querySelectorAll("a")
+        .forEach((link) => link.addEventListener("click", closeDrawer));
 
       // Site search, via Pagefind — indexes the built `dist/` after `astro
       // build` (see the `postbuild` script), so `/pagefind/pagefind.js` only
       // resolves in production, never in `astro dev`.
       interface PagefindResult {
-        data: () => Promise<{ url: string; excerpt: string; meta: Record<string, string> }>;
+        data: () => Promise<{
+          url: string;
+          excerpt: string;
+          meta: Record<string, string>;
+        }>;
       }
       interface PagefindApi {
         init: () => Promise<void>;
         search: (query: string) => Promise<{ results: PagefindResult[] }>;
       }
 
-      const searchTrigger = document.getElementById("search-trigger") as HTMLButtonElement;
-      const searchBackdrop = document.getElementById("search-backdrop") as HTMLElement;
-      const searchDialog = document.getElementById("search-dialog") as HTMLElement;
-      const searchInput = document.getElementById("search-input") as HTMLInputElement;
-      const searchClose = document.getElementById("search-close") as HTMLButtonElement;
-      const searchResults = document.getElementById("search-results") as HTMLElement;
+      const searchTrigger = document.getElementById(
+        "search-trigger",
+      ) as HTMLButtonElement;
+      const searchBackdrop = document.getElementById(
+        "search-backdrop",
+      ) as HTMLElement;
+      const searchDialog = document.getElementById(
+        "search-dialog",
+      ) as HTMLElement;
+      const searchInput = document.getElementById(
+        "search-input",
+      ) as HTMLInputElement;
+      const searchClose = document.getElementById(
+        "search-close",
+      ) as HTMLButtonElement;
+      const searchResults = document.getElementById(
+        "search-results",
+      ) as HTMLElement;
 
       let pagefind: PagefindApi | null = null;
       let lastFocusedSearch: HTMLElement | null = null;
@@ -572,7 +624,13 @@ const crumbs =
         value.replace(
           /[&<>"']/g,
           (char) =>
-            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char,
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char] ?? char,
         );
 
       searchTrigger.addEventListener("click", openSearch);
@@ -580,7 +638,10 @@ const crumbs =
       searchBackdrop.addEventListener("click", closeSearch);
 
       document.addEventListener("keydown", (event: KeyboardEvent) => {
-        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        if (
+          (event.metaKey || event.ctrlKey) &&
+          event.key.toLowerCase() === "k"
+        ) {
           event.preventDefault();
           if (searchDialog.hidden) openSearch();
           else closeSearch();
@@ -600,7 +661,9 @@ const crumbs =
         searchDebounce = setTimeout(async () => {
           const pf = await loadPagefind();
           const { results } = await pf.search(query);
-          const items = await Promise.all(results.slice(0, 8).map((r) => r.data()));
+          const items = await Promise.all(
+            results.slice(0, 8).map((r) => r.data()),
+          );
           searchResults.innerHTML = items.length
             ? items
                 .map(
