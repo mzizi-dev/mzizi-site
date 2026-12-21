@@ -15,9 +15,10 @@ stated fact, an agent-facing file, a redirect, a dependency or a default adds
 an entry under `## [Unreleased]` in the same pull request, saying what a reader
 of the site will see differently. The `changelog / entry required` check fails
 a pull request that doesn't. Pull requests that touch only `.github/`,
-lockfiles or lint config pass without one, and pure CI, lint or typo pull
-requests can carry the `no-changelog` label instead. When a dated section is
-cut, the Unreleased entries move under it.
+lockfiles or lint config pass without one, pure CI, lint or typo pull
+requests can carry the `no-changelog` label instead, and a pull request
+opened by `dependabot[bot]` or labelled `dependencies` passes without one.
+When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
@@ -29,6 +30,10 @@ cut, the Unreleased entries move under it.
 
 - **Changed:** `@bundu/ui` 0.14.0 to 0.17.0 (minor). The site stylesheet draws the search field and stacked footer links at the drawn control floor (`--control-floor`, 28px on a desktop) rather than the lower 24px desktop hit region that 0.17 introduces, so readers see the same sizes as before.
 - **Changed:** `astro` 7.4.12 to 7.4.14, `marked` 18.2.1 to 18.4.0, `@types/react` 19.3.0 to 19.3.3, `playwright` 1.65.1 to 1.65.2, `vite-plus` 1.6.0 to 1.9.0 and `wrangler` 4.163.0 to 4.171.0. `astro2tsx` is paired with the emnapi 1.11.3 runtime. No page, URL or agent-facing file changes.
+
+### Changed — Dependabot updates skip the changelog check (2026-12-14)
+
+The `changelog / entry required` check passes a pull request opened by `dependabot[bot]`, or one labelled `dependencies`. Those updates change a dependency manifest and cannot add a changelog entry themselves. No page, URL or agent-facing file changes; a reader of the site sees no difference.
 
 ### Added — link to the Bundu living laboratory (2026-12-06)
 
