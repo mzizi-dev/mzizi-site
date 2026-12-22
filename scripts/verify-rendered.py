@@ -272,16 +272,22 @@ check("bundu-floor.html", "the desktop floor is 24 × 24 px", "24 × 24 px" in b
 check("bundu-floor.html", "the to-scale drawing is in the HTML", 'aria-label="Target sizes drawn to scale' in text_without_scripts("bundu-floor.html"))
 check("bundu-floor.html", "Mid Gray on Dark is 8.29 : 1, measured", "8.29 : 1" in body)
 check("bundu-floor.html", "dark on light is 17.50 : 1", "17.50 : 1" in body)
+check("bundu-floor.html", "the drawn button size is told apart from the floor",
+      "drawn at 42 px inside the same 45 px hit area" in re.sub(r"\s+", " ", body))
 check("bundu-floor.html", "the change is dated and the previous floor is named",
       "Changed on 19 November 2026" in body and "49 px touch" in body)
 check("bundu-floor.html", "the who-the-floor-serves section renders", "Who the floor serves" in body and "Mbare" in body)
 
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("spacing.html")))
-for heading in ("The number rule", "Number calculator", "Live specimen", "The ladder", "Changes in 4.45"):
+for heading in ("The number rule", "Number calculator", "Live specimen", "The ladder", "Changes in 4.53", "Changes in 4.45"):
     check("spacing.html", f"section “{heading}” renders", heading in body)
 check("spacing.html", "the calculator's answer is in the static HTML", re.search(r'<output id="out"[^>]*>45</output>', text_without_scripts("spacing.html")) is not None)
 check("spacing.html", "the worked examples render with scripts off", "Built from" in body and "3 × 15" in body)
-check("spacing.html", "control heights are decided: 33 and 41", "33 px" in body and "41 px" in body and "42 px" not in body)
+check("spacing.html", "desktop control heights are decided: 33 and 42", "33 px" in body and "41 → 42 px" in re.sub(r"\s+", " ", body))
+# Owner, 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA".
+check("spacing.html", "touch buttons are drawn at 42 px, and 49 px is for a hero button or a call to action",
+      "42 px tall on touch" in re.sub(r"\s+", " ", body) and "Only a hero button or a call to action is 49 px" in re.sub(r"\s+", " ", body))
+check("spacing.html", "the page margins step 17, 28, 35 and 42", "17, 28, 35 and 42 px" in re.sub(r"\s+", " ", body))
 check("spacing.html", "pills use 9 px with a 5 px dense step, not the old 14 px inset", "--space-pill-x" in body and "9 px" in body and "5 px" in body)
 check("spacing.html", "the dense step is explained", "Default and dense" in body and "-dense" in body)
 check("spacing.html", "the phone page edge is 17", "17 px" in body and "page edge" in body.lower())

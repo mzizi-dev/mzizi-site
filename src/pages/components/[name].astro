@@ -85,7 +85,6 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
   eyebrow={rust ? "Mzizi Roots · Rust" : "Component · React build"}
   description={`${item.title}: ${item.description}`}
   lede={item.description}
-  wide
 >
   <ul class="badges component-badges">
     {rust && (
@@ -193,151 +192,158 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
   </div>
 
   {rust ? (
-    <section class="impl impl-rust" id="rust">
+    <section class="impl impl-rust split" id="rust">
       <h2>Mzizi Roots: the Rust implementation</h2>
-      <p class="prose">
-        Written against the same contract and token set as the React build, not
-        translated from it. This is the component as Mzizi presents it.
-      </p>
-
-      <h3>Installing it</h3>
-      <div class="prose">
-        <p>
-          The API names the crate <code>{rust.crate.name}</code> on{" "}
-          <code>{rust.crate.registry}</code>
-          {rust.crate.git && (
-            <>
-              , built from{" "}
-              <a href={rust.crate.git}>{repoLabel(rust.crate.git)}</a>
-            </>
-          )}
-          .{" "}
-          {crate?.state === "published" && (
-            <>
-              It is published, at <code>{crate.version}</code>:
-            </>
-          )}
-          {crate?.state === "absent" && (
-            <>
-              <strong>It is not on crates.io yet</strong>, so there is no{" "}
-              <code>cargo add</code> that works today. Read the source below, or
-              from the API, and build against it.
-            </>
-          )}
-          {crate?.state === "unknown" && (
-            <>
-              Whether it is on crates.io could not be checked when this page was
-              built.
-            </>
-          )}
+      <div class="split-body">
+        <p class="prose">
+          Written against the same contract and token set as the React build,
+          not translated from it. This is the component as Mzizi presents it.
         </p>
-        {crate?.state === "published" && (
-          <code class="cmd lead">cargo add {rust.crate.name}</code>
-        )}
-        <p>
-          <code>npx shadcn add</code> cannot install a Rust document; it rejects
-          the schema. <code>mz add {item.name} --target rust</code> (in{" "}
-          <code>@nyuchi/mzizi-cli</code> 0.6.0+) records the crate rather than
-          copying files
-          {crate?.state === "published"
-            ? ""
-            : ", and refuses while the crate is unpublished"}
-          . <a href="/cli#mzizi-add">How to run it →</a>
+
+        <h3>Installing it</h3>
+        <div class="prose">
+          <p>
+            The API names the crate <code>{rust.crate.name}</code> on{" "}
+            <code>{rust.crate.registry}</code>
+            {rust.crate.git && (
+              <>
+                , built from{" "}
+                <a href={rust.crate.git}>{repoLabel(rust.crate.git)}</a>
+              </>
+            )}
+            .{" "}
+            {crate?.state === "published" && (
+              <>
+                It is published, at <code>{crate.version}</code>:
+              </>
+            )}
+            {crate?.state === "absent" && (
+              <>
+                <strong>It is not on crates.io yet</strong>, so there is no{" "}
+                <code>cargo add</code> that works today. Read the source below,
+                or from the API, and build against it.
+              </>
+            )}
+            {crate?.state === "unknown" && (
+              <>
+                Whether it is on crates.io could not be checked when this page
+                was built.
+              </>
+            )}
+          </p>
+          {crate?.state === "published" && (
+            <code class="cmd lead">cargo add {rust.crate.name}</code>
+          )}
+          <p>
+            <code>npx shadcn add</code> cannot install a Rust document; it
+            rejects the schema. <code>mz add {item.name} --target rust</code>{" "}
+            (in <code>@nyuchi/mzizi-cli</code> 0.6.0+) records the crate rather
+            than copying files
+            {crate?.state === "published"
+              ? ""
+              : ", and refuses while the crate is unpublished"}
+            . <a href="/cli#mzizi-add">How to run it →</a>
+          </p>
+        </div>
+        <code class="cmd">curl {rsUrl}</code>
+
+        {rust.files.map((file) => (
+          <figure class="source" data-pagefind-ignore>
+            <figcaption>
+              <code>{file.path}</code>
+              <Badge variant="outline" size="sm">
+                {file.type}
+              </Badge>
+            </figcaption>
+            <pre><code>{file.content}</code></pre>
+          </figure>
+        ))}
+
+        <p class="provenance">
+          <span>
+            Read from <code>{rsUrl}</code> when this page was built,{" "}
+            <time datetime={builtAt}>{builtAt}</time>
+            {crate && crate.state !== "unknown" && (
+              <>; crates.io checked at the same time</>
+            )}
+            .
+          </span>
+          <a href={rsUrl}>Read the JSON</a>
         </p>
       </div>
-      <code class="cmd">curl {rsUrl}</code>
+    </section>
+  ) : (
+    <section class="impl impl-none split" id="rust">
+      <h2>Rust</h2>
+      <div class="split-body">
+        <p class="prose">
+          <strong>No Rust implementation yet.</strong> <code>{rsUrl}</code>{" "}
+          answers 404: this component ships for React only. Its contract, tokens
+          and variants are in the React build below; a Rust version would be
+          written against those, not translated from the TSX.{" "}
+          <a href="/components#roots">The components that do have one →</a>
+        </p>
+      </div>
+    </section>
+  )}
 
-      {rust.files.map((file) => (
-        <figure class="source" data-pagefind-ignore>
-          <figcaption>
+  <section class="impl impl-react split" id="react">
+    <h2>
+      {rust ? "React build" : "React build (the only implementation today)"}
+    </h2>
+    <div class="split-body">
+      <p class="prose">
+        {rust
+          ? "Secondary: the React (TSX) build keeps working and stays installable, but new work goes to Rust. It is also the benchmark's reference implementation."
+          : "Installable today, and the benchmark's reference implementation. React is deprioritised in Mzizi: it keeps working, but new work goes to Rust."}
+      </p>
+      <code class="cmd lead">{installCommand(item.name)}</code>
+
+      {docLines.length > 0 && (
+        <dl class="facts doc-lines">
+          {docLines.map((line) => (
+            <>
+              <dt>{line.label || "Note"}</dt>
+              <dd>{line.text}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+
+      {detail.files.length === 0 && (
+        <p class="prose muted">
+          This item ships no source file: it is a <code>{item.type}</code>,
+          which shadcn applies as configuration. Its full document is at the
+          link below.
+        </p>
+      )}
+
+      {detail.files.map((file) => (
+        <details class="source" data-pagefind-ignore open={!rust}>
+          <summary>
             <code>{file.path}</code>
+            {file.target && (
+              <span class="muted">
+                {" "}
+                → <code>{file.target}</code>
+              </span>
+            )}
             <Badge variant="outline" size="sm">
               {file.type}
             </Badge>
-          </figcaption>
+          </summary>
           <pre><code>{file.content}</code></pre>
-        </figure>
+        </details>
       ))}
 
       <p class="provenance">
         <span>
-          Read from <code>{rsUrl}</code> when this page was built,{" "}
-          <time datetime={builtAt}>{builtAt}</time>
-          {crate && crate.state !== "unknown" && (
-            <>; crates.io checked at the same time</>
-          )}
-          .
+          Read from <code>{uiUrl}</code> when this page was built,{" "}
+          <time datetime={builtAt}>{builtAt}</time>.
         </span>
-        <a href={rsUrl}>Read the JSON</a>
+        <a href={uiUrl}>Read the JSON</a>
       </p>
-    </section>
-  ) : (
-    <section class="impl impl-none" id="rust">
-      <h2>Rust</h2>
-      <p class="prose">
-        <strong>No Rust implementation yet.</strong> <code>{rsUrl}</code>{" "}
-        answers 404: this component ships for React only. Its contract, tokens
-        and variants are in the React build below; a Rust version would be
-        written against those, not translated from the TSX.{" "}
-        <a href="/components#roots">The components that do have one →</a>
-      </p>
-    </section>
-  )}
-
-  <section class="impl impl-react" id="react">
-    <h2>
-      {rust ? "React build" : "React build (the only implementation today)"}
-    </h2>
-    <p class="prose">
-      {rust
-        ? "Secondary: the React (TSX) build keeps working and stays installable, but new work goes to Rust. It is also the benchmark's reference implementation."
-        : "Installable today, and the benchmark's reference implementation. React is deprioritised in Mzizi: it keeps working, but new work goes to Rust."}
-    </p>
-    <code class="cmd lead">{installCommand(item.name)}</code>
-
-    {docLines.length > 0 && (
-      <dl class="facts doc-lines">
-        {docLines.map((line) => (
-          <>
-            <dt>{line.label || "Note"}</dt>
-            <dd>{line.text}</dd>
-          </>
-        ))}
-      </dl>
-    )}
-
-    {detail.files.length === 0 && (
-      <p class="prose muted">
-        This item ships no source file: it is a <code>{item.type}</code>, which
-        shadcn applies as configuration. Its full document is at the link below.
-      </p>
-    )}
-
-    {detail.files.map((file) => (
-      <details class="source" data-pagefind-ignore open={!rust}>
-        <summary>
-          <code>{file.path}</code>
-          {file.target && (
-            <span class="muted">
-              {" "}
-              → <code>{file.target}</code>
-            </span>
-          )}
-          <Badge variant="outline" size="sm">
-            {file.type}
-          </Badge>
-        </summary>
-        <pre><code>{file.content}</code></pre>
-      </details>
-    ))}
-
-    <p class="provenance">
-      <span>
-        Read from <code>{uiUrl}</code> when this page was built,{" "}
-        <time datetime={builtAt}>{builtAt}</time>.
-      </span>
-      <a href={uiUrl}>Read the JSON</a>
-    </p>
+    </div>
   </section>
 
   <p>

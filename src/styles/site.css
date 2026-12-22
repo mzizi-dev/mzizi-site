@@ -30,18 +30,30 @@
 @source "../../node_modules/@bundu/ui/src";
 
 :root {
-  /* Spacing: the brand API's steps, which sit on Tailwind's 0.25rem unit. */
+  /* Spacing: the registry's ladder on the Bundu Order (4.53.0): 2, 5, 9, 12, 17, 24, then the
+   * page steps in 7s, 35, 49, 70, 84, 98. Written on Tailwind's 0.25rem unit, because
+   * `@bundu/ui` registers only `xxs` from it. */
   --space-xxs: var(--spacing-xxs);
-  --space-xs: calc(var(--spacing) * 1);
-  --space-sm: calc(var(--spacing) * 2);
+  --space-xs: calc(var(--spacing) * 1.25);
+  --space-sm: calc(var(--spacing) * 2.25);
   --space-md: calc(var(--spacing) * 3);
-  --space-base: calc(var(--spacing) * 4);
+  --space-base: calc(var(--spacing) * 4.25);
   --space-lg: calc(var(--spacing) * 6);
-  --space-xl: calc(var(--spacing) * 8);
-  --space-2xl: calc(var(--spacing) * 12);
-  --space-3xl: calc(var(--spacing) * 16);
-  --space-4xl: calc(var(--spacing) * 20);
-  --space-5xl: calc(var(--spacing) * 24);
+  --space-xl: calc(var(--spacing) * 8.75);
+  --space-2xl: calc(var(--spacing) * 12.25);
+  --space-3xl: calc(var(--spacing) * 17.5);
+  --space-4xl: calc(var(--spacing) * 21);
+  --space-5xl: calc(var(--spacing) * 24.5);
+
+  /* The page margin steps up the registry's scale, 17, 28, 35, 42 (owner, 2026-12-22), at the
+   * widths its containers use. The media queries under this block set the last three. */
+  --page-margin: var(--space-page-x);
+  /* The frame, the longest line of text and the gap between two columns: the
+   * registry's wide container (1281px), reading measure (833px) and widest page
+   * margin (42px), written out until `@bundu/ui` carries the first two. */
+  --page-wide: 80.0625rem;
+  --page-measure: 52.0625rem;
+  --page-gutter: var(--space-page-x-xl, calc(var(--spacing) * 10.5));
 
   /* Type: the package's scale (theme.css, read from its preset). */
   --text-body-small: var(--text-body-sm);
@@ -86,10 +98,10 @@
   --spec-dialog-radius: var(--radius-xl);
   --spec-tabs-radius: var(--radius-xl);
   --spec-checkbox-radius: var(--radius-sm);
-  --spec-button-default: var(--touch-target);
-  --spec-button-sm: var(--touch-target-sm);
-  --spec-input-default: var(--touch-target);
-  --spec-tabs-default: var(--touch-target-sm);
+  --spec-button-default: var(--size-control);
+  --spec-button-sm: var(--size-control-sm);
+  --spec-input-default: var(--size-field);
+  --spec-tabs-default: var(--size-control);
   --spec-avatar-default: calc(var(--spacing) * 10);
   --spec-badge-default: calc(var(--spacing) * 5.5);
   --spec-toggle-default: calc(var(--spacing) * 6);
@@ -101,6 +113,24 @@
      the fallback is the same number on this file's spacing unit (2 x 7, 7). */
   --space-inset: var(--inset-floor, calc(var(--spacing) * 3.5));
   --space-gap: var(--gap-floor, calc(var(--spacing) * 1.75));
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-margin: var(--space-page-x-wide);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-margin: var(--space-page-x-lg, calc(var(--spacing) * 8.75));
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --page-margin: var(--space-page-x-xl, calc(var(--spacing) * 10.5));
+  }
 }
 
 @layer base {
@@ -302,8 +332,10 @@
     background: var(--color-copper);
   }
 
+  /* Running text stops at the reading measure. Beside a section heading the
+ * column is narrower than that, so it fills its column. */
   .prose {
-    max-width: 68ch;
+    max-width: var(--page-measure);
   }
 
   code,
@@ -363,7 +395,7 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: var(--space-lg);
-    padding: var(--space-md) var(--space-lg);
+    padding: var(--space-md) var(--page-margin);
     border-block-end: 1px solid var(--border);
     background: color-mix(in oklab, var(--surface-void) 88%, transparent);
     backdrop-filter: blur(12px);
@@ -384,7 +416,7 @@
     grid-column: 2;
     display: none;
     justify-self: center;
-    gap: calc(var(--target-floor) - var(--touch-target));
+    gap: calc(var(--target-floor) - var(--size-control-sm));
   }
 
   @media (min-width: 760px) {
@@ -393,12 +425,12 @@
     }
   }
 
-  /* Nav items are pills at the spec'd minimum touch target, like every other
- * interactive thing in the system. */
+  /* Nav items are pills at the small control size: drawn 42px on touch inside a 45px hit
+ * region (the overlay at the end of this layer), 33px on a desktop. */
   .site-nav-fast a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--touch-target);
+    min-height: var(--size-control-sm);
     padding-inline: var(--space-base);
     border-radius: var(--spec-button-radius);
     color: var(--muted-foreground);
@@ -463,8 +495,8 @@
   }
 
   .icon-group svg {
-    inline-size: 20px;
-    block-size: 20px;
+    inline-size: 21px;
+    block-size: 21px;
   }
 
   /* --------------------------------------------------------- mobile nav --- */
@@ -474,9 +506,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    inline-size: var(--touch-target);
-    block-size: var(--touch-target);
+    gap: 5px;
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
     border: 1px solid var(--border);
     border-radius: var(--spec-button-radius);
     background: transparent;
@@ -615,7 +647,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: var(--touch-target);
+    min-height: var(--size-control-sm);
     margin-block-start: var(--space-lg);
     border-radius: var(--spec-button-radius);
     background: var(--primary);
@@ -758,17 +790,117 @@
     font-size: var(--text-body-small);
   }
 
-  /* One column width for an inner page's header band and its body, so the
- * breadcrumb, the title and the prose share a left edge. */
+  /* One frame for every page's header band, body and footer, so they share a
+ * left edge and the content uses the width of the screen (owner, 2026-12-22:
+ * "Why is content still half only"). It is the registry's wide container. */
   .frame {
-    max-width: 48rem;
+    max-width: var(--page-wide);
     margin-inline: auto;
-    padding-inline: var(--space-lg);
+    padding-inline: var(--page-margin);
   }
 
-  body.wide .frame,
-  body.wide .footer-inner {
-    max-width: 78rem;
+  /* A section of a page: its heading, and what it says. On a phone and a
+ * tablet they stack. From 64rem the heading takes the narrow column and stays
+ * in view while the wide one, 2.5 times its width, scrolls past. */
+  .split {
+    margin-block-start: var(--space-3xl);
+  }
+
+  .split:first-child {
+    margin-block-start: 0;
+  }
+
+  .split > h2,
+  .split-head > h2 {
+    margin-block: 0 var(--space-md);
+  }
+
+  .split-body {
+    min-inline-size: 0;
+  }
+
+  .split-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .split-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* A command never touches the command or the text after it. */
+  .cmd + .cmd,
+  .flow > .cmd + p,
+  .split-body .cmd + p {
+    margin-block-start: var(--space-card-gap, 0.875rem);
+  }
+
+  @media (min-width: 64rem) {
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      column-gap: var(--page-gutter);
+      align-items: start;
+    }
+
+    .split > :first-child {
+      position: sticky;
+      inset-block-start: 6.125rem;
+    }
+
+    /* Long text with nothing beside it, an opening paragraph or a full notice,
+ * runs in two columns, so it neither leaves half the page empty nor runs its
+ * full width. */
+    .page-body > p:not([class]),
+    .page-body > .prose:not(.status),
+    .page-body > .status:not(.prose),
+    #status .status {
+      max-width: none;
+      columns: 2;
+      column-gap: var(--page-gutter);
+    }
+
+    /* A short notice fills the page, and its words stop at the measure. */
+    .page-body > .status.prose {
+      max-width: none;
+    }
+
+    .page-body > .status.prose > *,
+    .page-note > p {
+      max-width: var(--page-measure);
+    }
+
+    /* A repository's card: its name and role, then what it is. */
+    .repo-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      gap: var(--space-sm) var(--page-gutter);
+      align-items: start;
+    }
+
+    .repo-card > h2 {
+      grid-row: 1 / span 2;
+      margin-block: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-card > h2 .state {
+      display: block;
+    }
+
+    .repo-card > p {
+      grid-column: 2;
+      margin-block-end: 0;
+    }
+
+    .repo-card > h2 + p {
+      margin-block-start: 0;
+    }
+
+    .status > h2,
+    .status > details,
+    .status > .status-lead {
+      column-span: all;
+    }
   }
 
   .page-body {
@@ -788,9 +920,9 @@
   }
 
   .footer-inner {
-    max-width: 48rem;
+    max-width: var(--page-wide);
     margin-inline: auto;
-    padding: var(--space-2xl) var(--space-lg);
+    padding: var(--space-2xl) var(--page-margin);
   }
 
   /* The canonical nav lives here, not in the header — a sectioned grid rather
@@ -829,7 +961,7 @@
   .footer-section ul {
     display: flex;
     flex-direction: column;
-    /* --space-xs is 4px; stacked links are held to --gap-floor (7px). */
+    /* --space-xs is 5px; stacked links are held to --gap-floor (7px). */
     gap: max(var(--space-xs), var(--gap-floor));
     margin: 0;
     padding: 0;
@@ -1053,7 +1185,6 @@
   /* Landing page: the short claim is always visible, the long account is a
  * disclosure. Prose lives in the docs; the front door shows the verdict. */
   .status-lead {
-    max-width: 62ch;
     font-size: var(--text-h5);
   }
 
@@ -1098,7 +1229,7 @@
   }
 
   .lede {
-    max-width: 62ch;
+    max-width: var(--page-measure);
     margin-block: var(--space-md) 0;
     font-size: var(--text-h5);
     color: var(--muted-foreground);
@@ -1145,10 +1276,11 @@
     gap: 0.5625rem;
   }
 
-  /* 49px on touch and fully pill, because `componentSpecs.input` says an input is. */
+  /* 45px on touch, where a native field is its own hit region, and fully pill, because
+ * `componentSpecs.input` says an input is. */
   .finder input {
     flex: 1 1 18rem;
-    height: var(--spec-input-default);
+    height: var(--size-field-sm);
     padding-inline: var(--space-lg);
     font: inherit;
     font-size: var(--text-body);
@@ -1158,19 +1290,19 @@
     border-radius: var(--spec-input-radius);
   }
 
-  /* And 48px pills for the filters, which is `componentSpecs.button` at sm. */
+  /* And pills at `componentSpecs.button` sm for the filters: 42px on touch, 33px on a desktop. */
   .filters {
     display: flex;
     flex-wrap: wrap;
     /* 9px between adjacent controls (Bundu floor spacing, 2026-11-19). */
-    gap: max(0.5625rem, calc(var(--target-floor) - var(--touch-target)));
+    gap: max(0.5625rem, calc(var(--target-floor) - var(--size-control-sm)));
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .filters button {
-    height: var(--touch-target);
+    height: var(--size-control-sm);
     padding-inline: var(--space-base);
     font: inherit;
     font-size: var(--text-body-small);
@@ -1213,7 +1345,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
-    min-height: var(--spec-button-sm);
+    min-height: var(--touch-target-sm);
     padding-inline: var(--space-base);
     border: 1px solid var(--border);
     border-radius: var(--spec-button-radius);
@@ -1264,7 +1396,7 @@
     color: var(--muted-foreground);
     font-size: var(--text-body-small);
     margin-block-end: var(--space-lg);
-    max-width: 70ch;
+    max-width: var(--page-measure);
   }
 
   .node-covenant em {
@@ -1381,6 +1513,26 @@
     margin-inline: auto;
   }
 
+  /* The drawing's note stands beside it, in the headings' column. */
+  @media (min-width: 64rem) {
+    .helix-figure {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      column-gap: var(--page-gutter);
+      align-items: start;
+    }
+
+    .helix-figure .helix {
+      grid-area: 1 / 2;
+    }
+
+    .helix-figure figcaption {
+      grid-area: 1 / 1;
+      margin: 0;
+      text-align: start;
+    }
+  }
+
   .helix-figure figcaption {
     max-width: 60ch;
     margin-inline: auto;
@@ -1457,7 +1609,7 @@
   .strand {
     background: var(--card);
     border: 1px solid var(--border);
-    border-inline-start: 4px solid var(--strand, var(--border));
+    border-inline-start: 5px solid var(--strand, var(--border));
     border-radius: var(--spec-card-radius);
     padding: var(--space-base);
   }
@@ -1485,7 +1637,7 @@
   .helix-entry {
     background: var(--card);
     border: 1px solid var(--border);
-    border-inline-start: 4px solid var(--strand, var(--border));
+    border-inline-start: 5px solid var(--strand, var(--border));
     border-radius: var(--spec-card-radius);
     padding: var(--space-lg);
     margin-block: var(--space-md);
@@ -1511,7 +1663,6 @@
     font-size: var(--text-body-small);
     line-height: var(--leading-body-small);
     color: var(--muted-foreground);
-    max-width: 78ch;
     margin-block: var(--space-xs) 0;
   }
 
@@ -1524,7 +1675,6 @@
     padding-inline-start: var(--space-base);
     font-size: var(--text-body-small);
     color: var(--muted-foreground);
-    max-width: 78ch;
   }
 
   .helix-entry .rules li {
@@ -1551,6 +1701,14 @@
     padding: 0;
     margin-block: var(--space-lg);
     list-style: none;
+  }
+
+  /* The Rust crates, one to a line, in as many columns as the width holds. */
+  .crates {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: var(--space-xs) var(--page-gutter);
+    margin-block: var(--space-md);
   }
 
   .family {
@@ -1904,15 +2062,6 @@
     align-items: center;
   }
 
-  /* Native fields keep their component height on touch: 49px drawn. The 45px hit
-     floor is a minimum, not a drawn size (Bundu floor, 2026-11-19). */
-  @media (pointer: coarse), (max-width: 63.99rem) {
-    .finder input,
-    .demo-input {
-      height: 3.0625rem;
-    }
-  }
-
   .demo-avatar {
     width: var(--spec-avatar-default);
     height: var(--spec-avatar-default);
@@ -2087,15 +2236,18 @@
   .bench-step {
     display: inline-flex;
     align-items: center;
-    gap: max(var(--space-gap), calc(var(--target-floor) - var(--touch-target)));
+    gap: max(
+      var(--space-gap),
+      calc(var(--target-floor) - var(--size-control-sm))
+    );
     background: var(--surface-container);
     border-radius: 999px;
     padding: 2px;
   }
 
   .bench-step button {
-    width: var(--touch-target);
-    height: var(--touch-target);
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
     border: 0;
     border-radius: 50%;
     background: transparent;
@@ -2233,6 +2385,14 @@
     font-size: var(--text-body-small);
   }
 
+  /* With no picture beside them, a component's facts run in two pairs of
+ * columns, so they fill the page rather than its left half. */
+  @media (min-width: 64rem) {
+    .detail-grid > .facts:only-child {
+      grid-template-columns: repeat(2, minmax(8rem, max-content) 1fr);
+    }
+  }
+
   .facts dt {
     color: var(--muted-foreground);
     font-size: var(--text-caption);
@@ -2309,7 +2469,7 @@
     padding: var(--space-sm) var(--space-base);
     border-block-end: 1px solid var(--border);
     font-size: var(--text-caption);
-    min-height: var(--spec-button-sm);
+    min-height: var(--touch-target-sm);
   }
 
   .source > summary {
@@ -2366,6 +2526,10 @@
   }
 
   /* ============================================== /skills/<name> ========== */
+
+  .skill-body > h1 {
+    margin-block-end: var(--space-lg);
+  }
 
   .skill-body pre {
     background: var(--surface-container);
@@ -2438,6 +2602,17 @@
     margin-block-start: 0;
   }
 
+  /* Four cards stand two by two, and a pair of figures shares the row. */
+  @media (min-width: 64rem) {
+    .card-list.families {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .figs.figs-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .card-list li {
     min-width: 0;
   }
@@ -2471,8 +2646,8 @@
   }
 
   .lang i {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     display: block;
   }
@@ -2514,10 +2689,6 @@
     margin-block-start: var(--space-xl);
   }
 
-  .roots-install {
-    max-width: 68ch;
-  }
-
   /* The bench as the hero's media: it keeps its own card surface, and holds
  * the page width on a phone by scrolling its source inside itself. */
   [data-slot="hero-media"] .bench {
@@ -2537,6 +2708,7 @@
   :where(
     .wordmark,
     .site-nav-fast a,
+    .drawer-cta,
     .icon-group a,
     .footer-social a,
     .footer-contact a,
@@ -2551,6 +2723,7 @@
   :where(
     .wordmark,
     .site-nav-fast a,
+    .drawer-cta,
     .icon-group a,
     .footer-social a,
     .footer-contact a,
@@ -2597,13 +2770,13 @@
   /* Drawn at the density size; the gap makes up the rest of the hit region so the
  * hit regions of neighbours meet instead of overlapping. */
   .icon-group {
-    gap: calc(var(--target-floor) - var(--touch-target));
+    gap: calc(var(--target-floor) - var(--size-control-sm));
   }
   .icon-group a,
   .icon-group button,
   .nav-toggle {
-    inline-size: var(--touch-target);
-    block-size: var(--touch-target);
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
   }
 
   /* Below the nav breakpoint the header is the wordmark and the actions, so
@@ -2615,7 +2788,6 @@
       display: flex;
       justify-content: space-between;
       gap: var(--space-sm);
-      padding-inline: var(--space-base);
     }
     .icon-group a {
       display: none;
@@ -2627,8 +2799,8 @@
  * size and colour with utilities, which beat every layer. Inside the header's
  * primary pill it has to match the pill's other icon buttons. */
 .icon-group [data-social-platform] {
-  inline-size: var(--touch-target);
-  block-size: var(--touch-target);
+  inline-size: var(--size-control-sm);
+  block-size: var(--size-control-sm);
   color: var(--primary-foreground);
 }
 
@@ -2646,4 +2818,28 @@
 p.text-body.text-muted-foreground,
 p.lede {
   color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));
+}
+
+/* Unlayered on purpose: the package's `SectionHeader` caps itself with a
+ * `max-w-*` utility, which beats every layer. On a wide screen the title takes
+ * the left half and its description the right, as bundu.org's page heads do. */
+@media (min-width: 64rem) {
+  [data-slot="section-header"] {
+    max-width: none;
+  }
+
+  [data-slot="section-header"]:has(> :is(h1, h2) + p) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--page-gutter);
+    align-items: first baseline;
+  }
+
+  [data-slot="section-header"]:has(> :is(h1, h2) + p) > .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  [data-slot="section-header"] > :is(h1, h2) + p {
+    margin-block-start: 0;
+  }
 }

@@ -4,7 +4,6 @@
  * build time. The body is remote input and goes through `renderMarkdown`,
  * which escapes raw HTML and drops unsafe link schemes.
  */
-import { Separator } from "@bundu/ui/ui/separator";
 import Site from "../../layouts/Site.astro";
 import {
   getSkills,
@@ -31,19 +30,21 @@ const url = `${CANONICAL_BASE}/skills/${skill.name}`;
   description={skill.description}
   lede={skill.description}
 >
-  <p class="provenance">
-    <span>
-      Bundle <code>{version}</code>, read from <code>{url}</code> when this page
-      was built, <time datetime={builtAt}>{builtAt}</time>.
-    </span>
-    <a href={url}>Read the JSON</a>
-  </p>
-
-  <Separator className="my-12" />
-
-  <article class="prose skill-body" set:html={body} />
-
-  <p>
-    <a href="/skills">← All skills</a>
-  </p>
+  <section class="split">
+    <div class="split-head">
+      <p class="provenance">
+        <span>
+          Bundle <code>{version}</code>, read from <code>{url}</code> when this
+          page was built, <time datetime={builtAt}>{builtAt}</time>.
+        </span>
+        <a href={url}>Read the JSON</a>
+      </p>
+      <p>
+        <a href="/skills">← All skills</a>
+      </p>
+    </div>
+    <div class="split-body">
+      <article class="prose skill-body" set:html={body} />
+    </div>
+  </section>
 </Site>

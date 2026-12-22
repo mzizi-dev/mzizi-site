@@ -82,86 +82,95 @@ const typeCounts = [
   eyebrow="Components"
   description={`All ${total} Mzizi components, Rust (Mzizi Roots) first, grouped by DNA node, each with its own page, source and install path.`}
   lede={`Built to support the language, as its UI layer: ${rustNames.size} components in Rust as Mzizi Roots, and ${total} in the registry, each with a React reference build. The benchmark's public UI tasks are drawn from them.`}
-  wide
 >
-  <section id="roots" class="roots">
+  <section id="roots" class="roots split">
     <h2>Mzizi Roots: the Rust components</h2>
-    <p class="prose">
-      Mzizi's own UI and server components for the agentic web, in Rust. Each
-      shares a contract and a token set with its React sibling, not a source
-      file. The Roots components are moving to Mzizi's own <code>render()</code>
-      : seven have it so far (registry #506 and #510). The Roots core no longer
-      depends on Dioxus, and removing it from the rest is ongoing. Eight of the
-      components render unstyled from the Roots runtime: alert, badge, card,
-      chart, markdown-renderer, progress, safe-area-frame and separator. They
-      ship structure, state, <code>data-*</code> hooks and ARIA, with no
-      styling: <code>tokens.css</code> holds the values, <code>floor.css</code>{" "}
-      the accessibility minimums, and <code>mzizi-theme.css</code> an opt-in
-      look. The button is the first pattern component, in React, Astro and Rust,
-      built with Lightning CSS. They lead here because Rust is where Mzizi's new
-      work goes; the React builds keep working but are deprioritised.
-    </p>
-    <ul class="roots-list">
-      {roots.map((item) => (
-        <li>
-          <a href={`/components/${item.name}`}>
-            <code>{item.name}</code>
-          </a>
-          <Badge variant="outline" size="sm">N{item.node}</Badge>
-        </li>
-      ))}
-    </ul>
-    <p class="prose">
-      Each one's source is at <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code> and
-      on its page, and each document names the crate its component ships in:
-    </p>
-    <RustCrates crates={crateStates} />
-    <p class="prose">
-      <code>mz add</code>, the installer for every target (React and Rust, and
-      Astro from <code>@nyuchi/mzizi-cli</code> 0.7.0), records the crate
-      instead of copying files
-      {allPublished ? "" : ", and refuses while the crate is unpublished"}. See{" "}
-      <a href="/cli#install">the CLI page</a>.
-    </p>
+    <div class="split-body">
+      <p class="prose">
+        Mzizi's own UI and server components for the agentic web, in Rust. Each
+        shares a contract and a token set with its React sibling, not a source
+        file. The Roots components are moving to Mzizi's own{" "}
+        <code>render()</code>: seven have it so far (registry #506 and #510).
+        The Roots core no longer depends on Dioxus, and removing it from the
+        rest is ongoing. Eight of the components render unstyled from the Roots
+        runtime: alert, badge, card, chart, markdown-renderer, progress,
+        safe-area-frame and separator. They ship structure, state,{" "}
+        <code>data-*</code> hooks and ARIA, with no styling:{" "}
+        <code>tokens.css</code> holds the values, <code>floor.css</code> the
+        accessibility minimums, and <code>mzizi-theme.css</code> an opt-in look.
+        The button is the first pattern component, in React, Astro and Rust,
+        built with Lightning CSS. They lead here because Rust is where Mzizi's
+        new work goes; the React builds keep working but are deprioritised.
+      </p>
+      <ul class="roots-list">
+        {roots.map((item) => (
+          <li>
+            <a href={`/components/${item.name}`}>
+              <code>{item.name}</code>
+            </a>
+            <Badge variant="outline" size="sm">N{item.node}</Badge>
+          </li>
+        ))}
+      </ul>
+      <p class="prose">
+        Each one's source is at <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>{" "}
+        and on its page, and each document names the crate its component ships
+        in:
+      </p>
+      <RustCrates crates={crateStates} />
+      <p class="prose">
+        <code>mz add</code>, the installer for every target (React and Rust, and
+        Astro from <code>@nyuchi/mzizi-cli</code> 0.7.0), records the crate
+        instead of copying files
+        {allPublished ? "" : ", and refuses while the crate is unpublished"}.
+        See <a href="/cli#install">the CLI page</a>.
+      </p>
+    </div>
   </section>
 
-  <h2>Every component</h2>
+  <section class="split">
+    <h2>Every component</h2>
+    <div class="split-body">
+      <p class="prose">
+        The React build of any component installs with shadcn:
+      </p>
+      <code class="cmd lead">
+        npx shadcn@latest add{" "}
+        <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
+      </code>
 
-  <p class="prose">The React build of any component installs with shadcn:</p>
-  <code class="cmd lead">
-    npx shadcn@latest add{" "}
-    <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
-  </code>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">{total}</span>
+          <span class="stat-label">Components</span>
+        </li>
+        <li>
+          <span class="stat-value">{rustNames.size}</span>
+          <span class="stat-label">In Rust (Mzizi Roots)</span>
+        </li>
+        <li>
+          <span class="stat-value">{groups.length}</span>
+          <span class="stat-label">Helix positions filled</span>
+        </li>
+        {typeCounts.slice(0, 3).map(([type, count]) => (
+          <li>
+            <span class="stat-value">{count}</span>
+            <span class="stat-label">registry:{type}</span>
+          </li>
+        ))}
+      </ul>
 
-  <ul class="stats">
-    <li>
-      <span class="stat-value">{total}</span>
-      <span class="stat-label">Components</span>
-    </li>
-    <li>
-      <span class="stat-value">{rustNames.size}</span>
-      <span class="stat-label">In Rust (Mzizi Roots)</span>
-    </li>
-    <li>
-      <span class="stat-value">{groups.length}</span>
-      <span class="stat-label">Helix positions filled</span>
-    </li>
-    {typeCounts.slice(0, 3).map(([type, count]) => (
-      <li>
-        <span class="stat-value">{count}</span>
-        <span class="stat-label">registry:{type}</span>
-      </li>
-    ))}
-  </ul>
-
-  <p class="provenance">
-    <span>
-      Read from <code>{CANONICAL_BASE}/ui</code>, <code>/ui/&lt;name&gt;</code>{" "}
-      and <code>/rs/&lt;name&gt;</code> for every component when this page was
-      built, <time datetime={builtAt}>{builtAt}</time>.
-    </span>
-    <a href={`${CANONICAL_BASE}/ui`}>Read the JSON</a>
-  </p>
+      <p class="provenance">
+        <span>
+          Read from <code>{CANONICAL_BASE}/ui</code>,{" "}
+          <code>/ui/&lt;name&gt;</code> and <code>/rs/&lt;name&gt;</code> for
+          every component when this page was built,{" "}
+          <time datetime={builtAt}>{builtAt}</time>.
+        </span>
+        <a href={`${CANONICAL_BASE}/ui`}>Read the JSON</a>
+      </p>
+    </div>
+  </section>
 
   <!--
     Search and the type filters are progressive enhancement, and nothing else.
@@ -289,21 +298,26 @@ const typeCounts = [
 
   <Separator className="my-12" />
 
-  <h2>Reading this as a machine</h2>
-  <div class="prose">
-    <p>
-      The same components are served as JSON at <code>{CANONICAL_BASE}/ui</code>{" "}
-      — one item per component, eleven fields each — and a single component at{" "}
-      <code>{CANONICAL_BASE}/ui/&lt;name&gt;</code>. An agent should read that
-      rather than this page. There is also an MCP server at{" "}
-      <a href="https://mcp.mzizi.dev/mcp">mcp.mzizi.dev/mcp</a> that returns a
-      component as one whole document instead of several calls, Rust first:
-      where there is a Mzizi Roots implementation, it leads with the crate, the
-      contract and the <code>.rs</code> source, and the React build follows.
-      Each component's Rust implementation, where there is one, is at{" "}
-      <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>.
-    </p>
-  </div>
+  <section class="split">
+    <h2>Reading this as a machine</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          The same components are served as JSON at{" "}
+          <code>{CANONICAL_BASE}/ui</code> — one item per component, eleven
+          fields each — and a single component at{" "}
+          <code>{CANONICAL_BASE}/ui/&lt;name&gt;</code>. An agent should read
+          that rather than this page. There is also an MCP server at{" "}
+          <a href="https://mcp.mzizi.dev/mcp">mcp.mzizi.dev/mcp</a> that returns
+          a component as one whole document instead of several calls, Rust
+          first: where there is a Mzizi Roots implementation, it leads with the
+          crate, the contract and the <code>.rs</code> source, and the React
+          build follows. Each component's Rust implementation, where there is
+          one, is at <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>.
+        </p>
+      </div>
+    </div>
+  </section>
 </Site>
 
 <script is:inline>
