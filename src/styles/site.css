@@ -2527,6 +2527,10 @@
 
   /* ============================================== /skills/<name> ========== */
 
+  .skill-body > h1 {
+    margin-block-end: var(--space-lg);
+  }
+
   .skill-body pre {
     background: var(--surface-container);
     border: 1px solid var(--border);
@@ -2828,7 +2832,7 @@ p.lede {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--page-gutter);
-    align-items: end;
+    align-items: first baseline;
   }
 
   [data-slot="section-header"]:has(> :is(h1, h2) + p) > .eyebrow {
