@@ -850,7 +850,8 @@
     /* An opening paragraph has no heading of its own: it starts in the
      * content column, under the page's summary. */
     .page-body > p:not([class]),
-    .page-body > .prose:not(.status) {
+    .page-body > .prose:not(.status),
+    .page-body > .floor > .prose {
       margin-inline-start: calc(
         (100% - var(--page-gutter)) / 3.5 + var(--page-gutter)
       );

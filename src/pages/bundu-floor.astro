@@ -751,6 +751,22 @@ const sources = [
       }
     }
 
+    /* The comparison table needs the whole row: its heading and text keep the
+     * page's two columns above it. */
+    @media (min-width: 64rem) {
+      #numbers {
+        grid-template-columns: 1fr 2.5fr;
+      }
+
+      #numbers > .split-body {
+        display: contents;
+      }
+
+      #numbers .table-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+
     .status strong {
       color: var(--warning);
     }
