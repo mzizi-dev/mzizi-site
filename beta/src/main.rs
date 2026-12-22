@@ -158,6 +158,18 @@ fn export(dir: &str) -> ExitCode {
     };
     let mut result = Ok(());
     for (path, asset) in &site.files {
+        // Static files cannot answer the components filter, so the box stays out of them rather
+        // than sit there doing nothing. The container serves it.
+        if path == "/components" {
+            let page = String::from_utf8_lossy(&asset.body);
+            if let Some(at) = page.find(components_page::FINDER_OPEN) {
+                if let Some(end) = page[at..].find("</form>") {
+                    let without = format!("{}{}", &page[..at], &page[at + end + "</form>".len()..]);
+                    result = result.and(write(path, without.as_bytes()));
+                    continue;
+                }
+            }
+        }
         result = result.and(write(path, &asset.body));
     }
     for (path, body) in &logs {

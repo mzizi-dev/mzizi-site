@@ -65,6 +65,12 @@ jobs:
           code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/no-such-page)"
           echo "$code /no-such-page"
           [ "$code" = 404 ] || fail=1
+          # The components filter is answered by the server: Rust only, then a word.
+          for query in "type=rust" "q=button&type=" ; do
+            line="$(curl -fsS "http://127.0.0.1:8080/components?$query" | grep -o '[0-9]* of [0-9]* components match' || true)"
+            echo "/components?$query: ${line:-no count}"
+            [ -n "$line" ] || fail=1
+          done
           docker exec beta /usr/local/bin/mzizi-beta healthcheck || fail=1
           docker logs beta
           exit "$fail"

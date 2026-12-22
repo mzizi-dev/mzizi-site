@@ -1,7 +1,8 @@
 //! The HTTP server: axum on tokio, answering from the pages rendered at start.
 //!
 //! `GET` and `HEAD` only. Pages live at paths without a trailing slash, as on mzizi.dev, and a
-//! path with one is redirected. `/search?q=` is answered here, from the rendered pages.
+//! path with one is redirected. `/search?q=` is answered here, from the rendered pages, and so
+//! is the components page's filter box (`/components?q=&type=`).
 //! `/healthz` answers `ok` for the container's health check. Every response says it is not for
 //! search engines (`X-Robots-Tag`), and pages carry a strict Content Security Policy: there is no
 //! script anywhere on the site, and the only other origins are mzizi.dev's web fonts.
@@ -111,6 +112,25 @@ async fn handle(State(served): State<Arc<Served>>, method: Method, uri: Uri) -> 
             body: served.site.search(&query).into_bytes(),
         };
         return respond(StatusCode::OK, &asset, head);
+    }
+    if path == "/components" {
+        if let (Some(query), Some(asset)) = (uri.query(), served.site.files.get(path)) {
+            let (mut q, mut kind) = (String::new(), String::new());
+            for pair in query.split('&') {
+                match pair.split_once('=') {
+                    Some(("q", v)) => q = decode(v),
+                    // The last one wins: the pressed button comes after the hidden field.
+                    Some(("type", v)) => kind = decode(v),
+                    _ => {}
+                }
+            }
+            let page = String::from_utf8_lossy(&asset.body);
+            let asset = Asset {
+                content_type: asset.content_type,
+                body: crate::components_page::filter(&page, &q, &kind).into_bytes(),
+            };
+            return respond(StatusCode::OK, &asset, head);
+        }
     }
     if let Some(asset) = served.site.files.get(path) {
         return respond(StatusCode::OK, asset, head);

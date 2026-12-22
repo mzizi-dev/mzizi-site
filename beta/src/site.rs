@@ -1396,8 +1396,10 @@ fn body_alignment(page: &Page, ours: &str, assets: &SiteAssets) -> Vec<Check> {
         let norm = |html: &str| {
             chrome::alignment::region(html, open, close).map(|r| {
                 // mzizi.dev's filter box shows only once its script runs; the beta runs none.
+                // The beta draws its own as a form the server answers; both are left out here.
                 let r = &match (
-                    r.find("<div class=\"finder\""),
+                    r.find("<div class=\"finder\"")
+                        .or_else(|| r.find(crate::components_page::FINDER_OPEN)),
                     r.find("<ul class=\"jump\""),
                 ) {
                     (Some(a), Some(b)) if a < b => format!("{}{}", &r[..a], &r[b..]),

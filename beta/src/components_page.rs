@@ -219,6 +219,7 @@ pub fn body(
             )
         })
         .collect();
+    b.push_str(&finder(total, &type_counts));
     b.push_str(&format!("<ul class=\"jump\">{jump}</ul>"));
     b.push_str(
         "<p class=\"empty\" id=\"empty\" hidden>Nothing matches that. Try a shorter word.</p>",
@@ -301,6 +302,159 @@ pub fn body(
     Some((b, lede, description))
 }
 
+/// The filter box, as mzizi.dev draws it, but a form: the beta runs no script, so the Rust server
+/// filters the page when the form is sent (`/components?q=&type=`), and `filter` below does it.
+/// The hidden field keeps the chosen type when the text box is sent with Enter, and the first,
+/// visually hidden button is the one Enter presses, so Enter never resets the type to All.
+fn finder(total: usize, type_counts: &[(String, usize)]) -> String {
+    let button = |value: &str, label: &str, pressed: bool| {
+        format!(
+            "<li><button type=\"submit\" name=\"type\" value=\"{}\" aria-pressed=\"{pressed}\">{}</button></li>",
+            e(value),
+            e(label)
+        )
+    };
+    let mut filters = button("", "All", true) + &button(RUST, "Rust (Roots)", false);
+    for (t, _) in type_counts {
+        filters.push_str(&button(t, t, false));
+    }
+    format!(
+        "<form class=\"finder\" id=\"finder\" method=\"get\" action=\"/components\"><div class=\"finder-row\"><label class=\"visually-hidden\" for=\"q\">Filter components</label><input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" value=\"\" placeholder=\"Filter {total} components by name, description or category…\"><input type=\"hidden\" name=\"type\" value=\"\"><button type=\"submit\" class=\"visually-hidden\">Filter</button><ul class=\"filters\" id=\"filters\">{filters}</ul></div><p class=\"finder-count\" id=\"finder-count\" aria-live=\"polite\"></p></form>"
+    )
+}
+
+/// The type value that picks the components with a Rust implementation.
+const RUST: &str = "rust";
+
+/// The filter box's markup, for stripping it where only mzizi.dev's look counts.
+pub const FINDER_OPEN: &str = "<form class=\"finder\"";
+
+/// The rendered components page with the cards that do not match `query` and `kind` hidden, as
+/// mzizi.dev's script hides them: a card matches when its type is `kind` (or it has Rust, for
+/// `rust`, or `kind` is empty) and its text holds `query`, ignoring case. A node with no card
+/// left is hidden too, and the box shows what was asked and how many match.
+#[must_use]
+pub fn filter(page: &str, query: &str, kind: &str) -> String {
+    let query = query.trim().to_lowercase();
+    if query.is_empty() && kind.is_empty() {
+        return page.to_owned();
+    }
+    const CARD: &str = "<article class=\"component\" data-component";
+    let mut out = String::with_capacity(page.len() + 4096);
+    let (mut total, mut shown, mut rest) = (0, 0, page);
+    while let Some(at) = rest.find(CARD) {
+        let end = rest[at..]
+            .find("</article>")
+            .map_or(rest.len(), |n| at + n + "</article>".len());
+        let card = &rest[at..end];
+        total += 1;
+        let card_type = card
+            .split("data-type=\"")
+            .nth(1)
+            .and_then(|t| t.split('"').next())
+            .unwrap_or("");
+        let fits = match kind {
+            "" => true,
+            RUST => card.contains("data-rust=\"1\""),
+            k => card_type == e(k),
+        } && (query.is_empty() || text_of(card).contains(&query));
+        out.push_str(&rest[..at]);
+        if fits {
+            shown += 1;
+            out.push_str(card);
+        } else {
+            out.push_str("<article hidden");
+            out.push_str(&card["<article".len()..]);
+        }
+        rest = &rest[end..];
+    }
+    out.push_str(rest);
+
+    // A node whose cards are all hidden goes too.
+    const NODE: &str = "<section class=\"node-block\"";
+    let mut page = String::with_capacity(out.len());
+    let mut rest = out.as_str();
+    while let Some(at) = rest.find(NODE) {
+        let end = rest[at..]
+            .find("</section>")
+            .map_or(rest.len(), |n| at + n + "</section>".len());
+        let node = &rest[at..end];
+        page.push_str(&rest[..at]);
+        if node.contains(CARD) {
+            page.push_str(node);
+        } else {
+            page.push_str("<section hidden");
+            page.push_str(&node["<section".len()..]);
+        }
+        rest = &rest[end..];
+    }
+    page.push_str(rest);
+
+    let count = format!("{shown} of {total} components match");
+    let mut page = page
+        .replacen(
+            "name=\"q\" type=\"search\" autocomplete=\"off\" value=\"\"",
+            &format!(
+                "name=\"q\" type=\"search\" autocomplete=\"off\" value=\"{}\"",
+                e(query.as_str())
+            ),
+            1,
+        )
+        .replacen(
+            "<input type=\"hidden\" name=\"type\" value=\"\">",
+            &format!(
+                "<input type=\"hidden\" name=\"type\" value=\"{}\">",
+                e(kind)
+            ),
+            1,
+        )
+        .replacen(
+            "id=\"finder-count\" aria-live=\"polite\"></p>",
+            &format!("id=\"finder-count\" aria-live=\"polite\">{count}</p>"),
+            1,
+        );
+    if !kind.is_empty() {
+        let pressed = format!("name=\"type\" value=\"{}\" aria-pressed=\"false\"", e(kind));
+        if page.contains(&pressed) {
+            page = page
+                .replacen(
+                    "name=\"type\" value=\"\" aria-pressed=\"true\"",
+                    "name=\"type\" value=\"\" aria-pressed=\"false\"",
+                    1,
+                )
+                .replacen(
+                    &pressed,
+                    &format!("name=\"type\" value=\"{}\" aria-pressed=\"true\"", e(kind)),
+                    1,
+                );
+        }
+    }
+    if shown == 0 {
+        page = page.replacen("id=\"empty\" hidden>", "id=\"empty\">", 1);
+    }
+    page
+}
+
+/// A card's text, lower-cased, as `textContent` reads it.
+fn text_of(html: &str) -> String {
+    let mut text = String::with_capacity(html.len());
+    let mut in_tag = false;
+    for c in html.chars() {
+        match c {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            c if !in_tag => text.push(c),
+            _ => {}
+        }
+    }
+    text.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&amp;", "&")
+        .to_lowercase()
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::json;
@@ -321,5 +475,15 @@ mod tests {
         assert!(b < a, "the Rust component leads its node");
         assert!(body.contains("not on crates.io yet"));
         assert!(body.contains(", and refuses while the crate is unpublished"));
+
+        let rust_only = super::filter(&body, "", "rust");
+        assert!(rust_only.contains("<article hidden class=\"component\""));
+        assert!(rust_only.contains("1 of 2 components match"));
+        assert!(rust_only.contains("value=\"rust\" aria-pressed=\"true\""));
+        let none = super::filter(&body, "no such thing", "");
+        assert!(none.contains("0 of 2 components match"));
+        assert!(none.contains("<section hidden class=\"node-block\""));
+        assert!(none.contains("id=\"empty\">"));
+        assert_eq!(super::filter(&body, "  ", ""), body);
     }
 }
