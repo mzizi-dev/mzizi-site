@@ -267,8 +267,9 @@
   min-block-size: var(--target-floor);
 }
 
-/* mzizi.dev's contract bench resets through its script, which the beta does not run: the bench
- * still shows the real file and its real result, and the button that would do nothing is hidden. */
-#bench-reset {
+/* mzizi.dev's contract bench steps and resets through its script. The beta's server does it with
+ * a form instead, and the reset button sends that form. Where no form is there (the static files),
+ * the button would do nothing, so it is hidden. */
+#bench-reset:not([form]) {
   display: none;
 }

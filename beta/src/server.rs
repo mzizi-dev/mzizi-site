@@ -113,6 +113,20 @@ async fn handle(State(served): State<Arc<Served>>, method: Method, uri: Uri) -> 
         };
         return respond(StatusCode::OK, &asset, head);
     }
+    // The overview's contract bench: drawn with its step buttons, for the heights the query asks.
+    if path == "/" {
+        if let Some(asset) = served.site.files.get(path) {
+            let page = String::from_utf8_lossy(&asset.body);
+            if page.contains("<!--bench-src-->") {
+                let heights = crate::overview_page::bench_heights(uri.query().unwrap_or(""));
+                let asset = Asset {
+                    content_type: asset.content_type,
+                    body: crate::overview_page::with_bench(&page, &heights).into_bytes(),
+                };
+                return respond(StatusCode::OK, &asset, head);
+            }
+        }
+    }
     if path == "/components" {
         if let (Some(query), Some(asset)) = (uri.query(), served.site.files.get(path)) {
             let (mut q, mut kind) = (String::new(), String::new());
