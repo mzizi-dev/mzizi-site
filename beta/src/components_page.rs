@@ -27,7 +27,7 @@ fn crate_state(crates: &Value, name: &str) -> (String, String) {
 
 /// `RustCrates.astro`: each crate with its components and crates.io state, then the umbrellas.
 fn rust_crates(list: &[(String, Vec<String>)], crates: &Value) -> String {
-    let mut out = String::from("<ul class=\"prose\">");
+    let mut out = String::from("<ul class=\"crates\">");
     for (name, components) in list {
         let n = components.len();
         let noun = if n == 1 { "component" } else { "components" };
