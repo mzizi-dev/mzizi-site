@@ -40,16 +40,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Build the image
+        env:
+          GIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BETA_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           docker build -f beta/Dockerfile \
-            --build-arg GIT_SHA="${{ github.event.pull_request.head.sha || github.sha }}" \
-            --build-arg BETA_BRANCH="${{ github.head_ref || github.ref_name }}" \
+            --build-arg GIT_SHA="$GIT_SHA" \
+            --build-arg BETA_BRANCH="$BETA_BRANCH" \
             -t mzizi-beta:ci .
 
       - name: Start it and ask for its pages
         run: |
           docker run -d --name beta -p 8080:8080 mzizi-beta:ci
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             curl -fsS http://127.0.0.1:8080/healthz && break
             sleep 1
           done
