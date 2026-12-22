@@ -22,4 +22,10 @@ describe("public/_headers", () => {
     expect(lines).toContain("Referrer-Policy: strict-origin-when-cross-origin");
     expect(lines.some((l) => l.startsWith("Permissions-Policy:"))).toBe(true);
   });
+
+  it("serves llms.txt as UTF-8, so its punctuation is readable", () => {
+    const rule = lines.indexOf("/llms.txt");
+    expect(rule).toBeGreaterThan(0);
+    expect(lines[rule + 1]).toBe("Content-Type: text/plain; charset=utf-8");
+  });
 });

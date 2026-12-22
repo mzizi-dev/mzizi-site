@@ -13,3 +13,8 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Plain text carries no charset of its own, and a browser that has to guess
+# reads this file's dashes and arrows as Latin-1.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

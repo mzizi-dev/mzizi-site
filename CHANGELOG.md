@@ -22,6 +22,33 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — links in a page's text look like links (2026-12-22)
+
+- **Fixed, every page:** a link inside a paragraph, a list, a table or a notice was drawn in the text's own colour with no underline, so nothing showed it was a link. It is cobalt and underlined now; on the grey bands the words keep the text colour, for contrast, and the underline is cobalt. Tailwind's reset had outranked the site's link rule. Refs mzizi-dev/mzizi-registry#838.
+
+### Changed — the language figures are measured again, at v0.24.0 (2026-12-22)
+
+- **Changed, the landing page, `/language`, `/cli` and `/llms.txt`:** the figures were from language v0.12.0 and v0.13.0. They were measured again from a clone of v0.24.0 (`52cc7c0`) on Linux: 742 tests in 32 suites in the compiler and the benchmark harness, all passed (was 771 for the whole workspace; the benchmark runner's and probe's tests were not run, so the two counts are not comparable); 35,315 lines in `compiler/src` (was 33,540); 199 harness entries, 81 of them diagnostic codes (was 197 and 80); 67 contract clauses over twelve primitives (was 29 over nine).
+- **Changed, every captured output:** run again at v0.24.0. The landing page's bench holds a button to 45px, the touch floor, where it said 48. `mz hash` and `mz harness version` print new hashes.
+- **Changed, where the language stands:** the "Landing on staging" column is gone, because the language repository has no `staging` branch; what it listed shipped in v0.14.0. RFC-0017 and RFC-0018 are listed. The five other backend arms exist and have never run, where the site said they were not added. The React arm ran in pilots 3 and 4, where the site said it never had.
+- **Changed, `scripts/check-facts.py`:** follows the new figures and tag, and no longer counts `benchmarks/arms/lib/` as an arm. `scripts/verify-rendered.py` checks two progress columns, and that every backend arm exists and has never run.
+
+Refs mzizi-dev/mzizi-registry#838.
+
+### Fixed — the site says how to install `mz` (2026-12-22)
+
+- **Changed, `/cli`, `/language`, the landing page and `/llms.txt`:** they said `mz` had no published binary and gave a `cargo run --bin mz` command that no longer works, because the language's repository stopped building `mz` on 24 November. They now give `npm i -g @nyuchi/mzizi-cli` (or `cargo install mzizi-cli --locked`) and the `mz` commands to run. Refs mzizi-dev/mzizi-registry#838.
+
+### Fixed — `llms.txt` states today's versions and reads as UTF-8 (2026-12-22)
+
+- **Changed, `/llms.txt`:** its version list was a month old. It now says MCP 0.30.0, registry 4.54.0, skills 0.29.0, CLI 0.15.0 and crates 0.14.0, ten unstyled Roots components (docs-shell and site-icon are new) and 35 Dashboard Standard contracts (`/ecosystem` says 35 too).
+- **Fixed, `/llms.txt`:** it is served with `charset=utf-8`, so a dash or an arrow no longer shows as broken characters in a browser.
+- **Changed, `/ecosystem` and `/llms.txt`:** the doctrine is copied from registry v4.54.0; the Bundu floor's line now covers keyboard help. `/.well-known/mcp.json` names the MCP version checked today. Refs mzizi-dev/mzizi-registry#838.
+
+### Changed — the spacing page names registry 4.54.0's Tailwind steps (2026-12-22)
+
+- **Added, `/spacing`:** from registry 4.54.0 Tailwind's numbered steps follow the Bundu Order, so `gap-4` is 17px and `size-8` 33px. The build reads 4.54.0, crates 0.14.0, skills 0.29.0 and MCP 0.30.0 from their live sources. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — page heads line up with the text below them on a desktop (2026-12-22)
 
 No issue: follows the same request, "Why is content still half only" (owner, 2026-12-22).

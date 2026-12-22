@@ -75,30 +75,30 @@ The task families, never pooled:
 
 - `ui-spec` (gating, held-out tasks): UI components from a language-neutral
   `spec.md`. Against Rust with Dioxus 0.7.10 (exists), Rust with Leptos 0.8.21
-  (exists, never run) and TypeScript with React (exists, never run; its pins
-  are taken from the registry's lockfile).
+  (exists, never run) and TypeScript with React (exists; it ran in
+  pilots 3 and 4, on public tasks; its pins are taken from the registry's lockfile).
 - `backend` (gating, held-out tasks): HTTP handlers and services, scored by
   HTTP probes. The Mzizi backend arm, `mzizi-be`, exists, with the probe crate
-  (`mzprobe`) and the first task, B1; it has never run, because the runner
-  does not score an episode with probes yet. Against TypeScript with Hono,
-  Python with FastAPI, Go with `net/http`, C++20 with cpp-httplib and Rust
-  with axum: none of those arms is added yet.
+  (`mzprobe`) and five public development tasks, B1 to B5. Against TypeScript with
+  Hono, Python with FastAPI, Go with `net/http`, C++20 with cpp-httplib and Rust
+  with axum: those arms exist too. None of the six has run an episode.
 - `ui-port` (development only): porting a React `spec.tsx`, as the first two
   pilots did, against Dioxus and Leptos.
 - Public suites (never gating): MultiPL-E, EvalPlus, Aider polyglot and
   BaxBench, blocked: a program with functions, lists, maps, sets and records
   runs, but these suites also need a standard library (P2), which Mzizi does not have on `main` yet.
 
-The arms in `benchmarks/arms/` are `dioxus`, `leptos`, `mzizi`, `mzizi-be`
-and `react`. The pilots below are tests inside Phase 0, not its goal.
+The arms in `benchmarks/arms/` are `mzizi`, `dioxus`, `leptos` and `react` for UI, and
+`mzizi-be`, `ts`, `python`, `go`, `cpp` and `rust` for the backend. The pilots below are tests inside Phase 0, not its goal.
 
 **Status: four pilots run, no advantage shown; Phase 0 is not complete.** The
 compiler front end exists and is tested — a lexer, a recovering parser, an agent
-diagnostic protocol with `mz fix`, a content-addressed IR, and nine primitives
-written in Mzizi itself, covered by 771 tests in 38 suites
-(`mzizi-dev/mzizi` `main` at `f9bea2b`, tagged `v0.13.0`, measured on Linux on 12 November 2026 with
-`cargo test --workspace`: 770 passed, none failed, one ignored because it needs `axum` and `tokio` in the cargo cache;
-33,540 lines in `compiler/src`, from a fresh count). Blocks nest at most 64 deep
+diagnostic protocol with `mz fix`, a content-addressed IR, and twelve primitives
+written in Mzizi itself, covered by 742 tests in 32 suites in the compiler and the
+benchmark harness (`mzizi-dev/mzizi` `main` at `52cc7c0`, tagged `v0.24.0`, measured on
+Linux on 22 December 2026: all passed; the benchmark runner's and probe's tests were not
+run, so the count is not comparable with the 771 given here for the whole workspace at
+`v0.13.0`); 35,315 lines in `compiler/src`. Blocks nest at most 64 deep
 (MZ0411), and robustness tests hold every command to ending with a diagnostic. `mz contract` evaluates
 contract blocks. A `service` with HTTP routes and handlers is checked by
 `mz check`, run in process by `mz contract` and lowered by `mz build` to a
@@ -136,21 +136,49 @@ The runner now reads every arm from `arm.toml`, hands `ui-spec` a
 language-neutral `spec.md`, and has a React arm, with the UI guides balanced to
 within 5%; the React arm's pins now come from the registry's lockfile. The run
 still waits on: held-out tasks in a private repository (not yet created);
-the `PLAN.md`; the Leptos and React arms run end to end; and, for the backend
-family, probe scoring in the runner, tasks B2–B5 and the other-language arms.
+the `PLAN.md`; the Leptos arm run end to end; and, for the backend family, every arm
+run end to end.
 
-**Where it stands, 2026-11-11: shipped, next, and in progress.** Read from
-`mzizi-dev/mzizi`'s `main` (`f9bea2b`, tagged `v0.13.0`, the release of 1 November,
-[#146](https://github.com/mzizi-dev/mzizi/pull/146)); the figures below were measured at
-`2b36c8f`, a commit no longer in the repository's history (its history was rewritten; the same
-release is `v0.12.0`, now `9766929`). Nothing under `compiler/`, `examples/` or `primitives/`, and
-neither the tracker nor the charter, differs between `9766929` and `f9bea2b`, so the figures
-should still hold, but they were not re-measured (the release adds benchmark-runner
-tests, so the workspace count at `f9bea2b` may differ). Nine pull requests are open (none
-toward M2) and were read on 11 November.
+**Where it stands, 2026-12-22: shipped, and in progress.** Read from `mzizi-dev/mzizi`'s
+`main` (`52cc7c0`, tagged `v0.24.0` on 21 December). The repository is trunk-based since
+v0.22.0: there is no `staging` branch.
 
 - **On `main` today** (what Mzizi can do; LANGUAGE-TRACKER.md):
-  - Released as v0.13.0 on 1 November, `f9bea2b` ([#146](https://github.com/mzizi-dev/mzizi/pull/146)):
+  - Measured at `v0.24.0` (`52cc7c0`; Linux, 22 December 2026): 742 tests in 32 suites in the
+    compiler (`cargo test --features driver`) and the benchmark harness, all passed;
+    `mz harness definition` gives 199 entries, 81 of them diagnostic codes, and 49 pending
+    codes; `mz contract primitives` runs 67 clauses over 12 primitives, none failed; and all 12
+    example programs with an `.expected` file printed exactly that file.
+  - v0.15.0 to v0.24.0 (17 November to 21 December) carry repository, packaging and dependency
+    work and no new language construct: the contracts state the Bundu floor, 45px on touch
+    ([#185](https://github.com/mzizi-dev/mzizi/pull/185)); the compiler can be published to
+    crates.io as `mzizi-lang-compiler` ([#187](https://github.com/mzizi-dev/mzizi/pull/187)); the
+    `mz` binary moved to `mzizi-dev/mzizi-cli` ([#190](https://github.com/mzizi-dev/mzizi/pull/190));
+    and `serde_json` moved to 1.0.157 for three advisories
+    ([#197](https://github.com/mzizi-dev/mzizi/pull/197)).
+  - Released as v0.14.0 on 14 November: a component's static view renders to an element tree, with
+    every text node and attribute value escaped
+    ([#156](https://github.com/mzizi-dev/mzizi/pull/156), RFC-0017 Wave 0; a library function with no
+    `mz` command, and nothing renders in a browser or on a server). A contract may carry a `render`
+    clause that tests the rendered markup ([#158](https://github.com/mzizi-dev/mzizi/pull/158)). A
+    view string's `{…}` may hold `int` arithmetic
+    ([#160](https://github.com/mzizi-dev/mzizi/pull/160)), and a view attribute may depend on a prop
+    ([#168](https://github.com/mzizi-dev/mzizi/pull/168)). Three primitives joined the nine: `label`,
+    `skeleton` and `progress`. Tracker rows U1, U7, U9, U10 and U11 are 🟡, and none is ✅.
+  - Also v0.14.0: function values, wave 1 (RFC-0018, a draft;
+    [#169](https://github.com/mzizi-dev/mzizi/pull/169)): a function type such as `fn(int): bool`, and
+    a named `fn` passed by name. Inline functions and captures are not built.
+  - Also v0.14.0: three server components written in Mzizi as programs, `examples/components/`: a
+    circuit breaker, `base64url` and a rate gate
+    ([#157](https://github.com/mzizi-dev/mzizi/pull/157)). None is a library another file can import,
+    none is installed with `mz add`, and none is the registry's component. Building them found
+    seven gaps, K1 to K7 in the tracker: K5, function values, is 🟡 and the other six are ❌.
+  - Also v0.14.0: the five other backend arms
+    ([#167](https://github.com/mzizi-dev/mzizi/pull/167); none has run), `mz check` and `mz contract`
+    on a directory ([#155](https://github.com/mzizi-dev/mzizi/pull/155)), and Dioxus out of the stack
+    (owner, 4 November; [#154](https://github.com/mzizi-dev/mzizi/pull/154)), with the benchmark arms and
+    pilot results unchanged.
+  - Released as v0.13.0 on 1 November ([#146](https://github.com/mzizi-dev/mzizi/pull/146)):
     benchmarks and tooling only. The runner scores backend episodes with the task's probes
     ([#141](https://github.com/mzizi-dev/mzizi/pull/141)), public backend development tasks B2 to
     B5 ([#142](https://github.com/mzizi-dev/mzizi/pull/142); B2 and B3 have a Mzizi reference, B4
@@ -181,12 +209,6 @@ toward M2) and were read on 11 November.
     [#116](https://github.com/mzizi-dev/mzizi/pull/116)), the README and charter without
     a UI framework's name ([#115](https://github.com/mzizi-dev/mzizi/pull/115)), and the
     dated changelog ([#119](https://github.com/mzizi-dev/mzizi/pull/119)).
-  - Measured on `main` at `f9bea2b` (`v0.13.0`; Linux, 12 November 2026): `cargo test --workspace` ran 771
-    tests in 38 suites; 770 passed, none failed and one is ignored (it needs `axum` and `tokio` in the cargo cache). The earlier
-    macOS run at `v0.12.0` (`9766929`) ran 767 in 35 and one (a range too long to hold in memory) was killed by
-    the operating system, exit 137 where 101 is expected; `mz harness definition` gives 197
-    entries, 79 distinct diagnostic codes and 49 pending codes, unchanged since v0.9.0; every
-    example's `mz run` output matches its `.expected` file.
   - Released 8 October (v0.8.0, `1d5e578`): records with methods (C8,
     [#101](https://github.com/mzizi-dev/mzizi/pull/101),
     [#102](https://github.com/mzizi-dev/mzizi/pull/102)); text operations (C6,
@@ -201,42 +223,13 @@ toward M2) and were read on 11 November.
     contracts, a `service` that `mz build` lowers to a local Rust + axum package, the
     nesting cap (MZ0411), robustness tests, no `unsafe` in the compiler, and `match` in
     a view as MZ0410.
-- **Landing on `staging`** (`1749471`, tagged `v0.13.11` on 7 November; `main` is `f9bea2b`; 46
-  files differ), merged and not released, none of it measured:
-  - A component's static view renders to an element tree, with every text node and attribute
-    value escaped ([#156](https://github.com/mzizi-dev/mzizi/pull/156), RFC-0017 Wave 0; a library function with no `mz` command, and
-    nothing renders in a browser or on a server). A contract may carry a `render` clause that
-    tests the rendered markup, and `mz contract` runs it on `separator`, `badge`, `alert`,
-    `label` and `skeleton` ([#158](https://github.com/mzizi-dev/mzizi/pull/158)). A view string's `{…}` may hold `int` arithmetic
-    ([#160](https://github.com/mzizi-dev/mzizi/pull/160)). Three primitives join the nine: `label`, `skeleton` and `progress`.
-    Tracker rows U1, U7 and U11 are 🟡 on `staging`, and none is ✅.
-  - Three server components written in Mzizi as programs, `examples/components/`: a circuit
-    breaker, `base64url` and a rate gate ([#157](https://github.com/mzizi-dev/mzizi/pull/157)). None is a library another file can
-    import, none is installed with `mz add`, and none is the registry's component. Building
-    them found seven gaps (K1 to K7), all ❌ in the tracker. RFC-0018, a draft, designs function
-    values for K5 ([#159](https://github.com/mzizi-dev/mzizi/pull/159)); nothing in it is built.
-  - `mz check` and `mz contract` take a directory ([#155](https://github.com/mzizi-dev/mzizi/pull/155)).
-  - Dioxus is out of the stack (owner, 4 November): dated notes on the charter and three RFCs,
-    with the benchmark arms and pilot results unchanged ([#154](https://github.com/mzizi-dev/mzizi/pull/154)); a CI action bump ([#152](https://github.com/mzizi-dev/mzizi/pull/152)).
-  - The range-too-long test case asks for a length every host refuses and no longer gets a
-    process killed on macOS ([#149](https://github.com/mzizi-dev/mzizi/pull/149)), the B4 and B5 Python references strip CR and LF from
-    header values ([#147](https://github.com/mzizi-dev/mzizi/pull/147)), and the changelog is dated.
-  - Test counts, the harness definition and the compiler line count were not measured on
-    `staging`. The release pull request for `staging`'s 2 November tree (#151) is open and stale.
-- **In progress toward M2, not available:** no pull request toward M2 is open on 11 November.
-  Two are open toward the components-in-Mzizi work (#153), not M2: [#162](https://github.com/mzizi-dev/mzizi/pull/162) (function values,
-  RFC-0018 wave 1: a function type, a `fn` passed by name; no inline functions or captures) and
-  [#161](https://github.com/mzizi-dev/mzizi/pull/161) (conditional view attributes, so `separator` can set `role` from `decorative`).
-  Seven more are open and none is toward M2: the five incumbent backend arms for the benchmark
-  (never run against Mzizi), a `match` in a service handler as one MZ0410, a charter wording, a
-  portal doc, the RFC-0015 and RFC-0016 drafts, and the stale release pull request.
+- **In progress toward M2, not available:** no pull request toward M2 is open on 22 December.
   Never describe any of this as something Mzizi has.
   - [#110](https://github.com/mzizi-dev/mzizi/issues/110), M2's tracking issue
     (opened 9 October): M2 is Tier 1 plus P1–P6 ✅. M1
     ([#69](https://github.com/mzizi-dev/mzizi/issues/69)) is met.
-  - Still to build, with no pull request open on 11 November: modules and imports
-    (P1) and the standard library (P2), which the public suites wait on. RFC-0014 is
-    their draft design, on `main`; nothing in it is implemented.
+  - Still to build: modules and imports (P1) and the standard library (P2), which the public
+    suites wait on. RFC-0014 is their draft design, on `main`; nothing in it is implemented.
 - **Owner decisions, 2026-10-07** ([#69](https://github.com/mzizi-dev/mzizi/issues/69)):
   one RFC per tier; `mz run` is to compile a program to Rust and run it; methods on records now,
   generics after M1; integer overflow checks stay in every build, removed only
@@ -274,19 +267,19 @@ language functions and records. Components' and services' contracts run today
 for functions and records are design
 ([RFC-0010](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0010-contracts-everywhere.md),
 a draft). The benchmark is to extend beyond Dioxus and Leptos: UI against
-TypeScript with React (added, never run), and backend against TypeScript,
-Python, Go, C++ and Rust (RFC-0009, a draft; none of those arms is added), and
-nothing has been measured against any of them. Describe all of this as
+TypeScript with React (it ran in pilots 3 and 4, which separated no arms), and backend
+against TypeScript, Python, Go, C++ and Rust (RFC-0009, a draft; the arms exist and have
+never run). Nothing has been measured against the kill criterion. Describe all of this as
 direction.
 
 **The toolchain supports the language; it is not the language.** The `mz` compiler (`check`, `fix`,
-`contract`, `outline`, `build`, `run` and `harness`, plus `hash` and `ir` for the IR; built from a checkout, no published binary), `mz check --agent`
+`contract`, `outline`, `build`, `run` and `harness`, plus `hash` and `ir` for the IR; shipped in the `mz` binary: `npm i -g @nyuchi/mzizi-cli` or `cargo install mzizi-cli --locked`), `mz check --agent`
 (NDJSON diagnostics with spans and tagged fixes), the Phase 0 benchmark harness in
 `mzizi-dev/mzizi/benchmarks/`, the MCP server at `mcp.mzizi.dev`, the agent
 skills, and the CLI.
 **The MCP server and the CLI are free, with no sign-in, except the Fundi tools**
 (anything that files into the Fundi issue desk or needs a console user). That is
-the owner's decision of 2026-09-29, and it is live: `mzizi-mcp` 0.24.0 serves every
+the owner's decision of 2026-09-29, and it is live: `mzizi-mcp` serves every
 tool without a token, except the `fundi` operation of `mzizi_execute` and filing an
 issue through `mzizi_feedback`, which act as your console user and need sign-in.
 
@@ -307,14 +300,14 @@ to list only the components with that build, and its rows and `mzizi_search`'s h
 `rustCrate` and `astroFile`. `get_skills` takes `category` (`dev`, `design`, `language` or
 `build`) and returns every skill in it in full.
 
-Versions on 2026-11-17 (read the registries before repeating one):
+Versions on 2026-12-22 (read the registries before repeating one):
 
-- `mzizi-mcp` **0.24.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
+- `mzizi-mcp` **0.30.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
   `io.github.mzizi-dev/mzizi-mcp`). It serves the three tools above.
-- Registry **4.44.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
+- Registry **4.54.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
   since 2026-11-17, with the same routes and responses; strict parity was 1669 of 1669
   against the previous TypeScript Worker.
-- `@nyuchi/mzizi-skills` on npm and in the MCP server (`mcp.mzizi.dev`), served by
+- `@nyuchi/mzizi-skills` **0.29.0** on npm and in the MCP server (`mcp.mzizi.dev`), served by
   `get_skills` and by `/v1/skills`, whose `meta.version` says which bundle is served. The
   skills are in four categories: `mzizi-language` (language), `mzizi-design` and
   `mukoko-design` (design), `mzizi-roots`, `mzizi-backend`, `mzizi-architecture` and
@@ -327,20 +320,21 @@ Versions on 2026-11-17 (read the registries before repeating one):
   hooks. A client that installs nothing gets the skills from `get_skills`. How to connect each AI client (Claude, ChatGPT, Codex, the Claude
   and OpenAI APIs, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf):
   <https://docs.mzizi.dev/toolchain/connect>
-- `@nyuchi/mzizi-cli` **0.14.1**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
+- `@nyuchi/mzizi-cli` **0.15.0**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
   for React (writes the TSX), Rust (records the crate the component's
   `/v1/rs/<name>` document names) or Astro (`--target astro`, inferred in an
   Astro project: writes the pure `.astro` from `/v1/astro/<name>` into
   `src/components/mzizi/`), plus the `fundi` agent commands, and `mz floor` (called `mzizi check` before 0.14.0),
   which fails on padding, gaps and line heights under the spacing floor.
   `npx @nyuchi/mzizi-cli add <name>` works; `mzizi` and `fundi` are deprecated names of `mz`.
-- Mzizi Roots on crates.io, all **0.8.0**: `mzizi-tokens`, `mzizi-ui`, `mzizi-brand`,
+- Mzizi Roots on crates.io, all **0.14.0**: `mzizi-tokens`, `mzizi-ui`, `mzizi-brand`,
   `mzizi-shell`, `mzizi-assurance`, `mzizi-fundi`, `mzizi-docs`, `mzizi-discovery`, and the
   umbrellas `mzizi-roots` (UI) and `mzizi-roots-server` (server). `cargo add mzizi-roots`
-  works, and install lines use `"0.8"`. `mzizi-tokens` exports the full per-family colour
+  works, and install lines use `"0.14"`. `mzizi-tokens` exports the full per-family colour
   record (21 families). `mzizi-discovery`'s `SeoConfig` takes any site's own identity.
-  The `mzizi-roots` core no longer depends on Dioxus. Eight components render unstyled from
-  it: alert, badge, card, chart, markdown-renderer, progress, safe-area-frame and separator.
+  The `mzizi-roots` core no longer depends on Dioxus. Ten components render unstyled from
+  it: alert, badge, card, chart, docs-shell, markdown-renderer, progress, safe-area-frame,
+  separator and site-icon, which draws Mzizi's own icon set.
   They ship structure, state, `data-*` hooks and ARIA, with no styling: `tokens.css` holds
   the values, `floor.css` the accessibility minimums, and `mzizi-theme.css` an opt-in look.
   The button is the first pattern component (React, Astro and Rust), built with Lightning
@@ -407,6 +401,9 @@ Hostnames change; resolve one before repeating it.
 - [RFC-0011 — handlers](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0011-handlers.md): the backend measurement slice: a `service` with HTTP routes and handlers, its checks, `mz contract` running it in process, and `mz build` lowering it to Rust and axum. Draft; those parts are built, and nothing has been measured
 - [RFC-0012 — the harness](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0012-harness.md): the harness, the core of the language, what the agent reads: the language as an agent reads it, the agent protocol, the plugin host, and how the skills fold in; §8 surveys prior art. Draft for review; the agent protocol, the IR and the language harness's first slice (`mz harness`) exist today
 - [RFC-0013 — the core language](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0013-core-language.md): all of Tier 1 ([#76](https://github.com/mzizi-dev/mzizi/pull/76), amended in [#81](https://github.com/mzizi-dev/mzizi/pull/81)). A draft for review. Built on `main`: the program kind, expressions, numbers, bindings, functions, control flow, errors, `mz run` and their lowering; collections, text operations and methods on records are built (C6–C8)
+- [RFC-0014 — Tier 2](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0014-tier2.md): modules, the standard library, lowering, errors mapped back to `.mz` and Rust crates. A draft; nothing in it is implemented
+- [RFC-0017 — render](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0017-render.md): rendering a component to an escaped element tree, and `render` clauses in contracts. A draft, built in part as a library; nothing renders in a browser or on a server
+- [RFC-0018 — function values](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0018-function-values.md): a function type and a named `fn` as a value. A draft; wave 1 is built
 - [design/LANGUAGE-SURVEY.md](https://github.com/mzizi-dev/mzizi/blob/main/design/LANGUAGE-SURVEY.md): the top 10 languages, feature by feature, as design input. Nothing in it is implemented or measured
 - RFC-0005 is reserved and unwritten
 - [RFC: Mzizi Roots](https://github.com/mzizi-dev/mzizi-registry/blob/main/docs/roots/RFC-roots.md) (in `mzizi-registry`, `docs/roots/RFC-roots.md`): Mzizi's own components converted to Rust, with host-agnostic server components (the RFC as written names Dioxus for the UI components; Dioxus is now out of the stack). Proposed
@@ -451,7 +448,7 @@ the current roadmap.
 
 Ubuntu is not a marketing claim; it is the specification. Its five pillars are the spheres of
 belonging and its five principles the values practised in them; seven engineering constraints
-make them testable. Copied from mzizi-dev/mzizi-registry content/doctrine at tag v4.44.0, in the
+make them testable. Copied from mzizi-dev/mzizi-registry content/doctrine at tag v4.54.0, in the
 registry's sort order; served by Mzizi through `get_doctrine`; its topic `engineering-constraints` (MCP 0.24.0 and later) returns the seven engineering constraints. The HTTP API has no constraints route yet; only `/api/v1/ubuntu/pillars` and `/principles` exist.
 
 Five pillars:
@@ -475,12 +472,12 @@ Seven engineering constraints:
 - **Shared-device awareness**. One phone often serves a household. A person's data belongs to that person, not to the device.
 - **Personal data sovereignty**. A person owns their data. It lives on their device first, syncs to their own isolated cloud space, and moves to pods in the Nyuchi Honeycomb without being reshaped.
 - **No surveillance business model**. We do not earn money from attention or personal data.
-- **The Bundu floor**. The minimums nothing can go under: text size, contrast, hit regions and spacing, so that nobody is punished for their eyesight or their device.
+- **The Bundu floor**. The minimums nothing can go under: text size, contrast, hit regions, spacing and keyboard help, so that nobody is punished for their eyesight, their device or the way they navigate.
 
 ## Public repositories
 
-- [mzizi-dev/mzizi](https://github.com/mzizi-dev/mzizi): the language, and Mzizi's main goal: the charter, the RFCs and LANGUAGE-TRACKER.md, the `mz` compiler front end that implements it, nine primitives and an example service written in it, the benchmark harness and the pilot results. Rust. Public.
-- [mzizi-dev/mzizi-registry](https://github.com/mzizi-dev/mzizi-registry): the components built to support the language: the design system and component registry, including the Mzizi Roots Rust components (`mzizi-rs/`) and the component contracts (`contracts/`: a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 31 `@bundu/ui` app components; [docs](https://docs.mzizi.dev/patterns/dashboard-standard)). Its files are the source of the registry API; it holds no database.
+- [mzizi-dev/mzizi](https://github.com/mzizi-dev/mzizi): the language, and Mzizi's main goal: the charter, the RFCs and LANGUAGE-TRACKER.md, the `mz` compiler front end that implements it, twelve primitives and an example service written in it, the benchmark harness and the pilot results. Rust. Public.
+- [mzizi-dev/mzizi-registry](https://github.com/mzizi-dev/mzizi-registry): the components built to support the language: the design system and component registry, including the Mzizi Roots Rust components (`mzizi-rs/`) and the component contracts (`contracts/`: a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 35 `@bundu/ui` app components; [docs](https://docs.mzizi.dev/patterns/dashboard-standard)). Its files are the source of the registry API; it holds no database.
 - [mzizi-dev/mzizi-api](https://github.com/mzizi-dev/mzizi-api) (formerly `mzizi-api-gateway`): the registry API as a Rust (workers-rs) Cloudflare Worker, served since 2026-11-17, serving [api.mzizi.dev](https://api.mzizi.dev/v1) from the registry's files bundled at a pinned commit.
 - [mzizi-dev/mzizi-console](https://github.com/mzizi-dev/mzizi-console): the console — Astro chrome; live data loads in the browser today, and it keeps no database of its own. Decided, not built (mzizi-console#34): one Rust Worker serves Astro's output on the server, and any state it keeps goes in Cloudflare D1. Live at [app.mzizi.dev](https://app.mzizi.dev), behind AuthKit sign-in.
 - [mzizi-dev/mzizi-site](https://github.com/mzizi-dev/mzizi-site): this site, serving [mzizi.dev](https://mzizi.dev).

@@ -30,7 +30,7 @@ const repos = [
     name: "mzizi",
     role: "The language",
     state: "shipping code, not routed",
-    body: "The Mzizi programming language, and Phase 0 of its research charter (v0.4, “Mzizi: a general-purpose programming language”): the language's design (the charter and the RFCs, RFC-0001 to RFC-0013, with 0005 reserved), LANGUAGE-TRACKER.md (what the language still has to build, against Python, Go, C++, TypeScript and Rust), and the toolchain that implements it: the mz compiler front end — lexer, recovering parser, resolver, agent diagnostic protocol and mz fix, content-addressed IR, mz build, which lowers a service to a local Rust + axum package or a program to a Rust package with no dependencies, mz run, which builds and runs a program, and mz harness, which prints the language harness — nine primitives, an example service and five example programs written in Mzizi itself, and the public half of the benchmark harness, including the kill-criterion driver. The kill-criterion run has not happened. Rust.",
+    body: "The Mzizi programming language, and Phase 0 of its research charter (v0.4, “Mzizi: a general-purpose programming language”): the language's design (the charter and the RFCs, RFC-0001 to RFC-0018, with 0005 reserved and 0015 and 0016 not merged), LANGUAGE-TRACKER.md (what the language still has to build, against Python, Go, C++, TypeScript and Rust), and the toolchain that implements it: the mz compiler front end — lexer, recovering parser, resolver, agent diagnostic protocol and mz fix, content-addressed IR, mz build, which lowers a service to a local Rust + axum package or a program to a Rust package with no dependencies, mz run, which builds and runs a program, and mz harness, which prints the language harness — twelve primitives, an example service and twelve example programs written in Mzizi itself, and the public half of the benchmark harness, including the kill-criterion driver. The kill-criterion run has not happened. Rust.",
     href: "/language",
     internal: true,
   },
@@ -38,7 +38,7 @@ const repos = [
     name: "mzizi-registry",
     role: "The components: design system and registry",
     state: "shipping code; its files are what api.mzizi.dev serves",
-    body: `The components built to support the language, as its UI layer: the canonical component registry for the Mzizi ecosystem, shadcn-compatible and installable with the shadcn CLI. Also the brand system, the design tokens, the DNA double helix the frontend architecture is organised around, and Mzizi Roots, the Rust components: ten crates on crates.io${rootsAt}, with mzizi-roots (UI) and mzizi-roots-server (server) as the umbrellas. It also holds the component contracts (contracts/): a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 31 app components in @bundu/ui. Its files are what api.mzizi.dev serves (through mzizi-api), and it holds no database. Roots are moving to Mzizi's own render(): seven components have it so far (registry #506 and #510 are merged), and Dioxus is still a dependency of some of the crates until that migration finishes. TypeScript and Rust.`,
+    body: `The components built to support the language, as its UI layer: the canonical component registry for the Mzizi ecosystem, shadcn-compatible and installable with the shadcn CLI. Also the brand system, the design tokens, the DNA double helix the frontend architecture is organised around, and Mzizi Roots, the Rust components: ten crates on crates.io${rootsAt}, with mzizi-roots (UI) and mzizi-roots-server (server) as the umbrellas. It also holds the component contracts (contracts/): a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 35 app components in @bundu/ui. Its files are what api.mzizi.dev serves (through mzizi-api), and it holds no database. Roots are moving to Mzizi's own render(): seven components have it so far (registry #506 and #510 are merged), and Dioxus is still a dependency of some of the crates until that migration finishes. TypeScript and Rust.`,
   },
   {
     name: "mzizi-api",
@@ -189,7 +189,7 @@ const repos = [
         pillars are the spheres of belonging and its five principles the values
         practised in them; seven engineering constraints make them testable. The
         text below is copied from the doctrine files in{" "}
-        <a href="https://github.com/mzizi-dev/mzizi-registry/tree/v4.44.0/content/doctrine">
+        <a href="https://github.com/mzizi-dev/mzizi-registry/tree/v4.54.0/content/doctrine">
           mzizi-registry
         </a>
         , in the registry's sort order, and is served by Mzizi through{" "}
@@ -265,7 +265,7 @@ const repos = [
         )}{" "}
         answers <code>initialize</code> and <code>tools/list</code> with no
         token, and only the <code>fundi</code> operation and issue reports ask
-        for sign-in (checked 2026-11-17). Its source is not public, so it has no
+        for sign-in (checked 2026-12-22). Its source is not public, so it has no
         row above.
       </p>
 

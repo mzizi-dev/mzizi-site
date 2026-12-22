@@ -4,7 +4,7 @@
  *
  * Three things, in the order that matters to the language:
  *   1. `mz`, the compiler that implements the language. It is toolchain,
- *      not the language itself. Built from a checkout; no release.
+ *      not the language itself. Ships in @nyuchi/mzizi-cli.
  *   2. Installing components. React through `npx shadcn add`; Rust read from
  *      `/v1/rs`; `mz add` (React and Rust from `@nyuchi/mzizi-cli` 0.6.0,
  *      Astro from 0.7.0).
@@ -19,7 +19,7 @@ import ProgramRun from "../components/ProgramRun.astro";
 import {
   controlProgram,
   PROGRAMS_COMMIT,
-  PROGRAMS_RELEASE_COMMIT,
+  PROGRAMS_RELEASE,
 } from "../lib/programs";
 import {
   getComponentRecords,
@@ -127,20 +127,23 @@ const mzCommands = [
     <div class="split-body">
       <div class="prose">
         <p>
-          <code>mz</code> is the binary in{" "}
-          <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>.
-          There is no release and no published binary yet, so it is built from a
-          checkout, with nothing beyond stable Rust:
+          <code>mz</code> is one binary: the language's commands below, the
+          component installer and the agent commands. Install it from npm, or
+          from crates.io with <code>cargo install mzizi-cli --locked</code>:
+        </p>
+      </div>
+      <code class="cmd lead">npm i -g @nyuchi/mzizi-cli</code>
+      <div class="prose">
+        <p>
+          The compiler inside it is written in{" "}
+          <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>,
+          which also holds programs to try it on:
         </p>
       </div>
       <code class="cmd lead">
-        {
-          "git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi/compiler"
-        }
+        {"git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi"}
       </code>
-      <code class="cmd lead">
-        cargo run --bin mz -- contract ../primitives/button.mz
-      </code>
+      <code class="cmd lead">mz contract primitives/button.mz</code>
 
       <div class="scroller">
         <table>
@@ -193,16 +196,11 @@ const mzCommands = [
           <code>examples/control.mz</code> (FizzBuzz, <code>match</code> over an
           enum, an <code>int</code> and a <code>text</code>, loops with{" "}
           <code>break</code> and <code>continue</code>), unedited, and what{" "}
-          <code>mz run</code> printed for it at <code>{PROGRAMS_COMMIT}</code>{" "}
-          (a commit no longer in the repository's history; the same release is{" "}
-          <code>v0.12.0</code>, <code>{PROGRAMS_RELEASE_COMMIT}</code>, and
-          nothing under <code>examples/</code> or <code>compiler/</code> changed
-          since; it was not run again):
+          <code>mz run</code> printed for it at <code>{PROGRAMS_COMMIT}</code> (
+          <code>{PROGRAMS_RELEASE}</code>), on 22 December 2026:
         </p>
       </div>
-      <code class="cmd lead">
-        cargo run --bin mz -- run ../examples/control.mz
-      </code>
+      <code class="cmd lead">mz run examples/control.mz</code>
       <ProgramRun program={controlProgram} />
       <div class="prose">
         <p>
@@ -224,18 +222,18 @@ const mzCommands = [
           The language harness is the spine of the language: every feature a
           program has is registered once, in{" "}
           <code>compiler/src/harness.rs</code>, and <code>mz harness</code>{" "}
-          prints that definition for an agent to read (197 entries, 79 distinct
-          diagnostic codes, measured at <code>{PROGRAMS_COMMIT}</code>, now{" "}
-          <code>v0.12.0</code>). Tests hold the compiler and the entries
-          together: a code with no entry, a trigger that stops raising its code,
-          or an example that stops checking or printing its stated output fails
-          the build. Each code's <code>say</code> text and each feature's
-          teaching text are written by hand and not compared with the checker. A
-          component's and a service's codes are not registered yet, and the
-          plugin host is not built.
+          prints that definition for an agent to read (199 entries, 81 of them
+          diagnostic codes, measured at <code>{PROGRAMS_COMMIT}</code>,{" "}
+          <code>{PROGRAMS_RELEASE}</code>). Tests hold the compiler and the
+          entries together: a code with no entry, a trigger that stops raising
+          its code, or an example that stops checking or printing its stated
+          output fails the build. Each code's <code>say</code> text and each
+          feature's teaching text are written by hand and not compared with the
+          checker. A component's and a service's codes are not registered yet,
+          and the plugin host is not built.
         </p>
       </div>
-      <code class="cmd lead">cargo run --bin mz -- harness entry try</code>
+      <code class="cmd lead">mz harness entry try</code>
     </div>
   </section>
 
