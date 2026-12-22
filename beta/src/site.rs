@@ -1007,22 +1007,31 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
 
     /// The beta's own sheet, with one rule per mineral and per colour token for the swatches.
     fn beta_css(&self) -> String {
+        // Each sample is painted with the value its caption prints, read from the registry's
+        // tokens.css on this build, so a sample cannot disagree with its own label whatever
+        // mzizi.dev's stylesheet sets the same custom property to.
         let mut out = BETA_CSS.to_owned();
-        for m in MINERALS {
-            let _ = writeln!(
-                out,
-                "[data-slot=\"beta-swatch\"][data-mineral=\"{m}\"] {{ background: var(--mineral-{m}); }}"
-            );
-        }
         let vars = css::block_vars(self.tokens, ":root");
-        for (name, value) in &vars {
-            let token = &name[2..];
-            let colour = css::resolve(value, &vars).is_some_and(|v| css::hex(&v).is_some());
-            if colour && token.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
+        for m in MINERALS {
+            if let Some(hex) = css::resolve(&format!("var(--mineral-{m})"), &vars)
+                .filter(|v| css::hex(v).is_some())
+            {
                 let _ = writeln!(
                     out,
-                    "[data-slot=\"beta-swatch\"][data-token=\"{token}\"] {{ background: var({name}); }}"
+                    "[data-slot=\"beta-swatch\"][data-mineral=\"{m}\"] {{ background: {hex}; }}"
                 );
+            }
+        }
+        for (name, value) in &vars {
+            let token = &name[2..];
+            let resolved = css::resolve(value, &vars).filter(|v| css::hex(v).is_some());
+            if let Some(hex) = resolved {
+                if token.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
+                    let _ = writeln!(
+                        out,
+                        "[data-slot=\"beta-swatch\"][data-token=\"{token}\"] {{ background: {hex}; }}"
+                    );
+                }
             }
         }
         out
