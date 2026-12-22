@@ -1240,6 +1240,23 @@ const scale: { step: string; px: number; was: number }[] = [
     }
 
     /* Tables: the site's own rules, with page-width tables kept whole. */
+    /* The token tables need the whole row, under a heading on the first edge. */
+    @media (min-width: 64rem) {
+      #tokens .token-group {
+        display: grid;
+        grid-template-columns: 1fr 2.5fr;
+        gap: var(--space-md) var(--page-gutter);
+      }
+
+      #tokens .token-group > :is(h3, .muted) {
+        margin-block: 0;
+      }
+
+      #tokens .token-group > .table-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+
     .table-wrap {
       border: 1px solid var(--border);
       margin-block: 0;
