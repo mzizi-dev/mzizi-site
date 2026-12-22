@@ -423,8 +423,8 @@ of truth. Many interfaces. The ecosystem image and story: https://www.bundu.org/
 and https://www.bundu.org/newsroom/the-bundu-ecosystem. The register of standards:
 https://standards.bundu.org/cell/ (for .cell).
 
-The narrative spine: bundu is the wilderness, shamwari is the ranger, nyuchi is the bee,
-mukoko is the hive, Mzizi is the root everything grows from.
+The narrative spine: Bundu is the wilderness, Shamwari is the ranger, Nyuchi is the bee,
+Mukoko is the hive, Mzizi is the root everything grows from.
 
 The four pillars:
 

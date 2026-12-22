@@ -873,7 +873,7 @@
     .repo-card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-      column-gap: var(--page-gutter);
+      gap: var(--space-sm) var(--page-gutter);
       align-items: start;
     }
 
