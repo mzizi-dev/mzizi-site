@@ -323,6 +323,11 @@ pub fn size_layers(css: &str) -> Option<Vec<SizeLayer>> {
     Some(layers)
 }
 
+/// JavaScript's `toFixed(2)`: halves round away from zero, as the reference page rounds them.
+fn to_fixed_2(v: f64) -> String {
+    format!("{:.2}", (v * 100.0).round() / 100.0)
+}
+
 fn fmt_num(v: f64) -> String {
     if v.fract() == 0.0 {
         format!("{}", v as i64)
@@ -464,10 +469,11 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
             let px = st["px"].as_f64().unwrap_or(0.0);
             let w = if max_space > 0.0 { px / max_space * 100.0 } else { 0.0 };
             format!(
-                "<li class=\"step\"><span><span class=\"name\">{}</span><span class=\"val\">{}px · {}</span></span><span><span class=\"bar\" style=\"--w: {w:.2}%\"></span><span class=\"val\">{}</span></span></li>",
+                "<li class=\"step\"><span><span class=\"name\">{}</span><span class=\"val\">{}px · {}</span></span><span><span class=\"bar\" style=\"--w: {}%\"></span><span class=\"val\">{}</span></span></li>",
                 e(s(st, "name")),
                 num(&st["px"]),
                 e(s(st, "rem")),
+                to_fixed_2(w),
                 e(s(st, "usage")),
             )
         })
@@ -644,12 +650,17 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
 }
 
 /// `@bundu/ui`'s Card classes at its defaults, as the reference page renders them.
-const CARD: &str = "rounded-card border border-border bg-card text-card-foreground p-card";
+const CARD: &str = "card p-6";
 
 /// `@bundu/ui`'s Badge at `size="sm"`, per variant, as the reference page renders it.
-fn badge(label: &str, variant: &str) -> String {
+pub fn badge(label: &str, variant: &str) -> String {
+    let look = match variant {
+        "info" | "primary" => "bg-cobalt-container text-cobalt-on-container",
+        "outline" => "border border-border text-foreground",
+        _ => "bg-muted text-muted-foreground",
+    };
     format!(
-        "<span data-slot=\"badge\" data-variant=\"{variant}\" class=\"badge badge-{variant} badge-sm\">{label}</span>"
+        "<span class=\"inline-flex items-center rounded-full font-medium {look} px-3.5 py-0.5 text-caption\" data-slot=\"badge\">{label}</span>"
     )
 }
 
