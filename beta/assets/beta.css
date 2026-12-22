@@ -276,10 +276,8 @@
 
 /* mzizi.dev's tab sets switch with its script. The beta's server answers a tab press instead
  * (each tab sends the overview's form). Where no form is there (the static files), do what
- * mzizi.dev does with scripts off: show every panel and drop the tab list. */
-[data-slot="tabs"]:not(:has([form])) [data-slot="tabs-content"][hidden] {
-  display: block !important;
-}
+ * mzizi.dev does with scripts off: every panel shows (the export takes `hidden` off them) and
+ * the tab list goes. */
 [data-slot="tabs"]:not(:has([form])) [data-slot="tabs-list"] {
   display: none;
 }

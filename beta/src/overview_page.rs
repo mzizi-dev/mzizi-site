@@ -327,6 +327,29 @@ fn with_tabs(page: &str, tab: &str) -> String {
     out
 }
 
+/// The page with every tab panel shown, for static files, which cannot answer a tab press.
+#[must_use]
+pub fn every_panel(page: &str) -> String {
+    page.replace(
+        "data-slot=\"tabs-content\" data-state=\"inactive\"",
+        "data-slot=\"tabs-content\" data-state=\"active\"",
+    )
+    .split(PANEL)
+    .enumerate()
+    .map(|(i, part)| {
+        if i == 0 {
+            return part.to_owned();
+        }
+        let end = part.find('>').unwrap_or(0);
+        format!(
+            "{PANEL}{}{}",
+            part[..end].replace(" hidden=\"\"", ""),
+            &part[end..]
+        )
+    })
+    .collect()
+}
+
 /// The value of the tab a drawn page shows, or "" where it has no tab set.
 fn selected_tab(page: &str) -> String {
     page.match_indices("name=\"tab\" value=\"")
@@ -428,6 +451,8 @@ mod tests {
             out.contains(r#"<input type="hidden" name="tab" value="isnt">"#),
             "{out}"
         );
+        let all = super::every_panel(page);
+        assert!(!all.contains("hidden"), "{all}");
         // A tab the page does not have shows the first.
         let out = super::with_bench(page, &super::INIT, "nope");
         assert!(

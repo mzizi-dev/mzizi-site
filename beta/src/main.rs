@@ -173,6 +173,14 @@ fn export(dir: &str) -> ExitCode {
                 }
             }
         }
+        // Nor can they switch the overview's tabs: every panel shows, as on mzizi.dev with
+        // scripts off, and beta.css drops the tab list.
+        if path == "/" {
+            let page = String::from_utf8_lossy(&asset.body);
+            let all = overview_page::every_panel(&page);
+            result = result.and(write(path, all.as_bytes()));
+            continue;
+        }
         result = result.and(write(path, &asset.body));
     }
     for (path, body) in &logs {
