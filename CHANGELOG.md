@@ -24,7 +24,7 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ### Fixed — links in a page's text look like links (2026-12-22)
 
-- **Fixed, every page:** a link inside a paragraph, a list, a table or a notice was drawn in the text's own colour with no underline, so nothing showed it was a link. It is cobalt and underlined now. Tailwind's reset had outranked the site's link rule. Refs mzizi-dev/mzizi-registry#838.
+- **Fixed, every page:** a link inside a paragraph, a list, a table or a notice was drawn in the text's own colour with no underline, so nothing showed it was a link. It is cobalt and underlined now; on the grey bands the words keep the text colour, for contrast, and the underline is cobalt. Tailwind's reset had outranked the site's link rule. Refs mzizi-dev/mzizi-registry#838.
 
 ### Changed — the language figures are measured again, at v0.24.0 (2026-12-22)
 
