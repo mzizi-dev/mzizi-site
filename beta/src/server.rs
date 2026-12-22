@@ -26,7 +26,11 @@ pub struct Served {
     pub logs: BTreeMap<String, Vec<u8>>,
 }
 
+// mzizi.dev's pages paint samples, bars and type specimens through style attributes
+// (`--swatch`, `--w`, `--r`, font sizes), so attributes may carry style; style elements
+// and script still may not.
 const CSP: &str = "default-src 'none'; style-src 'self' https://fonts.googleapis.com; \
+style-src-attr 'unsafe-inline'; \
 font-src https://fonts.gstatic.com; img-src 'self' https://mzizi.dev; base-uri 'none'; form-action 'self'; \
 frame-ancestors 'none'";
 
