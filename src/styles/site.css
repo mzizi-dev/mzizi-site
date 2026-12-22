@@ -827,6 +827,12 @@
     margin-block-end: 0;
   }
 
+  /* A command never touches the command or the text after it. */
+  .split-body .cmd + .cmd,
+  .split-body .cmd + p {
+    margin-block-start: var(--space-card-gap, 0.875rem);
+  }
+
   @media (min-width: 64rem) {
     .split {
       display: grid;
@@ -2333,6 +2339,14 @@
     gap: var(--space-sm) var(--space-base);
     margin: 0;
     font-size: var(--text-body-small);
+  }
+
+  /* With no picture beside them, a component's facts run in two pairs of
+ * columns, so they fill the page rather than its left half. */
+  @media (min-width: 64rem) {
+    .detail-grid > .facts:only-child {
+      grid-template-columns: repeat(2, minmax(8rem, max-content) 1fr);
+    }
   }
 
   .facts dt {
