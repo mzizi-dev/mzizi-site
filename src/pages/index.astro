@@ -395,7 +395,7 @@ const toolchain = [
       variant="warning"
       role="region"
       aria-labelledby="status-title"
-      className="status flow text-body p-6 md:p-8"
+      className="status flow text-body p-6 md:p-container"
     >
       <h2 id="status-title">Status: four pilots, no advantage yet</h2>
       <p class="status-lead">
@@ -862,7 +862,7 @@ const toolchain = [
       {toolchain.map((t) => (
         <li>
           <Card padding="sm" className="h-full">
-            <Badge variant="outline" size="sm" className="mb-2">
+            <Badge variant="outline" size="sm" className="mb-3">
               {t.kind}
             </Badge>
             <a class="card-title" href={t.href}>
@@ -890,7 +890,7 @@ const toolchain = [
       installable; new work goes to Rust.
     </p>
 
-    <ul class="figs">
+    <ul class="figs figs-pair">
       <li class="fig">
         <b>{rustCount}</b>
         <span>components in Rust, as Mzizi Roots</span>
@@ -901,7 +901,7 @@ const toolchain = [
       </li>
     </ul>
 
-    <div class="flow roots-install">
+    <div class="flow">
       <p>
         A Roots component's Rust source is served at{" "}
         <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>, and each document names
@@ -958,7 +958,7 @@ const toolchain = [
     </p>
     <div class="button-row">
       <a class={buttonVariants({ variant: "primary" })} href="/ecosystem">
-        The ecosystem, repository by repository
+        Every repository
       </a>
       <a
         class={buttonVariants({ variant: "outline" })}

@@ -117,7 +117,6 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
   eyebrow="Components · architecture"
   description="The Mzizi DNA double helix: eight nodes, four rungs and six strands, with the component count each position holds."
   lede="Mzizi's components are organised as a double helix — eight nodes on two backbones, four cross-cutting rungs, and six strands that say what may be changed and what may never be. Every component in the registry sits at exactly one position on it."
-  wide
 >
   <ul class="stats">
     <li>
@@ -229,139 +228,155 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
 
   <Separator className="my-12" />
 
-  <h2 id="strands">Six strands</h2>
-  <div class="prose">
-    <p>
-      A strand is a promise about change. It says whether the thing sitting on
-      it is fixed, free to evolve, or yours to replace — which is the first
-      question anyone adopting a design system actually asks.
-    </p>
-  </div>
+  <section class="split">
+    <h2 id="strands">Six strands</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          A strand is a promise about change. It says whether the thing sitting
+          on it is fixed, free to evolve, or yours to replace — which is the
+          first question anyone adopting a design system actually asks.
+        </p>
+      </div>
 
-  {backbones.map((backbone) => (
-    <>
-      <h3>{backbone} backbone</h3>
-      <ul class="strands">
-        {strands
-          .filter((strand) => strand.backbone === backbone)
-          .map((strand) => {
-            const occupants = nodes.filter(
-              (node) => node.strand === strand.name,
-            );
-            return (
-              <li
-                class="strand"
-                style={`--strand: ${strandColour.get(strand.name)}`}
-              >
-                <h3>{strand.title}</h3>
-                <p class="covenant">“{strand.covenant}”</p>
-                <p>{strand.description}</p>
-                <p class="count-link">
-                  {occupants.length > 0
-                    ? occupants
-                        .map((node) => `N${node.node_number} ${node.title}`)
-                        .join(" · ")
-                    : "No catalogued node sits on this strand yet."}
-                </p>
-              </li>
-            );
-          })}
-      </ul>
-    </>
-  ))}
-
-  <Separator className="my-12" />
-
-  <h2 id="nodes">Eight nodes</h2>
-  <div class="prose">
-    <p>
-      Each node owns one job and one covenant. Nothing above a node may do the
-      job of the node below it — that rule is what makes the count beside each
-      one mean something rather than just describing a folder.
-    </p>
-  </div>
-
-  {nodes.map((node) => (
-    <section
-      class="helix-entry"
-      id={`n${node.node_number}`}
-      style={`--strand: ${colourFor(node)}`}
-    >
-      <header>
-        <h3>
-          N{node.node_number} · {node.title}
-        </h3>
-        <Badge variant="outline" size="sm">
-          {node.strand}
-        </Badge>
-        <span class="count-link">
-          <a href={`/components#node-${node.node_number}`}>
-            {node.component_count} components
-          </a>
-        </span>
-      </header>
-      <p class="covenant">“{node.covenant}”</p>
-      <p class="role">
-        {node.role} · owned by the {node.stakeholder.toLowerCase()}.
-      </p>
-      <p class="desc">{node.description}</p>
-      <ul class="rules">
-        {node.implementation_rules.map((rule) => (
-          <li>{rule}</li>
-        ))}
-      </ul>
-    </section>
-  ))}
+      {backbones.map((backbone) => (
+        <>
+          <h3>{backbone} backbone</h3>
+          <ul class="strands">
+            {strands
+              .filter((strand) => strand.backbone === backbone)
+              .map((strand) => {
+                const occupants = nodes.filter(
+                  (node) => node.strand === strand.name,
+                );
+                return (
+                  <li
+                    class="strand"
+                    style={`--strand: ${strandColour.get(strand.name)}`}
+                  >
+                    <h3>{strand.title}</h3>
+                    <p class="covenant">“{strand.covenant}”</p>
+                    <p>{strand.description}</p>
+                    <p class="count-link">
+                      {occupants.length > 0
+                        ? occupants
+                            .map((node) => `N${node.node_number} ${node.title}`)
+                            .join(" · ")
+                        : "No catalogued node sits on this strand yet."}
+                    </p>
+                  </li>
+                );
+              })}
+          </ul>
+        </>
+      ))}
+    </div>
+  </section>
 
   <Separator className="my-12" />
 
-  <h2 id="rungs">Four rungs</h2>
-  <div class="prose">
-    <p>
-      A rung is a base pair: it bridges both backbones instead of sitting on
-      one. These are the cross-cutting positions — the parts that watch, repair,
-      document and describe everything else.
-    </p>
-  </div>
+  <section class="split">
+    <h2 id="nodes">Eight nodes</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          Each node owns one job and one covenant. Nothing above a node may do
+          the job of the node below it — that rule is what makes the count
+          beside each one mean something rather than just describing a folder.
+        </p>
+      </div>
 
-  {rungs.map((rung) => (
-    <section class="helix-entry" id={`n${rung.node_number}`}>
-      <header>
-        <h3>
-          N{rung.node_number} · {rung.title}
-        </h3>
-        <Badge variant="outline" size="sm">rung</Badge>
-        <span class="count-link">
-          {rung.component_count > 0 ? (
-            <a href={`/components#node-${rung.node_number}`}>
-              {rung.component_count} components
-            </a>
-          ) : (
-            "no components catalogued yet"
-          )}
-        </span>
-      </header>
-      <p class="covenant">“{rung.covenant}”</p>
-      <p class="role">
-        {rung.role} · owned by the {rung.stakeholder.toLowerCase()}.
-      </p>
-      <p class="desc">{rung.description}</p>
-      <ul class="rules">
-        {rung.implementation_rules.map((rule) => (
-          <li>{rule}</li>
-        ))}
-      </ul>
-    </section>
-  ))}
+      {nodes.map((node) => (
+        <section
+          class="helix-entry"
+          id={`n${node.node_number}`}
+          style={`--strand: ${colourFor(node)}`}
+        >
+          <header>
+            <h3>
+              N{node.node_number} · {node.title}
+            </h3>
+            <Badge variant="outline" size="sm">
+              {node.strand}
+            </Badge>
+            <span class="count-link">
+              <a href={`/components#node-${node.node_number}`}>
+                {node.component_count} components
+              </a>
+            </span>
+          </header>
+          <p class="covenant">“{node.covenant}”</p>
+          <p class="role">
+            {node.role} · owned by the {node.stakeholder.toLowerCase()}.
+          </p>
+          <p class="desc">{node.description}</p>
+          <ul class="rules">
+            {node.implementation_rules.map((rule) => (
+              <li>{rule}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
 
   <Separator className="my-12" />
 
-  <h2>Reading this as a machine</h2>
-  <div class="prose">
-    <p>
-      The whole helix — nodes, rungs, strands, covenants, implementation rules
-      and live counts — is served as JSON at{" "}
-      <code>{CANONICAL_BASE}/architecture</code>.
-    </p>
-  </div>
+  <section class="split">
+    <h2 id="rungs">Four rungs</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          A rung is a base pair: it bridges both backbones instead of sitting on
+          one. These are the cross-cutting positions — the parts that watch,
+          repair, document and describe everything else.
+        </p>
+      </div>
+
+      {rungs.map((rung) => (
+        <section class="helix-entry" id={`n${rung.node_number}`}>
+          <header>
+            <h3>
+              N{rung.node_number} · {rung.title}
+            </h3>
+            <Badge variant="outline" size="sm">rung</Badge>
+            <span class="count-link">
+              {rung.component_count > 0 ? (
+                <a href={`/components#node-${rung.node_number}`}>
+                  {rung.component_count} components
+                </a>
+              ) : (
+                "no components catalogued yet"
+              )}
+            </span>
+          </header>
+          <p class="covenant">“{rung.covenant}”</p>
+          <p class="role">
+            {rung.role} · owned by the {rung.stakeholder.toLowerCase()}.
+          </p>
+          <p class="desc">{rung.description}</p>
+          <ul class="rules">
+            {rung.implementation_rules.map((rule) => (
+              <li>{rule}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <Separator className="my-12" />
+
+  <section class="split">
+    <h2>Reading this as a machine</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          The whole helix — nodes, rungs, strands, covenants, implementation
+          rules and live counts — is served as JSON at{" "}
+          <code>{CANONICAL_BASE}/architecture</code>.
+        </p>
+      </div>
+    </div>
+  </section>
 </Site>

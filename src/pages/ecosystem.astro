@@ -92,7 +92,7 @@ const repos = [
   </p>
 
   {repos.map((r) => (
-    <Card className="flow my-6">
+    <Card className="repo-card flow my-6">
       <h2>
         {r.name} <span class="state state-wrap">— {r.role}</span>
       </h2>
@@ -116,172 +116,193 @@ const repos = [
     </Card>
   ))}
 
-  <h2>The Bundu ecosystem</h2>
+  <section class="split">
+    <h2>The Bundu ecosystem</h2>
+    <div class="split-body">
+      <p>
+        Mzizi sits inside the Bundu ecosystem. Its umbrella is the Bundu
+        Foundation; Bundu is Shona for wilderness. The ecosystem's own summary
+        is: One ecosystem. One doctrine. One source of truth. Many interfaces.
+        The ecosystem image and its story are on{" "}
+        <a href="https://www.bundu.org/ecosystem">bundu.org/ecosystem</a> and in{" "}
+        <a href="https://www.bundu.org/newsroom/the-bundu-ecosystem">
+          the Bundu newsroom
+        </a>
+        .
+      </p>
 
-  <p>
-    Mzizi sits inside the Bundu ecosystem. Its umbrella is the Bundu Foundation;
-    Bundu is Shona for wilderness. The ecosystem's own summary is: One
-    ecosystem. One doctrine. One source of truth. Many interfaces. The ecosystem
-    image and its story are on{" "}
-    <a href="https://www.bundu.org/ecosystem">bundu.org/ecosystem</a> and in{" "}
-    <a href="https://www.bundu.org/newsroom/the-bundu-ecosystem">
-      the Bundu newsroom
-    </a>
-    .
-  </p>
+      <p>
+        In one line: Bundu is the wilderness, Shamwari is the ranger, Nyuchi is
+        the bee, Mukoko is the hive, Mzizi is the root everything grows from.
+      </p>
 
-  <p>
-    In one line: bundu is the wilderness, shamwari is the ranger, nyuchi is the
-    bee, mukoko is the hive, Mzizi is the root everything grows from.
-  </p>
+      <h3>The four pillars</h3>
 
-  <h3>The four pillars</h3>
+      <ul>
+        <li>
+          <strong>Bundu Labs</strong>, research, knowledge, standards and
+          frameworks. The research and standards arm of the Bundu Foundation. It
+          investigates infrastructure gaps across Africa and emerging markets,
+          and publishes the standards, frameworks and vocabulary the rest of the
+          ecosystem builds on. Its experiments, with every outcome published,
+          are at <a href="https://lab.bundu.org">lab.bundu.org</a>.
+        </li>
+        <li>
+          <strong>Nyuchi Africa</strong>, platform and infrastructure. The
+          platform and infrastructure company of the ecosystem: the Nyuchi API,
+          the console, and its own tools and products. It builds platforms
+          others build on; it is not an outsourced IT department or a managed
+          service provider.
+        </li>
+        <li>
+          <strong>Mukoko</strong>, the consumer pillar.{" "}
+          <em>Mukoko is a product of Nyuchi Africa.</em> Mukoko is a pillar of
+          Bundu and a product of Nyuchi Africa, built and operated by Nyuchi:
+          the hive and the consumer pillar, and the proof that what is
+          researched reaches production and is used by people, and that the
+          infrastructure works.
+        </li>
+        <li>
+          <strong>Shamwari AI</strong>, community-facing AI and conversational
+          experiences. Shamwari AI is the ranger in the wilderness, guiding and
+          managing things. Shamwari is Shona for friend: an AI companion with
+          open weights, grounded in Zimbabwean law and policy.
+        </li>
+      </ul>
 
-  <ul>
-    <li>
-      <strong>Bundu Labs</strong>, research, knowledge, standards and
-      frameworks. The research and standards arm of the Bundu Foundation. It
-      investigates infrastructure gaps across Africa and emerging markets, and
-      publishes the standards, frameworks and vocabulary the rest of the
-      ecosystem builds on. Its experiments, with every outcome published, are at{" "}
-      <a href="https://lab.bundu.org">lab.bundu.org</a>.
-    </li>
-    <li>
-      <strong>Nyuchi Africa</strong>, platform and infrastructure. The platform
-      and infrastructure company of the ecosystem: the Nyuchi API, the console,
-      and its own tools and products. It builds platforms others build on; it is
-      not an outsourced IT department or a managed service provider.
-    </li>
-    <li>
-      <strong>Mukoko</strong>, the consumer pillar.{" "}
-      <em>Mukoko is a product of Nyuchi Africa.</em> Mukoko is a pillar of Bundu
-      and a product of Nyuchi Africa, built and operated by Nyuchi: the hive and
-      the consumer pillar, and the proof that what is researched reaches
-      production and is used by people, and that the infrastructure works.
-    </li>
-    <li>
-      <strong>Shamwari AI</strong>, community-facing AI and conversational
-      experiences. Shamwari AI is the ranger in the wilderness, guiding and
-      managing things. Shamwari is Shona for friend: an AI companion with open
-      weights, grounded in Zimbabwean law and policy.
-    </li>
-  </ul>
+      <p>
+        <strong>.cell</strong> is a Bundu Labs project that maps directly to
+        SiafuDB; its repository is siafuDB/cell. Its spec (0.1.0) is a draft and
+        PROPOSED. The register is at{" "}
+        <a href="https://standards.bundu.org/cell/">standards.bundu.org/cell</a>
+        . The Mukoko tokens are a proposed project and are OFF the current
+        roadmap.
+      </p>
+    </div>
+  </section>
 
-  <p>
-    <strong>.cell</strong> is a Bundu Labs project that maps directly to
-    SiafuDB; its repository is siafuDB/cell. Its spec (0.1.0) is a draft and
-    PROPOSED. The register is at{" "}
-    <a href="https://standards.bundu.org/cell/">standards.bundu.org/cell</a>.
-    The Mukoko tokens are a proposed project and are OFF the current roadmap.
-  </p>
+  <section class="split">
+    <h2>Doctrine: Ubuntu</h2>
+    <div class="split-body">
+      <p>
+        Ubuntu is not a marketing claim; it is the specification. Its five
+        pillars are the spheres of belonging and its five principles the values
+        practised in them; seven engineering constraints make them testable. The
+        text below is copied from the doctrine files in{" "}
+        <a href="https://github.com/mzizi-dev/mzizi-registry/tree/v4.44.0/content/doctrine">
+          mzizi-registry
+        </a>
+        , in the registry's sort order, and is served by Mzizi through{" "}
+        <code>get_doctrine</code>; its topic{" "}
+        <code>engineering-constraints</code> (MCP 0.24.0 and later) returns the
+        seven engineering constraints. The HTTP API has no constraints route
+        yet; only <code>/api/v1/ubuntu/pillars</code> and{" "}
+        <code>/principles</code> exist.
+      </p>
 
-  <h2>Doctrine: Ubuntu</h2>
+      <h3>Five pillars</h3>
+      <ul>
+        {doctrine.pillars.map((i) => (
+          <li>
+            <strong>{i.title}</strong>. {i.description}
+          </li>
+        ))}
+      </ul>
 
-  <p>
-    Ubuntu is not a marketing claim; it is the specification. Its five pillars
-    are the spheres of belonging and its five principles the values practised in
-    them; seven engineering constraints make them testable. The text below is
-    copied from the doctrine files in{" "}
-    <a href="https://github.com/mzizi-dev/mzizi-registry/tree/v4.44.0/content/doctrine">
-      mzizi-registry
-    </a>
-    , in the registry's sort order, and is served by Mzizi through{" "}
-    <code>get_doctrine</code>; its topic <code>engineering-constraints</code>{" "}
-    (MCP 0.24.0 and later) returns the seven engineering constraints. The HTTP
-    API has no constraints route yet; only <code>/api/v1/ubuntu/pillars</code>{" "}
-    and <code>/principles</code> exist.
-  </p>
+      <h3>Five principles</h3>
+      <ul>
+        {doctrine.principles.map((i) => (
+          <li>
+            <strong>{i.title}</strong>. {i.description}
+          </li>
+        ))}
+      </ul>
 
-  <h3>Five pillars</h3>
-  <ul>
-    {doctrine.pillars.map((i) => (
-      <li>
-        <strong>{i.title}</strong>. {i.description}
-      </li>
-    ))}
-  </ul>
+      <h3>Seven engineering constraints</h3>
+      <ul>
+        {doctrine.constraints.map((i) => (
+          <li>
+            <strong>{i.title}</strong>. {i.description}
+          </li>
+        ))}
+      </ul>
 
-  <h3>Five principles</h3>
-  <ul>
-    {doctrine.principles.map((i) => (
-      <li>
-        <strong>{i.title}</strong>. {i.description}
-      </li>
-    ))}
-  </ul>
+      <p>
+        The Bundu floor is the constraint that sets the smallest sizes a screen
+        may use: the touch and desktop hit regions, the body text, the contrast
+        and the spacing layers. It is <a href="/bundu-floor">The Bundu floor</a>
+        , set beside WCAG 2.2, Apple's Human Interface Guidelines, Google's
+        Material 3 and Anthropic's brand guidelines, and the{" "}
+        <a href="/spacing">spacing layers</a> it starts from.
+      </p>
+    </div>
+  </section>
 
-  <h3>Seven engineering constraints</h3>
-  <ul>
-    {doctrine.constraints.map((i) => (
-      <li>
-        <strong>{i.title}</strong>. {i.description}
-      </li>
-    ))}
-  </ul>
+  <section class="split">
+    <h2>The one live agent endpoint</h2>
+    <div class="split-body">
+      <p>
+        <code>https://mcp.mzizi.dev/mcp</code> is an MCP server over Streamable
+        HTTP, serving the component registry as whole documents, the skills and
+        the docs. It exposes three tools: <code>mzizi_search</code>,{" "}
+        <code>mzizi_execute</code> (which runs the operations, such as{" "}
+        <code>get_component</code> and <code>fundi</code>), and{" "}
+        <code>mzizi_feedback</code>. It is Rust first: where a component has a
+        Mzizi Roots implementation, <code>get_component</code> leads with it
+        (the crate, the <code>cargo add</code> line, the contract and the{" "}
+        <code>.rs</code> source), then the pure Astro build where there is one,
+        and the React build last. It is free with no sign-in, except the{" "}
+        <code>fundi</code> operation and issue reports through{" "}
+        <code>mzizi_feedback</code>, which act as your console user. That is the
+        owner's decision of 2026-09-29, and it is live:{" "}
+        {mcp.state === "published" ? (
+          <>
+            <code>mzizi-mcp</code> {mcp.version}, the latest on npm when this
+            page was built,
+          </>
+        ) : (
+          <>the server (npm could not be checked when this page was built)</>
+        )}{" "}
+        answers <code>initialize</code> and <code>tools/list</code> with no
+        token, and only the <code>fundi</code> operation and issue reports ask
+        for sign-in (checked 2026-11-17). Its source is not public, so it has no
+        row above.
+      </p>
 
-  <p>
-    The Bundu floor is the constraint that sets the smallest sizes a screen may
-    use: the touch and desktop hit regions, the body text, the contrast and the
-    spacing layers. It is <a href="/bundu-floor">The Bundu floor</a>, set beside
-    WCAG 2.2, Apple's Human Interface Guidelines, Google's Material 3 and
-    Anthropic's brand guidelines, and the <a href="/spacing">spacing layers</a>{" "}
-    it starts from.
-  </p>
+      <p>
+        Discover its tools with the standard <code>tools/list</code> request.
+        Any list of tool names written on a web page — including this one — can
+        go stale, and the server is the only thing that knows what it currently
+        exposes.
+      </p>
+    </div>
+  </section>
 
-  <h2>The one live agent endpoint</h2>
+  <section class="split">
+    <h2>Contact</h2>
+    <div class="split-body">
+      <p>
+        For anything about Mzizi — the language, the components, this site or
+        the docs — write to{" "}
+        <a href="mailto:support@bundu.org">support@bundu.org</a>. Security
+        reports go to{" "}
+        <a href="mailto:security@nyuchi.com">security@nyuchi.com</a>, as{" "}
+        <a href="/.well-known/security.txt">security.txt</a> says, including
+        those about the console at <code>app.mzizi.dev</code>. Bugs and
+        proposals are welcome as issues on the repository concerned.
+      </p>
+    </div>
+  </section>
 
-  <p>
-    <code>https://mcp.mzizi.dev/mcp</code> is an MCP server over Streamable
-    HTTP, serving the component registry as whole documents, the skills and the
-    docs. It exposes three tools: <code>mzizi_search</code>,{" "}
-    <code>mzizi_execute</code> (which runs the operations, such as{" "}
-    <code>get_component</code> and <code>fundi</code>), and{" "}
-    <code>mzizi_feedback</code>. It is Rust first: where a component has a Mzizi
-    Roots implementation, <code>get_component</code> leads with it (the crate,
-    the <code>cargo add</code> line, the contract and the <code>.rs</code>{" "}
-    source), then the pure Astro build where there is one, and the React build
-    last. It is free with no sign-in, except the <code>fundi</code> operation
-    and issue reports through <code>mzizi_feedback</code>, which act as your
-    console user. That is the owner's decision of 2026-09-29, and it is live:{" "}
-    {mcp.state === "published" ? (
-      <>
-        <code>mzizi-mcp</code> {mcp.version}, the latest on npm when this page
-        was built,
-      </>
-    ) : (
-      <>the server (npm could not be checked when this page was built)</>
-    )}{" "}
-    answers <code>initialize</code> and <code>tools/list</code> with no token,
-    and only the <code>fundi</code> operation and issue reports ask for sign-in
-    (checked 2026-11-17). Its source is not public, so it has no row above.
-  </p>
-
-  <p>
-    Discover its tools with the standard <code>tools/list</code> request. Any
-    list of tool names written on a web page — including this one — can go
-    stale, and the server is the only thing that knows what it currently
-    exposes.
-  </p>
-
-  <h2>Contact</h2>
-
-  <p>
-    For anything about Mzizi — the language, the components, this site or the
-    docs — write to <a href="mailto:support@bundu.org">support@bundu.org</a>.
-    Security reports go to{" "}
-    <a href="mailto:security@nyuchi.com">security@nyuchi.com</a>, as{" "}
-    <a href="/.well-known/security.txt">security.txt</a> says, including those
-    about the console at <code>app.mzizi.dev</code>. Bugs and proposals are
-    welcome as issues on the repository concerned.
-  </p>
-
-  <h2>Naming</h2>
-
-  <p>
-    The Mzizi wordmark is capitalized: <code>Mzizi</code>. Every other brand
-    wordmark in this ecosystem is lowercase: <code>nyuchi</code>,{" "}
-    <code>mukoko</code>, <code>shamwari</code> and <code>bundu</code>. Package
-    names, hostnames and code identifiers keep their literal spelling.{" "}
-    <em>Mzizi</em> is Swahili for root.
-  </p>
+  <section class="split">
+    <h2>Naming</h2>
+    <div class="split-body">
+      <p>
+        Every wordmark in this ecosystem takes an initial capital: Mzizi, Bundu,
+        Nyuchi, Mukoko and Shamwari. Package names, hostnames and code
+        identifiers keep their literal spelling. <em>Mzizi</em> is Swahili for
+        root.
+      </p>
+    </div>
+  </section>
 </Site>

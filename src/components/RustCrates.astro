@@ -24,7 +24,7 @@ const [ui, server] = await Promise.all([
 ]);
 ---
 
-<ul class="prose">
+<ul class="crates">
   {crates.map(({ name, components, status }) => (
     <li>
       <code>{name}</code>: {components.length}{" "}

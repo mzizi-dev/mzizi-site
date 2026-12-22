@@ -22,6 +22,24 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — pages use the whole width on a desktop (2026-12-22)
+
+No issue: the owner asked (2026-12-22), "Why is content still half only". Text stopped at 68 characters inside a frame of 48 or 78rem, so on a desktop half the page was empty.
+
+- **Changed, every page:** one frame of 1281px, the registry's wide container, for the page head, the body and the footer. The `wide` switch is gone.
+- **Changed, inner pages:** from 1024px each section puts its heading in a narrow column that stays in view, with the text, tables, code and cards beside it in a column 2.5 times as wide. Lines stop at 833px. Opening paragraphs and notices run in two columns, and a page's title has its summary beside it.
+- **Changed, `/ecosystem`:** the naming note says every wordmark takes an initial capital, the owner's decision of 2026-11-23. It still said the others were lowercase.
+- **Not changed:** phones and tablets, and what the other pages say.
+
+### Changed — the Bundu Order sizes, 42px buttons on a phone and Mzizi's own icons (2026-12-22)
+
+The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and `@bundu/ui` 0.20.0 (was 0.17.0), which carries it.
+
+- **Changed, every page:** on a touch screen buttons and nav pills are drawn 42px tall inside the same 45px hit area, and fields 45px. On a desktop the large control goes from 41px to 42px, and the other sizes stay. Page margins step 17, 28, 35 and 42px from a phone to a wide desktop, spacing moves by 1 to 6px onto the ladder, and the icons are Mzizi's own.
+- **Changed, `/spacing`:** the touch control sizes, the two wider page margins and the general ladder are in the tables, with a "Changes in 4.53" section. The specimen's buttons use the control role.
+- **Changed, `/bundu-floor`:** says what a button is drawn at (42px) as distinct from what a finger can hit (45px), and that 49px is for hero buttons and calls to action.
+- **Changed, `/tokens`:** the button sentence reads its height from the API's component spec, not from the touch target.
+- **Changed, `llms.txt`:** the same sizes, the ladder and the name of the number rule, the Bundu Order. It also said the gap between controls has a 7px dense step; it has none.
 ### Added — beta.mzizi.dev as a Rust server (2026-12-22)
 
 A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.

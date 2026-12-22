@@ -25,8 +25,8 @@ importers:
         specifier: '>=7.1.10'
         version: 7.1.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@bundu/ui':
-        specifier: '>=0.13.0 <1'
-        version: 0.17.0
+        specifier: '>=0.20.0 <1'
+        version: 0.20.0
       react:
         specifier: '>=19.3.1'
         version: 19.3.1
@@ -291,12 +291,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@bundu/server@0.1.0':
-    resolution: {integrity: sha512-tGpZSvuU/hZn6w0sggA/6/8hqLSSCm+ihboU6y+IJ1LYzxIhngOELEm77pdpcx466PAgln4vPpM7GmuGU1EApw==}
+  '@bundu/server@0.2.0':
+    resolution: {integrity: sha512-9sgV9+F9DmG2BS4A2PaLmsl4xZqqQXGldsGeNlCW4uYFm9zpezbdJBu3kyk/JTval7FYa6IzrAV8uvcSWZuwSQ==}
     engines: {node: '>=20'}
 
-  '@bundu/ui@0.17.0':
-    resolution: {integrity: sha512-5Ky6dQE1xpEhnV57ndofjgylMbDF8zLwHSb5cijr6ik03WTNIVajIS5eQoLnBQF88bgdb4zlqkEYxg79JhvW1Q==}
+  '@bundu/ui@0.20.0':
+    resolution: {integrity: sha512-xCfUgUmu5VeL17Oq2WxwwMT7lMR9Dn0VDjR4EcMCffQPlWzqTiB9dzgyR1ftAbGd6JrcvDvRKVibpbkMGdDZKQ==}
 
   '@capsizecss/unpack@4.0.1':
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
@@ -3283,11 +3283,11 @@ snapshots:
   '@bruits/satteri-win32-x64-msvc@0.11.7':
     optional: true
 
-  '@bundu/server@0.1.0': {}
+  '@bundu/server@0.2.0': {}
 
-  '@bundu/ui@0.17.0':
+  '@bundu/ui@0.20.0':
     dependencies:
-      '@bundu/server': 0.1.0
+      '@bundu/server': 0.2.0
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       tailwind-merge: 3.7.3
