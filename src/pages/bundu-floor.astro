@@ -739,9 +739,31 @@ const sources = [
     @media (min-width: 64rem) {
       .status {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+        --box-pad: var(--space-lg);
+        grid-template-columns:
+          calc(
+            (100% + 2 * var(--box-pad) - var(--page-gutter)) / 3.5 -
+              var(--box-pad)
+          )
+          minmax(0, 1fr);
         column-gap: var(--page-gutter);
         margin-block: 0;
+      }
+    }
+
+    /* The comparison table needs the whole row: its heading and text keep the
+     * page's two columns above it. */
+    @media (min-width: 64rem) {
+      #numbers {
+        grid-template-columns: 1fr 2.5fr;
+      }
+
+      #numbers > .split-body {
+        display: contents;
+      }
+
+      #numbers .table-wrap {
+        grid-column: 1 / -1;
       }
     }
 
