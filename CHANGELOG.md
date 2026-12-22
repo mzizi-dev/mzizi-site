@@ -22,12 +22,16 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — links in a page's text look like links (2026-12-22)
+
+- **Fixed, every page:** a link inside a paragraph, a list, a table or a notice was drawn in the text's own colour with no underline, so nothing showed it was a link. It is cobalt and underlined now. Tailwind's reset had outranked the site's link rule. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — the language figures are measured again, at v0.24.0 (2026-12-22)
 
 - **Changed, the landing page, `/language`, `/cli` and `/llms.txt`:** the figures were from language v0.12.0 and v0.13.0. They were measured again from a clone of v0.24.0 (`52cc7c0`) on Linux: 742 tests in 32 suites in the compiler and the benchmark harness, all passed (was 771 for the whole workspace; the benchmark runner's and probe's tests were not run, so the two counts are not comparable); 35,315 lines in `compiler/src` (was 33,540); 199 harness entries, 81 of them diagnostic codes (was 197 and 80); 67 contract clauses over twelve primitives (was 29 over nine).
 - **Changed, every captured output:** run again at v0.24.0. The landing page's bench holds a button to 45px, the touch floor, where it said 48. `mz hash` and `mz harness version` print new hashes.
 - **Changed, where the language stands:** the "Landing on staging" column is gone, because the language repository has no `staging` branch; what it listed shipped in v0.14.0. RFC-0017 and RFC-0018 are listed. The five other backend arms exist and have never run, where the site said they were not added. The React arm ran in pilots 3 and 4, where the site said it never had.
-- **Changed, `scripts/check-facts.py`:** follows the new figures and tag, and no longer counts `benchmarks/arms/lib/` as an arm.
+- **Changed, `scripts/check-facts.py`:** follows the new figures and tag, and no longer counts `benchmarks/arms/lib/` as an arm. `scripts/verify-rendered.py` checks two progress columns, and that every backend arm exists and has never run.
 
 Refs mzizi-dev/mzizi-registry#838.
 

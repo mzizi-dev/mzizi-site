@@ -402,18 +402,18 @@ for name, text in (("index.html", plain), ("language.html", language_plain)):
     check(name, "says a service lowers to a local Rust + axum package, and no component does",
           "local Rust + axum package" in text and "No component lowers yet" in text)
 # The arms as benchmarks/arms/ holds them (checked live by check-facts.py).
-check("index.html", "the React arm exists and has never run",
-      re.search(r"TypeScript · React\s*exists, never run", plain) is not None)
-check("index.html", "the other-language backend arms are not added yet",
-      all(re.search(re.escape(a) + r"\s*not added yet", plain) for a in
+check("index.html", "the React arm exists (it ran in pilots 3 and 4)",
+      re.search(r"TypeScript · React\s*exists(?!, never run)", plain) is not None)
+check("index.html", "the other-language backend arms exist and have never run",
+      all(re.search(re.escape(a) + r"\s*exists, never run", plain) for a in
           ("TypeScript · Hono", "Python · FastAPI", "Go · net/http", "C++20 · cpp-httplib", "Rust · axum")))
 check("index.html", "the Mzizi backend arm is mzizi-be, with the probe crate and task B1",
       "mzizi-be" in plain and "mzprobe" in plain and "B1" in plain)
 
 # Progress (owner, 2026-10-07: "We also need to be updating docs and the site
 # with progress and where we are"). The landing page's status section and
-# /language show what is on main, what is on staging, and what is in progress
-# toward M1, and the in-progress column is labelled as not available and links
+# /language show what is on main and what is in progress toward M2 (the language
+# dropped its staging branch in v0.22.0), and the in-progress column is labelled as not available and links
 # the tracking issue and its open pull requests. src/lib/progress.ts holds the
 # data; scripts/check-facts.py checks each linked pull request is still open.
 LANG = "https://github.com/mzizi-dev/mzizi"
@@ -426,15 +426,17 @@ M1_LINKS = (f"{LANG}/issues/69", f"{LANG}/pull/76", f"{LANG}/pull/80", f"{LANG}/
 for name, raw in (("index.html", status_panel.group(0) if status_panel else ""),
                   ("language.html", (DIST / "language.html").read_text(encoding="utf-8"))):
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
-    check(name, "shows what is on main, on staging, and in progress toward M1",
-          all(h in text for h in ("On main today", "Landing on staging", "In progress toward M2")))
+    check(name, "shows what is on main and in progress toward M2",
+          all(h in text for h in ("On main today", "In progress toward M2")))
+    check(name, "has no staging column: the language has no staging branch",
+          "Landing on staging" not in text)
     check(name, "labels the in-progress work as open pull requests, not available yet",
           "Not available yet" in text and "None of this is in Mzizi today" in text)
     for link in M1_LINKS:
         check(name, f"links {link.removeprefix(LANG + '/')}", f'href="{link}"' in raw)
     # In progress is never presented as shipped: the column order is fixed.
-    at = [text.find(h) for h in ("On main today", "Landing on staging", "In progress toward M2")]
-    check(name, "the three columns read main, then staging, then in progress", -1 < at[0] < at[1] < at[2])
+    at = [text.find(h) for h in ("On main today", "In progress toward M2")]
+    check(name, "the two columns read main, then in progress", -1 < at[0] < at[1])
 # The language's release tag (main-release.yml, v0.12.0 at 9766929; the 2b36c8f the figures were measured at is gone from the language's history): the pages that
 # name the release name it, and check-facts.py holds the tag to its commit.
 for name in ("index.html", "language.html", "llms.txt"):
@@ -663,7 +665,7 @@ stale_patterns = {
     r"\bMzizi (lowers|compiles) to Rust\b":
         "Mzizi is designed to lower to Rust; today only a service lowers, to a local Rust + axum package (LANGUAGE-TRACKER.md P3)",
     r"React[^.]{0,20}\((new|all new)\)|TypeScript · React\s*new\b":
-        "the React arm is in benchmarks/arms/ and has never run",
+        "the React arm is in benchmarks/arms/, and ran in pilots 3 and 4",
     r"mzizi-be[^.]{0,30}\bblocked\b":
         "the mzizi-be arm exists, with mzprobe and task B1, and has never run",
     r"\bPhase 0\b[^.]{0,40}\bProve the core claim, no rendering attached":

@@ -172,6 +172,14 @@
     text-decoration-thickness: 1px;
   }
 
+  /* A link in running text. Tailwind's reset gives every link the colour of the text around
+   * it and no underline, and outranks the rule above, so without this one a reader could not
+   * see that the words are a link. A link with a class of its own keeps its own look. */
+  main :is(p, li, dd, td, aside) a:not([class], nav *) {
+    color: var(--info);
+    text-decoration-line: underline;
+  }
+
   /* APCA AAA is the standard these tokens are held to; a 2px ring at 2px offset
  * is what `/v1/brand`'s accessibility block specifies, so that is the ring. */
   :where(a, button, input, summary, [tabindex]):focus-visible {
