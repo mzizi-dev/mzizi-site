@@ -22,6 +22,12 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — `llms.txt` states today's versions and reads as UTF-8 (2026-12-22)
+
+- **Changed, `/llms.txt`:** its version list was a month old. It now says MCP 0.30.0, registry 4.54.0, skills 0.29.0, CLI 0.15.0 and crates 0.14.0, ten unstyled Roots components (docs-shell and site-icon are new) and 35 Dashboard Standard contracts (`/ecosystem` says 35 too).
+- **Fixed, `/llms.txt`:** it is served with `charset=utf-8`, so a dash or an arrow no longer shows as broken characters in a browser.
+- **Changed, `/ecosystem` and `/llms.txt`:** the doctrine is copied from registry v4.54.0; the Bundu floor's line now covers keyboard help. `/.well-known/mcp.json` names the MCP version checked today. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — the spacing page names registry 4.54.0's Tailwind steps (2026-12-22)
 
 - **Added, `/spacing`:** from registry 4.54.0 Tailwind's numbered steps follow the Bundu Order, so `gap-4` is 17px and `size-8` 33px. The build reads 4.54.0, crates 0.14.0, skills 0.29.0 and MCP 0.30.0 from their live sources. Refs mzizi-dev/mzizi-registry#838.
