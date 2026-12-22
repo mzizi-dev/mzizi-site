@@ -27,7 +27,8 @@ When a dated section is cut, the Unreleased entries move under it.
 No issue: follows the same request, "Why is content still half only" (owner, 2026-12-22).
 
 - **Changed, inner pages:** the summary beside a page's title starts where the text under it starts, not halfway across. Opening paragraphs and the text in notices and repository cards start on that edge too. A title with a word too long for the narrow column takes its own row.
-- **Not changed:** phones, tablets and the landing page.
+- **Changed, a component's page:** its facts fill the page (they stopped halfway), labels in the narrow column and values on the content edge. The Rust section loses its side bar, which pushed it off both edges.
+- **Not changed:** how a phone or a tablet lays out, and the landing page.
 
 ### Changed — pages use the whole width on a desktop (2026-12-22)
 

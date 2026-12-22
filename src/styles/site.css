@@ -2412,11 +2412,16 @@
     font-size: var(--text-body-small);
   }
 
-  /* With no picture beside them, a component's facts run in two pairs of
- * columns, so they fill the page rather than its left half. */
+  /* With no picture beside them, a component's facts use the page's two edges:
+   * the label in the narrow column, the value where the text starts. */
   @media (min-width: 64rem) {
+    .detail-grid:has(> .facts:only-child) {
+      grid-template-columns: 1fr;
+    }
+
     .detail-grid > .facts:only-child {
-      grid-template-columns: repeat(2, minmax(8rem, max-content) 1fr);
+      grid-template-columns: 1fr 2.5fr;
+      column-gap: var(--page-gutter);
     }
   }
 
@@ -2470,12 +2475,6 @@
 
   .impl {
     margin-block: var(--space-2xl);
-  }
-
-  .impl-rust {
-    border-inline-start: var(--space-xs) solid
-      var(--color-copper, var(--border));
-    padding-inline-start: var(--space-lg);
   }
 
   /* Source, in the HTML. Scrolls inside its own box rather than widening the page. */
