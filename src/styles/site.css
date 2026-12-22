@@ -828,7 +828,8 @@
   }
 
   /* A command never touches the command or the text after it. */
-  .split-body .cmd + .cmd,
+  .cmd + .cmd,
+  .flow > .cmd + p,
   .split-body .cmd + p {
     margin-block-start: var(--space-card-gap, 0.875rem);
   }
@@ -1700,6 +1701,14 @@
     padding: 0;
     margin-block: var(--space-lg);
     list-style: none;
+  }
+
+  /* The Rust crates, one to a line, in as many columns as the width holds. */
+  .crates {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: var(--space-xs) var(--page-gutter);
+    margin-block: var(--space-md);
   }
 
   .family {
@@ -2587,6 +2596,17 @@
   /* Inside a tab panel the list sits right under the tabs. */
   [data-slot="tabs-content"] > .card-list {
     margin-block-start: 0;
+  }
+
+  /* Four cards stand two by two, and a pair of figures shares the row. */
+  @media (min-width: 64rem) {
+    .card-list.families {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .figs.figs-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .card-list li {
