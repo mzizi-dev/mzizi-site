@@ -846,19 +846,26 @@
       inset-block-start: 6.125rem;
     }
 
-    /* Text with nothing beside it: an opening paragraph and a notice run in
- * two columns, so neither leaves half the page empty nor runs its full width. */
+    /* Long text with nothing beside it, an opening paragraph or a full notice,
+ * runs in two columns, so it neither leaves half the page empty nor runs its
+ * full width. */
     .page-body > p:not([class]),
-    .page-note > p,
-    .page-body > .prose,
-    .page-body > .status,
-    .floor > .prose,
-    .floor > .status,
-    .spacing > .status,
+    .page-body > .prose:not(.status),
+    .page-body > .status:not(.prose),
     #status .status {
       max-width: none;
       columns: 2;
       column-gap: var(--page-gutter);
+    }
+
+    /* A short notice fills the page, and its words stop at the measure. */
+    .page-body > .status.prose {
+      max-width: none;
+    }
+
+    .page-body > .status.prose > *,
+    .page-note > p {
+      max-width: var(--page-measure);
     }
 
     /* A repository's card: its name and role, then what it is. */

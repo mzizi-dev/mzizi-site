@@ -382,7 +382,7 @@ const sources = [
       </span>
     </aside>
 
-    <section id="numbers" class="block split">
+    <section id="numbers" class="block">
       <div class="split-head">
         <p class="eyebrow">01 · The numbers</p>
         <h2>Floor against floor</h2>
@@ -733,6 +733,16 @@ const sources = [
       padding: var(--space-md) var(--space-lg);
       font-size: var(--text-body-small);
       line-height: var(--leading-body-small);
+    }
+
+    /* A dated notice: its date in the headings' column, its text beside it. */
+    @media (min-width: 64rem) {
+      .status {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+        column-gap: var(--page-gutter);
+        margin-block: 0;
+      }
     }
 
     .status strong {

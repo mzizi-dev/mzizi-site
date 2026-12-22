@@ -1134,6 +1134,16 @@ const scale: { step: string; px: number; was: number }[] = [
       gap: var(--space-xs);
     }
 
+    /* A dated notice: its date in the headings' column, its text beside it. */
+    @media (min-width: 64rem) {
+      .status {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+        column-gap: var(--page-gutter);
+        margin-block: 0;
+      }
+    }
+
     .status strong {
       color: var(--warning);
     }
