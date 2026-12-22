@@ -28,7 +28,7 @@ DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 # The registry's own numbers. Kept here deliberately rather than read from the
 # API: if the corpus really grows, that is a change someone should make on
 # purpose, in a commit, with the number in the diff.
-EXPECTED_COMPONENTS = 693
+EXPECTED_COMPONENTS = 698
 EXPECTED_NODES = 8
 EXPECTED_RUNGS = 4
 EXPECTED_STRANDS = 6
@@ -176,7 +176,7 @@ body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("playground.ht
 check("playground.html", "says plainly it is not interactive", "Not interactive." in body)
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("observability.html")))
 check("observability.html", "links the console", "app.mzizi.dev" in body)
-check("observability.html", "shows the file-backed N2 count", "N2" in body and "412" in body)
+check("observability.html", "shows the file-backed N2 count", "N2" in body and "413" in body)
 
 # --- /architecture -------------------------------------------------------
 print("\narchitecture.html")
@@ -202,9 +202,9 @@ for strand in ("Core guarantee", "Shipped", "Swappable", "Spine",
                "Genetic code", "Transcription"):
     check("architecture.html", f"strand “{strand}” rendered", strand in plain)
 
-# Real component counts, not placeholders: N2 holds 412, N6 holds 93.
-check("architecture.html", "N2 shows its live count of 412", "412 components" in plain)
-check("architecture.html", "N6 shows its live count of 93", "93 components" in plain)
+# Real component counts, not placeholders: N2 holds 413, N6 holds 95.
+check("architecture.html", "N2 shows its live count of 413", "413 components" in plain)
+check("architecture.html", "N6 shows its live count of 95", "95 components" in plain)
 check("architecture.html", f"the {EXPECTED_COMPONENTS} total is printed", str(EXPECTED_COMPONENTS) in plain)
 
 # The diagram is in the HTML, not drawn by a script.
@@ -559,8 +559,12 @@ stale = {
     "mzizi-registry.nyuchi.workers.dev/components": "component pages are served here",
 }
 built = [p for p in DIST.rglob("*") if p.suffix in (".html", ".txt", ".json") and "pagefind" not in p.parts]
+# server-m2m is a server helper whose source answers a bad token with this standard OAuth
+# error. Its page prints that source, which says nothing about the MCP server.
+prints_it = {"invalid_token": {"components/server-m2m.html"}}
 for phrase, why in stale.items():
     hits = [str(p.relative_to(DIST)) for p in built if phrase in p.read_text(encoding="utf-8")]
+    hits = [h for h in hits if h not in prints_it.get(phrase, set())]
     check("dist/", f"no page says “{phrase}” — {why}", not hits, ", ".join(hits[:5]))
 
 # The same idea for facts that break across tags or lines, matched against each
