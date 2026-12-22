@@ -147,6 +147,7 @@ const radii = Object.entries(brand.radii).filter(([, value]) =>
   /^\d/.test(value),
 );
 const specs = brand.componentSpecs;
+const buttonHeight = specs.find((s) => s.name === "button")?.heights.default;
 ---
 
 <Site
@@ -443,8 +444,8 @@ const specs = brand.componentSpecs;
   <div class="prose">
     <p>
       The dimensions every component in the registry is built to. They are not
-      decorative: on a touch screen a button is a pill at{" "}
-      {brand.accessibility.defaultTouchTarget}px and never below{" "}
+      decorative: on a touch screen a button is a pill drawn at {buttonHeight}
+      px, and what a finger can hit is never below{" "}
       {brand.accessibility.minTouchTarget}px, because that is the touch target
       this system commits to.
       {dense &&

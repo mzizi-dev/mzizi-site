@@ -6,7 +6,8 @@
  * the Bundu floor in the spacing spec (/spacing).
  *
  * The numbers here are the decided values, typed as the spec. The registry
- * serves them from Registry 4.45 and later.
+ * serves them from Registry 4.45 and later, and the drawn touch sizes of
+ * 22 December 2026 from 4.53.
  */
 import Site from "../layouts/Site.astro";
 
@@ -179,7 +180,7 @@ const rows: Row[] = [
     name: "Spacing",
     mz: {
       v: "Layered, each with a default and a dense floor",
-      n: "Controls 17 padding (12 dense), 9 gap (7 dense) · Chips 12 (9) · Pills 9 (5) · Cards 21 (14) · Containers 28 (21) · Page edge 17 on phones, 28 wide · Sections 49 (28). Both values are floors; nothing goes below dense.",
+      n: "Controls 17 padding (12 dense), 9 gap (7 dense) · Chips 12 (9) · Pills 9 (5) · Cards 21 (14) · Containers 28 (21) · Page edge 17 on phones, then 28, 35 and 42 · Sections 49 (28). Both values are floors; nothing goes below dense.",
       s: "enf",
       l: "Enforced",
     },
@@ -369,6 +370,16 @@ const sources = [
         number is a multiple of 3 or 7, or a prime: the nearest one at or above
         the recommended value, never below. So WCAG's 44 becomes 45 (3 × 15).{" "}
         The previous floor was 49 px touch and 28 px desktop.
+      </span>
+    </aside>
+
+    <aside class="status" aria-labelledby="drawn-size">
+      <strong id="drawn-size">Buttons since 22 December 2026.</strong>
+      <span>
+        On touch a standard button is drawn at 42 px inside the same 45 px hit
+        area, so it looks lighter and is as easy to press. Only a hero button or
+        a call to action is 49 px, and an input is 45 px. The floor itself has
+        not moved.
       </span>
     </aside>
 

@@ -5,7 +5,9 @@
  * floor, and the number rule that chooses them.
  *
  * Decided by the owner on 19 November 2026. The registry serves these tokens
- * from Registry 4.45 and later. The values are typed here as the decided spec.
+ * from Registry 4.45 and later, with the page margins, the ladder and the touch
+ * control sizes of 22 December 2026 from 4.53. The values are typed here as the
+ * decided spec.
  */
 import Site from "../layouts/Site.astro";
 
@@ -160,10 +162,51 @@ const groups: { title: string; note: string; tokens: Token[] }[] = [
         today: "14 inset floor",
       },
       {
+        token: "--size-control (touch)",
+        px: 42,
+        rec: "40",
+        source:
+          "Standard button, tab and icon button on touch, inside the 45 px hit area; Material 3 button",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "49",
+      },
+      {
+        token: "--size-control-lg (touch)",
+        px: 49,
+        rec: "48",
+        source: "Hero buttons and calls to action only, on touch",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "56",
+      },
+      {
+        token: "--size-control-xl (touch)",
+        px: 56,
+        rec: "56",
+        source: "Extra large, available; no component uses it by default",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "—",
+      },
+      {
+        token: "--size-field (touch)",
+        px: 45,
+        rec: "44",
+        source: "Input and select on touch; the box is its own hit area",
+        dense: null,
+        denseRec: "",
+        denseSource: "Height, not padding",
+        today: "49",
+      },
+      {
         token: "--spacing-control-sm",
         px: 33,
         rec: "32",
-        source: "Control height, small; rounded up",
+        source: "Control height on a desktop, small; rounded up",
         dense: null,
         denseRec: "",
         denseSource: "Height, not padding",
@@ -183,7 +226,7 @@ const groups: { title: string; note: string; tokens: Token[] }[] = [
         token: "--spacing-field-sm",
         px: 33,
         rec: "32",
-        source: "Input height, small; rounded up",
+        source: "Input height on a desktop, small; rounded up",
         dense: null,
         denseRec: "",
         denseSource: "Height, not padding",
@@ -194,7 +237,7 @@ const groups: { title: string; note: string; tokens: Token[] }[] = [
         px: 41,
         rec: "40",
         source:
-          "Control height, large; rounded up (41 is the nearest Mzizi number)",
+          "Control height on a desktop, large; rounded up (41 is the nearest Mzizi number)",
         dense: null,
         denseRec: "",
         denseSource: "Height, not padding",
@@ -326,6 +369,26 @@ const groups: { title: string; note: string; tokens: Token[] }[] = [
         today: "—",
       },
       {
+        token: "--space-page-x-lg",
+        px: 35,
+        rec: "32",
+        source: "Desktop page edge, from 64rem",
+        dense: null,
+        denseRec: "",
+        denseSource: "No dense step",
+        today: "—",
+      },
+      {
+        token: "--space-page-x-xl",
+        px: 42,
+        rec: "40",
+        source: "Wide desktop page edge, from 80rem",
+        dense: null,
+        denseRec: "",
+        denseSource: "No dense step",
+        today: "—",
+      },
+      {
         token: "--space-section",
         px: 49,
         rec: "48",
@@ -409,12 +472,45 @@ const ladder = [
     layer: "containers",
   },
   {
-    name: "Page edge, wide",
+    name: "Page edge, tablet",
     token: "--space-page-x-wide",
     px: 28,
     layer: "layout",
   },
+  {
+    name: "Page edge, desktop",
+    token: "--space-page-x-lg",
+    px: 35,
+    layer: "layout",
+  },
+  {
+    name: "Page edge, wide desktop",
+    token: "--space-page-x-xl",
+    px: 42,
+    layer: "layout",
+  },
   { name: "Section", token: "--space-section", px: 49, layer: "layout" },
+];
+
+// The general ladder, `--space-*`, on the Bundu Order since 22 December 2026.
+const scale: { step: string; px: number; was: number }[] = [
+  { step: "xxs", px: 2, was: 2 },
+  { step: "xs", px: 5, was: 4 },
+  { step: "xs-plus", px: 6, was: 6 },
+  { step: "sm", px: 9, was: 8 },
+  { step: "sm-plus", px: 11, was: 10 },
+  { step: "md", px: 12, was: 12 },
+  { step: "base", px: 17, was: 16 },
+  { step: "base-plus", px: 21, was: 20 },
+  { step: "lg", px: 24, was: 24 },
+  { step: "xl", px: 35, was: 32 },
+  { step: "xl-plus", px: 42, was: 40 },
+  { step: "2xl", px: 49, was: 48 },
+  { step: "2xl-plus", px: 56, was: 56 },
+  { step: "3xl", px: 70, was: 64 },
+  { step: "4xl", px: 84, was: 80 },
+  { step: "5xl", px: 98, was: 96 },
+  { step: "6xl", px: 133, was: 128 },
 ];
 ---
 
@@ -443,15 +539,16 @@ const ladder = [
         Every Mzizi spacing or size value is a multiple of 3, a multiple of 7,
         or a prime number. Start from the recommended value (WCAG, Apple HIG or
         Material 3) and take the nearest Mzizi number at or above it. A little
-        larger is fine; lower never is.
+        larger is fine; lower never is. This is the Bundu Order, the number rule
+        Mzizi was first built on, so 4, 8, 16, 32 and 40 are never sizes.
       </p>
       <div class="rule-grid">
         <div class="panel">
           <h3>Layers that step on the seven</h3>
           <p>
-            Cards, containers and section spacing use multiples of 7: 7, 14, 21,
-            28 and 49. The phone page edge is 17, a prime, the one layout value
-            the owner set outside the seven.
+            Cards, containers and page layout use multiples of 7: 7, 14, 21, 28,
+            35, 42 and 49. The phone page edge is 17, a prime, the one layout
+            value the owner set outside the seven.
           </p>
         </div>
         <div class="panel">
@@ -626,10 +723,11 @@ const ladder = [
         </div>
       </div>
       <p class="prose muted">
-        Buttons are 49 px tall on touch (56 for the large size), with 17 px of
-        side padding and 9 px between the icon and the label. Chips are drawn at
-        30 px with 12 px of side padding. A chip is a label, not a control, so
-        it has no hit region of its own. Neighbouring controls sit 9 px apart.
+        Buttons are 42 px tall on touch, inside a 45 px hit area, with 17 px of
+        side padding and 9 px between the icon and the label. Only a hero button
+        or a call to action is 49 px. Chips are drawn at 30 px with 12 px of
+        side padding. A chip is a label, not a control, so it has no hit region
+        of its own. Neighbouring controls sit 9 px apart.
       </p>
     </section>
 
@@ -725,6 +823,54 @@ const ladder = [
     </section>
 
     <section id="changes" class="block">
+      <p class="eyebrow">Changes in 4.53</p>
+      <h2>Everything on the Bundu Order</h2>
+      <p class="prose">
+        Decided on 22 December 2026. Text gets more room on a phone, and a
+        button is as easy to press as before.
+      </p>
+      <ul class="changes">
+        <li>
+          <strong>Buttons on touch are drawn at 42 px, not 49.</strong> The hit
+          area stays 45 px, so a thumb still finds them. 49 px is for hero
+          buttons and calls to action. Inputs are 45 px, and a 56 px extra large
+          size is there for a layout that needs one. Nothing changes on a
+          desktop.
+        </li>
+        <li>
+          <strong>Page margins step 17, 28, 35 and 42 px</strong> from a phone
+          to a wide desktop.
+        </li>
+        <li>
+          <strong>The smallest corner is 5 px,</strong> not 4.
+        </li>
+        <li>
+          <strong>The general ladder moves onto the rule:</strong>
+        </li>
+      </ul>
+      <div class="scroller table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Value</th>
+              <th scope="col">Built from</th>
+              <th scope="col">Before 4.53</th>
+            </tr>
+          </thead>
+          <tbody>
+            {scale.map((s) => (
+              <tr>
+                <td class="mono">--space-{s.step}</td>
+                <td class="num">{s.px} px</td>
+                <td class="mono">{builtFrom(s.px)}</td>
+                <td class="muted">{s.was === s.px ? "Same" : s.was}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <p class="eyebrow">Changes in 4.45</p>
       <h2>What a reader will see</h2>
       <ul class="changes">
@@ -748,8 +894,7 @@ const ladder = [
           <strong>Control heights round up onto the rule:</strong> the small
           control, dense control and small input heights 32 → 33 (3 × 11), the
           large control height 40 → 41 (prime), and{" "}
-          <code>--touch-target-sm</code> 40 → 41 (prime). 36, 28, 48 and 56 are
-          already valid.
+          <code>--touch-target-sm</code> 40 → 41 (prime).
         </li>
         <li>
           <strong>
@@ -882,6 +1027,8 @@ const ladder = [
       --space-container-gap: 21px;
       --space-page-x: 17px;
       --space-page-x-wide: 28px;
+      --space-page-x-lg: 35px;
+      --space-page-x-xl: 42px;
       --space-section: 49px;
       --layer-control: var(--primary);
       --layer-card: #1d6b52;
@@ -985,7 +1132,7 @@ const ladder = [
 
     .calc input[type="number"],
     .calc select {
-      min-block-size: 3.0625rem;
+      min-block-size: var(--size-field);
       padding-inline: var(--space-field-x);
       border: 1px solid var(--muted-foreground);
       border-radius: var(--radius-sm);
@@ -1148,13 +1295,14 @@ const ladder = [
       font-weight: 600;
     }
 
-    /* Buttons are drawn at their full size, with the hit region kept at 45 px on touch. */
+    /* Buttons are drawn at the control role, 42 px on touch, with the hit region kept at
+       45 px by the token layer's hit-area rule. */
     .btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: var(--space-control-gap);
-      min-block-size: 3.0625rem;
+      min-block-size: var(--size-control);
       padding-inline: var(--space-control-x);
       border-radius: 999px;
       border: 1px solid var(--foreground);
@@ -1180,8 +1328,8 @@ const ladder = [
     .tag {
       display: none;
       position: absolute;
-      inset-block-start: -10px;
-      inset-inline-start: 10px;
+      inset-block-start: -11px;
+      inset-inline-start: 11px;
       z-index: 2;
       background: var(--foreground);
       color: var(--background);

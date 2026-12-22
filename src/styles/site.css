@@ -30,18 +30,24 @@
 @source "../../node_modules/@bundu/ui/src";
 
 :root {
-  /* Spacing: the brand API's steps, which sit on Tailwind's 0.25rem unit. */
+  /* Spacing: the registry's ladder on the Bundu Order (4.53.0): 2, 5, 9, 12, 17, 24, then the
+   * page steps in 7s, 35, 49, 70, 84, 98. Written on Tailwind's 0.25rem unit, because
+   * `@bundu/ui` registers only `xxs` from it. */
   --space-xxs: var(--spacing-xxs);
-  --space-xs: calc(var(--spacing) * 1);
-  --space-sm: calc(var(--spacing) * 2);
+  --space-xs: calc(var(--spacing) * 1.25);
+  --space-sm: calc(var(--spacing) * 2.25);
   --space-md: calc(var(--spacing) * 3);
-  --space-base: calc(var(--spacing) * 4);
+  --space-base: calc(var(--spacing) * 4.25);
   --space-lg: calc(var(--spacing) * 6);
-  --space-xl: calc(var(--spacing) * 8);
-  --space-2xl: calc(var(--spacing) * 12);
-  --space-3xl: calc(var(--spacing) * 16);
-  --space-4xl: calc(var(--spacing) * 20);
-  --space-5xl: calc(var(--spacing) * 24);
+  --space-xl: calc(var(--spacing) * 8.75);
+  --space-2xl: calc(var(--spacing) * 12.25);
+  --space-3xl: calc(var(--spacing) * 17.5);
+  --space-4xl: calc(var(--spacing) * 21);
+  --space-5xl: calc(var(--spacing) * 24.5);
+
+  /* The page margin steps up the registry's scale, 17, 28, 35, 42 (owner, 2026-12-22), at the
+   * widths its containers use. The media queries under this block set the last three. */
+  --page-margin: var(--space-page-x);
 
   /* Type: the package's scale (theme.css, read from its preset). */
   --text-body-small: var(--text-body-sm);
@@ -86,10 +92,10 @@
   --spec-dialog-radius: var(--radius-xl);
   --spec-tabs-radius: var(--radius-xl);
   --spec-checkbox-radius: var(--radius-sm);
-  --spec-button-default: var(--touch-target);
-  --spec-button-sm: var(--touch-target-sm);
-  --spec-input-default: var(--touch-target);
-  --spec-tabs-default: var(--touch-target-sm);
+  --spec-button-default: var(--size-control);
+  --spec-button-sm: var(--size-control-sm);
+  --spec-input-default: var(--size-field);
+  --spec-tabs-default: var(--size-control);
   --spec-avatar-default: calc(var(--spacing) * 10);
   --spec-badge-default: calc(var(--spacing) * 5.5);
   --spec-toggle-default: calc(var(--spacing) * 6);
@@ -101,6 +107,24 @@
      the fallback is the same number on this file's spacing unit (2 x 7, 7). */
   --space-inset: var(--inset-floor, calc(var(--spacing) * 3.5));
   --space-gap: var(--gap-floor, calc(var(--spacing) * 1.75));
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-margin: var(--space-page-x-wide);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-margin: var(--space-page-x-lg, calc(var(--spacing) * 8.75));
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --page-margin: var(--space-page-x-xl, calc(var(--spacing) * 10.5));
+  }
 }
 
 @layer base {
@@ -363,7 +387,7 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: var(--space-lg);
-    padding: var(--space-md) var(--space-lg);
+    padding: var(--space-md) var(--page-margin);
     border-block-end: 1px solid var(--border);
     background: color-mix(in oklab, var(--surface-void) 88%, transparent);
     backdrop-filter: blur(12px);
@@ -384,7 +408,7 @@
     grid-column: 2;
     display: none;
     justify-self: center;
-    gap: calc(var(--target-floor) - var(--touch-target));
+    gap: calc(var(--target-floor) - var(--size-control-sm));
   }
 
   @media (min-width: 760px) {
@@ -393,12 +417,12 @@
     }
   }
 
-  /* Nav items are pills at the spec'd minimum touch target, like every other
- * interactive thing in the system. */
+  /* Nav items are pills at the small control size: drawn 42px on touch inside a 45px hit
+ * region (the overlay at the end of this layer), 33px on a desktop. */
   .site-nav-fast a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--touch-target);
+    min-height: var(--size-control-sm);
     padding-inline: var(--space-base);
     border-radius: var(--spec-button-radius);
     color: var(--muted-foreground);
@@ -463,8 +487,8 @@
   }
 
   .icon-group svg {
-    inline-size: 20px;
-    block-size: 20px;
+    inline-size: 21px;
+    block-size: 21px;
   }
 
   /* --------------------------------------------------------- mobile nav --- */
@@ -474,9 +498,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    inline-size: var(--touch-target);
-    block-size: var(--touch-target);
+    gap: 5px;
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
     border: 1px solid var(--border);
     border-radius: var(--spec-button-radius);
     background: transparent;
@@ -615,7 +639,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: var(--touch-target);
+    min-height: var(--size-control-sm);
     margin-block-start: var(--space-lg);
     border-radius: var(--spec-button-radius);
     background: var(--primary);
@@ -763,12 +787,14 @@
   .frame {
     max-width: 48rem;
     margin-inline: auto;
-    padding-inline: var(--space-lg);
+    /* A narrow column stops at 35px, as the registry's narrow and prose containers do. */
+    padding-inline: min(var(--page-margin), calc(var(--spacing) * 8.75));
   }
 
   body.wide .frame,
   body.wide .footer-inner {
     max-width: 78rem;
+    padding-inline: var(--page-margin);
   }
 
   .page-body {
@@ -790,7 +816,8 @@
   .footer-inner {
     max-width: 48rem;
     margin-inline: auto;
-    padding: var(--space-2xl) var(--space-lg);
+    padding: var(--space-2xl)
+      min(var(--page-margin), calc(var(--spacing) * 8.75));
   }
 
   /* The canonical nav lives here, not in the header — a sectioned grid rather
@@ -829,7 +856,7 @@
   .footer-section ul {
     display: flex;
     flex-direction: column;
-    /* --space-xs is 4px; stacked links are held to --gap-floor (7px). */
+    /* --space-xs is 5px; stacked links are held to --gap-floor (7px). */
     gap: max(var(--space-xs), var(--gap-floor));
     margin: 0;
     padding: 0;
@@ -1145,10 +1172,11 @@
     gap: 0.5625rem;
   }
 
-  /* 49px on touch and fully pill, because `componentSpecs.input` says an input is. */
+  /* 45px on touch, where a native field is its own hit region, and fully pill, because
+ * `componentSpecs.input` says an input is. */
   .finder input {
     flex: 1 1 18rem;
-    height: var(--spec-input-default);
+    height: var(--size-field-sm);
     padding-inline: var(--space-lg);
     font: inherit;
     font-size: var(--text-body);
@@ -1158,19 +1186,19 @@
     border-radius: var(--spec-input-radius);
   }
 
-  /* And 48px pills for the filters, which is `componentSpecs.button` at sm. */
+  /* And pills at `componentSpecs.button` sm for the filters: 42px on touch, 33px on a desktop. */
   .filters {
     display: flex;
     flex-wrap: wrap;
     /* 9px between adjacent controls (Bundu floor spacing, 2026-11-19). */
-    gap: max(0.5625rem, calc(var(--target-floor) - var(--touch-target)));
+    gap: max(0.5625rem, calc(var(--target-floor) - var(--size-control-sm)));
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .filters button {
-    height: var(--touch-target);
+    height: var(--size-control-sm);
     padding-inline: var(--space-base);
     font: inherit;
     font-size: var(--text-body-small);
@@ -1213,7 +1241,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
-    min-height: var(--spec-button-sm);
+    min-height: var(--touch-target-sm);
     padding-inline: var(--space-base);
     border: 1px solid var(--border);
     border-radius: var(--spec-button-radius);
@@ -1457,7 +1485,7 @@
   .strand {
     background: var(--card);
     border: 1px solid var(--border);
-    border-inline-start: 4px solid var(--strand, var(--border));
+    border-inline-start: 5px solid var(--strand, var(--border));
     border-radius: var(--spec-card-radius);
     padding: var(--space-base);
   }
@@ -1485,7 +1513,7 @@
   .helix-entry {
     background: var(--card);
     border: 1px solid var(--border);
-    border-inline-start: 4px solid var(--strand, var(--border));
+    border-inline-start: 5px solid var(--strand, var(--border));
     border-radius: var(--spec-card-radius);
     padding: var(--space-lg);
     margin-block: var(--space-md);
@@ -1904,15 +1932,6 @@
     align-items: center;
   }
 
-  /* Native fields keep their component height on touch: 49px drawn. The 45px hit
-     floor is a minimum, not a drawn size (Bundu floor, 2026-11-19). */
-  @media (pointer: coarse), (max-width: 63.99rem) {
-    .finder input,
-    .demo-input {
-      height: 3.0625rem;
-    }
-  }
-
   .demo-avatar {
     width: var(--spec-avatar-default);
     height: var(--spec-avatar-default);
@@ -2087,15 +2106,18 @@
   .bench-step {
     display: inline-flex;
     align-items: center;
-    gap: max(var(--space-gap), calc(var(--target-floor) - var(--touch-target)));
+    gap: max(
+      var(--space-gap),
+      calc(var(--target-floor) - var(--size-control-sm))
+    );
     background: var(--surface-container);
     border-radius: 999px;
     padding: 2px;
   }
 
   .bench-step button {
-    width: var(--touch-target);
-    height: var(--touch-target);
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
     border: 0;
     border-radius: 50%;
     background: transparent;
@@ -2309,7 +2331,7 @@
     padding: var(--space-sm) var(--space-base);
     border-block-end: 1px solid var(--border);
     font-size: var(--text-caption);
-    min-height: var(--spec-button-sm);
+    min-height: var(--touch-target-sm);
   }
 
   .source > summary {
@@ -2471,8 +2493,8 @@
   }
 
   .lang i {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     display: block;
   }
@@ -2537,6 +2559,7 @@
   :where(
     .wordmark,
     .site-nav-fast a,
+    .drawer-cta,
     .icon-group a,
     .footer-social a,
     .footer-contact a,
@@ -2551,6 +2574,7 @@
   :where(
     .wordmark,
     .site-nav-fast a,
+    .drawer-cta,
     .icon-group a,
     .footer-social a,
     .footer-contact a,
@@ -2597,13 +2621,13 @@
   /* Drawn at the density size; the gap makes up the rest of the hit region so the
  * hit regions of neighbours meet instead of overlapping. */
   .icon-group {
-    gap: calc(var(--target-floor) - var(--touch-target));
+    gap: calc(var(--target-floor) - var(--size-control-sm));
   }
   .icon-group a,
   .icon-group button,
   .nav-toggle {
-    inline-size: var(--touch-target);
-    block-size: var(--touch-target);
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
   }
 
   /* Below the nav breakpoint the header is the wordmark and the actions, so
@@ -2615,7 +2639,6 @@
       display: flex;
       justify-content: space-between;
       gap: var(--space-sm);
-      padding-inline: var(--space-base);
     }
     .icon-group a {
       display: none;
@@ -2627,8 +2650,8 @@
  * size and colour with utilities, which beat every layer. Inside the header's
  * primary pill it has to match the pill's other icon buttons. */
 .icon-group [data-social-platform] {
-  inline-size: var(--touch-target);
-  block-size: var(--touch-target);
+  inline-size: var(--size-control-sm);
+  block-size: var(--size-control-sm);
   color: var(--primary-foreground);
 }
 
