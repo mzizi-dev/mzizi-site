@@ -100,6 +100,13 @@ fn prose(inner: &str) -> String {
     format!("<div class=\"prose\"><p>{inner}</p></div>")
 }
 
+/// A section in mzizi.dev's split layout: the heading in a narrow column, the content beside it.
+fn open_split(id: &str, title: &str) -> String {
+    format!("<section class=\"split\"><h2 id=\"{id}\">{title}</h2><div class=\"split-body\">")
+}
+
+const CLOSE: &str = "</div></section>";
+
 fn separator() -> &'static str {
     "<div data-slot=\"separator\" data-orientation=\"horizontal\" role=\"none\" class=\"shrink-0 bg-border h-px w-full my-12\"></div>"
 }
@@ -404,26 +411,28 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
     for (id, title, blurb) in collections {
         let families: String = arr(brand, id).iter().map(family).collect();
         b.push_str(&format!(
-            "<section><h2 id=\"{id}\">{title}</h2>{}<ul class=\"families\">{families}</ul></section>",
+            "<section class=\"split\"><h2 id=\"{id}\">{title}</h2><div class=\"split-body\">{}<ul class=\"families\">{families}</ul></div></section>",
             prose(&e(blurb))
         ));
     }
 
     b.push_str(separator());
-    b.push_str("<h2 id=\"surfaces\">The surface ladder</h2>");
+    b.push_str(&open_split("surfaces", "The surface ladder"));
     b.push_str(&prose(
         "Ambient to elevated: what a page sits on, what a card sits on, what a menu floats above, and what a modal darkens behind it. This page is painted with these exact values — the body is <code>base</code>, every card is <code>surface</code>, every inset is <code>container</code>.",
     ));
     b.push_str(&ladder(backgrounds));
+    b.push_str(CLOSE);
 
-    b.push_str("<h2 id=\"semantic\">Semantic roles</h2>");
+    b.push_str(&open_split("semantic", "Semantic roles"));
     b.push_str(&prose(
         "The roles, not the pigments. A component asks for <code>--destructive</code> or <code>--ring</code>; which mineral answers is a decision that lives at node N1 and nowhere else. The ladder below is what <code>/v1/brand</code> publishes, and its <code>--primary</code> is still tanzanite. The registry's default stylesheet, <code>mzizi-tokens-globals.css</code>, resolves <code>--primary</code> per brand, and its default brand is Mzizi, so <code>--primary</code> is <code>var(--heritage-hematite-aa)</code>: hematite, Mzizi's brand mineral by the owner's decision of 30 September 2026. This site wears hematite through <code>@bundu/ui</code>'s <code>brand-mzizi.css</code>, which sets both <code>--primary</code> and <code>--ring</code> to <code>--color-hematite</code>. Cobalt stays reserved for links and information — the palette says so itself.",
     ));
     b.push_str(&ladder(semantic));
+    b.push_str(CLOSE);
 
     b.push_str(separator());
-    b.push_str("<h2 id=\"typography\">Typography</h2>");
+    b.push_str(&open_split("typography", "Typography"));
     b.push_str(&prose(
         "Three families, chosen for language coverage before looks: Noto carries the diacritics African languages need, which a display face picked for its lowercase <em>g</em> does not.",
     ));
@@ -456,8 +465,9 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         })
         .collect();
     b.push_str(&format!("<ul class=\"specimens\">{specimens}</ul>"));
+    b.push_str(CLOSE);
 
-    b.push_str("<h2 id=\"spacing\">Spacing</h2>");
+    b.push_str(&open_split("spacing", "Spacing"));
     b.push_str(&prose("Drawn to scale. The bar is the value."));
     let max_space = spacing
         .iter()
@@ -479,8 +489,9 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         })
         .collect();
     b.push_str(&format!("<ul class=\"steps\">{steps}</ul>"));
+    b.push_str(CLOSE);
 
-    b.push_str("<h2 id=\"spacing-floor\">Spacing floor</h2>");
+    b.push_str(&open_split("spacing-floor", "Spacing floor"));
     b.push_str(&prose(
         "The minimums no component, brand or density setting may go under, even one that sets no padding at all. They are numbers the registry publishes, and this page prints them as the API serves them.",
     ));
@@ -539,7 +550,8 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         ));
     }
 
-    b.push_str("<h2 id=\"radii\">Radii</h2>");
+    b.push_str(CLOSE);
+    b.push_str(&open_split("radii", "Radii"));
     let radii = brand.get("radii").and_then(Value::as_object);
     b.push_str(&prose(&e(radii
         .and_then(|r| r.get("system"))
@@ -561,17 +573,18 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         })
         .unwrap_or_default();
     b.push_str(&format!("<ul class=\"radii\">{radius_items}</ul>"));
+    b.push_str(CLOSE);
 
     b.push_str(separator());
-    b.push_str("<h2 id=\"specs\">Component specs, rendered</h2>");
+    b.push_str(&open_split("specs", "Component specs, rendered"));
     let dense_note = if dense {
         " On a wide screen with a mouse the same pill steps down; the Sizes by screen table below has every number."
     } else {
         ""
     };
     b.push_str(&prose(&format!(
-        "The dimensions every component in the registry is built to. They are not decorative: on a touch screen a button is a pill at {}px and never below {}px, because that is the touch target this system commits to.{dense_note} Everything on this page — the search field on <a href=\"/components\">/components</a>, the badges, the cards, the nav pills — is built to these numbers on a touch screen, read from the same API.",
-        num(&acc["defaultTouchTarget"]),
+        "The dimensions every component in the registry is built to. They are not decorative: on a touch screen a button is a pill drawn at {}px, and what a finger can hit is never below {}px, because that is the touch target this system commits to.{dense_note} Everything on this page — the search field on <a href=\"/components\">/components</a>, the badges, the cards, the nav pills — is built to these numbers on a touch screen, read from the same API.",
+        arr(brand, "componentSpecs").iter().find(|c| s(c, "name") == "button").map(|c| num(&c["heights"]["default"])).unwrap_or_default(),
         num(&acc["minTouchTarget"]),
     )));
     let specs: String = arr(brand, "componentSpecs").iter().map(spec_card).collect();
@@ -619,7 +632,11 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         ));
     }
 
-    b.push_str("<h2 id=\"accessibility\">What these values are held to</h2>");
+    b.push_str(CLOSE);
+    b.push_str(&open_split(
+        "accessibility",
+        "What these values are held to",
+    ));
     let desktop_touch = desktop
         .and_then(|d| Some((d.get("size-touch")?, d.get("target-floor")?)))
         .map(|(t, f)| {
@@ -641,11 +658,15 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         e(s(acc, "screenReaders")),
     ));
 
+    b.push_str(CLOSE);
     b.push_str(separator());
-    b.push_str("<h2>Reading this as a machine</h2>");
+    b.push_str(
+        "<section class=\"split\"><h2>Reading this as a machine</h2><div class=\"split-body\">",
+    );
     b.push_str(&prose(&format!(
         "The whole brand system — every family, container step, semantic role, type step, spacing step, radius and component spec — is served as JSON at <code>{CANONICAL_BASE}/brand</code>. Token files are generated from it, and nothing in this ecosystem should be holding its own copy of a hex value. This site does not: it takes every value from <code>@bundu/ui</code>, which is generated from this API, and <code>src/styles/site.css</code> types no colour at all."
     )));
+    b.push_str(CLOSE);
     Some(b)
 }
 

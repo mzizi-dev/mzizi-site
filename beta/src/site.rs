@@ -314,7 +314,6 @@ impl Site {
             description: if ours { page.lede } else { page.description }.to_owned(),
             eyebrow: Some(if ours { "Beta" } else { page.eyebrow }.to_owned()),
             lede: Some(page.lede.to_owned()),
-            wide: page.path != "/404",
             crumbs: Vec::new(),
             body: page.body.clone(),
         })
@@ -1157,7 +1156,6 @@ impl Rendered {
             description: "Search the beta.".to_owned(),
             eyebrow: Some("Beta".to_owned()),
             lede: Some("Searched on the server, in Rust. No script runs in the page.".to_owned()),
-            wide: false,
             crumbs: Vec::new(),
             body,
         })

@@ -26,7 +26,7 @@ pub const BETA_ORIGIN: &str = "https://beta.mzizi.dev";
 
 /// The class Astro scopes `@bundu/ui`'s `MineralStrip` styles with. The alignment check fails if
 /// mzizi.dev's pages carry another one, which happens when the package moves the component.
-pub const STRIP_CID: &str = "data-astro-cid-6euqmm7w";
+pub const STRIP_CID: &str = "data-astro-cid-2wmpbuwg";
 
 /// mzizi.dev's navigation, in its order (`nav` in `Site.astro`).
 pub const NAV: [(&str, &str); 12] = [
@@ -69,12 +69,12 @@ const MINERALS: [&str; 7] = [
 const CONTACT_EMAIL: &str = "support@bundu.org";
 const SECURITY_EMAIL: &str = "security@nyuchi.com";
 
-const SEARCH_ICON: &str = r#"<svg class="inline-block h-[1em] w-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="search" aria-hidden="true"><path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"></path></svg>"#;
-const SEARCH_BOX_ICON: &str = r#"<svg class="inline-block h-[1em] w-[1em] search-box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="search" aria-hidden="true"><path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"></path></svg>"#;
-const CODE_ICON: &str = r#"<svg class="inline-block h-[1em] w-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="code" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>"#;
+const SEARCH_ICON: &str = r#"<svg class="inline-block h-[1em] w-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="search" aria-hidden="true"><path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.6 15.6l5 5"></path></svg>"#;
+const SEARCH_BOX_ICON: &str = r#"<svg class="inline-block h-[1em] w-[1em] search-box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="search" aria-hidden="true"><path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.6 15.6l5 5"></path></svg>"#;
+const CODE_ICON: &str = r#"<svg class="inline-block h-[1em] w-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="code" aria-hidden="true"><path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"></path></svg>"#;
 const GITHUB_PATH: &str = "M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z";
 const TOOLTIP_CLASS: &str = "pointer-events-none absolute z-50 w-max max-w-xs rounded-md bg-foreground px-3.5 py-1.5 text-caption font-medium text-background shadow-md top-full left-1/2 -translate-x-1/2 mt-2";
-const SOCIAL_CLASS: &str = "inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors";
+const SOCIAL_CLASS: &str = "inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors pointer-coarse:h-touch-min pointer-coarse:w-touch-min";
 
 /// One page in mzizi.dev's chrome: the props `Site.astro` takes, and the body.
 #[derive(Debug, Clone, Default)]
@@ -89,8 +89,6 @@ pub struct Page {
     pub eyebrow: Option<String>,
     /// The paragraph under the title.
     pub lede: Option<String>,
-    /// The wide measure, for pages of cards and grids.
-    pub wide: bool,
     /// The breadcrumb's middle crumbs, as `(label, path)`. The first (Mzizi) and the last (the
     /// title) are added.
     pub crumbs: Vec<(String, String)>,
@@ -346,9 +344,8 @@ impl Chrome<'_> {
             .iter()
             .map(|m| format!("<span data-mineral=\"{m}\" {STRIP_CID}></span>"))
             .collect();
-        let body_class = if page.wide { " class=\"wide\"" } else { "" };
         format!(
-            "{}<body{body_class}><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"mineral-strip\" aria-hidden=\"true\" data-slot=\"mineral-strip\" {STRIP_CID}>{strip}</div>{}{}{}<main id=\"main\">{}<div class=\"frame flow page-body\">{}</div></main>{}</body></html>\n",
+            "{}<body><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"mineral-strip\" aria-hidden=\"true\" data-slot=\"mineral-strip\" {STRIP_CID}>{strip}</div>{}{}{}<main id=\"main\">{}<div class=\"frame flow page-body\">{}</div></main>{}</body></html>\n",
             self.head(page),
             self.header(&page.path),
             Self::search_panel(),

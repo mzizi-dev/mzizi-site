@@ -165,7 +165,7 @@ pub fn body(
     type_counts.sort_by_key(|t| std::cmp::Reverse(t.1));
 
     let mut b = String::new();
-    b.push_str("<section id=\"roots\" class=\"roots\"><h2>Mzizi Roots: the Rust components</h2>");
+    b.push_str("<section id=\"roots\" class=\"roots split\"><h2>Mzizi Roots: the Rust components</h2><div class=\"split-body\">");
     b.push_str("<p class=\"prose\">Mzizi's own UI and server components for the agentic web, in Rust. Each shares a contract and a token set with its React sibling, not a source file. The Roots components are moving to Mzizi's own <code>render()</code>: seven have it so far (registry #506 and #510). The Roots core no longer depends on Dioxus, and removing it from the rest is ongoing. Eight of the components render unstyled from the Roots runtime: alert, badge, card, chart, markdown-renderer, progress, safe-area-frame and separator. They ship structure, state, <code>data-*</code> hooks and ARIA, with no styling: <code>tokens.css</code> holds the values, <code>floor.css</code> the accessibility minimums, and <code>mzizi-theme.css</code> an opt-in look. The button is the first pattern component, in React, Astro and Rust, built with Lightning CSS. They lead here because Rust is where Mzizi's new work goes; the React builds keep working but are deprioritised.</p>");
     let roots_list: String = roots
         .iter()
@@ -183,11 +183,11 @@ pub fn body(
     ));
     b.push_str(&rust_crates(&crate_list, crates));
     b.push_str(&format!(
-        "<p class=\"prose\"><code>mz add</code>, the installer for every target (React and Rust, and Astro from <code>@nyuchi/mzizi-cli</code> 0.7.0), records the crate instead of copying files{}. See <a href=\"{MZIZI_DEV}/cli#install\">the CLI page</a>.</p></section>",
+        "<p class=\"prose\"><code>mz add</code>, the installer for every target (React and Rust, and Astro from <code>@nyuchi/mzizi-cli</code> 0.7.0), records the crate instead of copying files{}. See <a href=\"{MZIZI_DEV}/cli#install\">the CLI page</a>.</p></div></section>",
         if all_published { "" } else { ", and refuses while the crate is unpublished" }
     ));
 
-    b.push_str("<h2>Every component</h2><p class=\"prose\">The React build of any component installs with shadcn:</p>");
+    b.push_str("<section class=\"split\"><h2>Every component</h2><div class=\"split-body\"><p class=\"prose\">The React build of any component installs with shadcn:</p>");
     b.push_str(&format!(
         "<code class=\"cmd lead\">npx shadcn@latest add <span class=\"flag\">{CANONICAL_BASE}/ui/&lt;name&gt;</span></code>"
     ));
@@ -204,7 +204,7 @@ pub fn body(
     }
     b.push_str(&format!("<ul class=\"stats\">{stats}</ul>"));
     b.push_str(&format!(
-        "<p class=\"provenance\"><span>Read from <code>{CANONICAL_BASE}/ui</code>, <code>/ui/&lt;name&gt;</code> and <code>/rs/&lt;name&gt;</code> for every component when this page was built, <time datetime=\"{t}\">{t}</time>.</span><a href=\"{CANONICAL_BASE}/ui\">Read the JSON</a></p>",
+        "<p class=\"provenance\"><span>Read from <code>{CANONICAL_BASE}/ui</code>, <code>/ui/&lt;name&gt;</code> and <code>/rs/&lt;name&gt;</code> for every component when this page was built, <time datetime=\"{t}\">{t}</time>.</span><a href=\"{CANONICAL_BASE}/ui\">Read the JSON</a></p></div></section>",
         t = e(built_at)
     ));
 
@@ -289,7 +289,7 @@ pub fn body(
 
     b.push_str("<div data-slot=\"separator\" data-orientation=\"horizontal\" role=\"none\" class=\"shrink-0 bg-border h-px w-full my-12\"></div>");
     b.push_str(&format!(
-        "<h2>Reading this as a machine</h2><div class=\"prose\"><p>The same components are served as JSON at <code>{CANONICAL_BASE}/ui</code> — one item per component, eleven fields each — and a single component at <code>{CANONICAL_BASE}/ui/&lt;name&gt;</code>. An agent should read that rather than this page. There is also an MCP server at <a href=\"https://mcp.mzizi.dev/mcp\">mcp.mzizi.dev/mcp</a> that returns a component as one whole document instead of several calls, Rust first: where there is a Mzizi Roots implementation, it leads with the crate, the contract and the <code>.rs</code> source, and the React build follows. Each component's Rust implementation, where there is one, is at <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>.</p></div>"
+        "<section class=\"split\"><h2>Reading this as a machine</h2><div class=\"split-body\"><div class=\"prose\"><p>The same components are served as JSON at <code>{CANONICAL_BASE}/ui</code> — one item per component, eleven fields each — and a single component at <code>{CANONICAL_BASE}/ui/&lt;name&gt;</code>. An agent should read that rather than this page. There is also an MCP server at <a href=\"https://mcp.mzizi.dev/mcp\">mcp.mzizi.dev/mcp</a> that returns a component as one whole document instead of several calls, Rust first: where there is a Mzizi Roots implementation, it leads with the crate, the contract and the <code>.rs</code> source, and the React build follows. Each component's Rust implementation, where there is one, is at <code>{CANONICAL_BASE}/rs/&lt;name&gt;</code>.</p></div></div></section>"
     ));
 
     let lede = format!(
