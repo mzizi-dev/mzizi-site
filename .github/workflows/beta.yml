@@ -76,7 +76,8 @@ jobs:
           echo "/?step=sm:-4: ${line:-no contract error}"
           [ -n "$line" ] || fail=1
           # And its tab set: asking for the second tab shows that panel.
-          line="$(curl -fsS 'http://127.0.0.1:8080/?tab=isnt' | grep -o 'aria-labelledby="language-tabs-trigger-isnt" tabindex="0" data-slot="tabs-content" data-state="active"' || true)"
+          shown='language-tabs-trigger-isnt" tabindex="0" data-slot="tabs-content" data-state="active"'
+          line="$(curl -fsS 'http://127.0.0.1:8080/?tab=isnt' | grep -oF "$shown" || true)"
           echo "/?tab=isnt: ${line:+panel shown}"
           [ -n "$line" ] || fail=1
           docker exec beta /usr/local/bin/mzizi-beta healthcheck || fail=1
