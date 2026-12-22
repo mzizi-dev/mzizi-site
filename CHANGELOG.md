@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the spacing page names registry 4.54.0's Tailwind steps (2026-12-22)
+
+- **Added, `/spacing`:** from registry 4.54.0 Tailwind's numbered steps follow the Bundu Order, so `gap-4` is 17px and `size-8` 33px. The build reads 4.54.0, crates 0.14.0, skills 0.29.0 and MCP 0.30.0 from their live sources. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — page heads line up with the text below them on a desktop (2026-12-22)
 
 No issue: follows the same request, "Why is content still half only" (owner, 2026-12-22).
