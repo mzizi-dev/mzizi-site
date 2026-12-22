@@ -64,23 +64,25 @@ const BENCH_TERM_END: &str = "<!--/bench-term-->";
 /// `primitives/button.mz`'s sizes, in the file's order, and their heights in it.
 pub const SIZES: [&str; 5] = ["default", "sm", "lg", "icon", "icon_sm"];
 pub const INIT: [i32; 5] = [56, 48, 56, 56, 48];
+/// The height every size is held to: `every button_size height at_least 45`.
+const FLOOR: i32 = 45;
 
 /// The contract's clauses that fail for `h`, as `mz contract` reports them: line and message.
 /// The same three checks mzizi.dev's script makes, with the messages verbatim.
 fn fails(h: &[i32; 5]) -> Vec<(u32, String)> {
     let mut out = Vec::new();
-    if let Some(i) = h.iter().position(|v| *v < 48) {
+    if let Some(i) = h.iter().position(|v| *v < FLOOR) {
         out.push((
-            47,
+            48,
             format!(
-                "`every button_size height at_least 48` does not hold — `{}` is {}, below 48",
+                "`every button_size height at_least 45` does not hold — `{}` is {}, below 45",
                 SIZES[i], h[i]
             ),
         ));
     }
     if h[0] != 56 {
         out.push((
-            48,
+            49,
             format!(
                 "`button_size.default height is 56` does not hold — it is {}, not 56",
                 h[0]
@@ -89,7 +91,7 @@ fn fails(h: &[i32; 5]) -> Vec<(u32, String)> {
     }
     if h[1] != 48 {
         out.push((
-            49,
+            50,
             format!(
                 "`button_size.sm height is 48` does not hold — it is {}, not 48",
                 h[1]
@@ -106,7 +108,7 @@ fn line(n: &str, html: &str, fail: bool) -> String {
     )
 }
 
-/// The file view: lines 17 to 23 and 46 to 52. With `interactive`, each height has its step
+/// The file view: lines 17 to 23 and 47 to 53. With `interactive`, each height has its step
 /// buttons, which send the bench form.
 fn bench_src(h: &[i32; 5], interactive: bool) -> String {
     let bad: Vec<u32> = fails(h).iter().map(|(ln, _)| *ln).collect();
@@ -128,7 +130,7 @@ fn bench_src(h: &[i32; 5], interactive: bool) -> String {
         };
         out.push_str(&format!(
             "<div class=\"bench-size{}\"><b>{}</b><span>    {:<10}<span class=\"kw\">height</span></span><span class=\"bench-step\">{minus}<output>{}</output>{plus}</span></div>",
-            if h[i] < 48 { " fail" } else { "" },
+            if h[i] < FLOOR { " fail" } else { "" },
             18 + i,
             k,
             h[i]
@@ -136,26 +138,26 @@ fn bench_src(h: &[i32; 5], interactive: bool) -> String {
     }
     out.push_str(&line("23", "  <span class=\"kw\">end</span>", false));
     out.push_str(&line("&#8942;", "", false));
-    out.push_str(&line("46", "  <span class=\"kw\">contract</span>", false));
+    out.push_str(&line("47", "  <span class=\"kw\">contract</span>", false));
     for (n, html) in [
         (
-            47,
-            "    <span class=\"kw\">every</span> <span class=\"ty\">button_size</span> height <span class=\"kw\">at_least</span> <span class=\"num\">48</span>",
-        ),
-        (
             48,
-            "    <span class=\"ty\">button_size</span>.default height <span class=\"kw\">is</span> <span class=\"num\">56</span>",
+            "    <span class=\"kw\">every</span> <span class=\"ty\">button_size</span> height <span class=\"kw\">at_least</span> <span class=\"num\">45</span>",
         ),
         (
             49,
-            "    <span class=\"ty\">button_size</span>.sm height <span class=\"kw\">is</span> <span class=\"num\">48</span>",
+            "    <span class=\"ty\">button_size</span>.default height <span class=\"kw\">is</span> <span class=\"num\">56</span>",
         ),
         (
             50,
+            "    <span class=\"ty\">button_size</span>.sm height <span class=\"kw\">is</span> <span class=\"num\">48</span>",
+        ),
+        (
+            51,
             "    <span class=\"ty\">button_variant</span>.default class <span class=\"kw\">contains</span> \"bg-primary\"",
         ),
-        (51, "    slot <span class=\"kw\">is</span> \"button\""),
-        (52, "  <span class=\"kw\">end</span>"),
+        (52, "    slot <span class=\"kw\">is</span> \"button\""),
+        (53, "  <span class=\"kw\">end</span>"),
     ] {
         out.push_str(&line(&n.to_string(), html, bad.contains(&n)));
     }
@@ -418,8 +420,8 @@ mod tests {
         let h = super::bench_heights("default=56&sm=48&lg=56&icon=56&icon_sm=48&step=sm%3A-4");
         assert_eq!(h, [56, 44, 56, 56, 48]);
         let term = super::bench_term(&h);
-        assert!(term.contains("button.mz:47:5: error [MZ0603] `every button_size height at_least 48` does not hold — `sm` is 44, below 48"));
-        assert!(term.contains("button.mz:49:5: error [MZ0603]"));
+        assert!(term.contains("button.mz:48:5: error [MZ0603] `every button_size height at_least 45` does not hold — `sm` is 44, below 45"));
+        assert!(term.contains("button.mz:50:5: error [MZ0603]"));
         assert!(term.contains("mz: 2 errors (0 exact-fixable), 5 contract clauses, 2 failed, 0ms"));
         assert_eq!(super::bench_heights("step=reset&default=24"), super::INIT);
         assert_eq!(super::bench_heights("default=9999"), [80, 48, 56, 56, 48]);
