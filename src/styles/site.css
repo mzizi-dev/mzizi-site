@@ -847,16 +847,46 @@
       inset-block-start: 6.125rem;
     }
 
-    /* Long text with nothing beside it, an opening paragraph or a full notice,
- * runs in two columns, so it neither leaves half the page empty nor runs its
- * full width. */
+    /* An opening paragraph has no heading of its own: it starts in the
+     * content column, under the page's summary. */
     .page-body > p:not([class]),
-    .page-body > .prose:not(.status),
-    .page-body > .status:not(.prose),
+    .page-body > .prose:not(.status) {
+      margin-inline-start: calc(
+        (100% - var(--page-gutter)) / 3.5 + var(--page-gutter)
+      );
+      max-width: var(--page-measure);
+    }
+
     #status .status {
       max-width: none;
       columns: 2;
       column-gap: var(--page-gutter);
+    }
+
+    /* A box takes the page's two columns: the narrow one gives up the box's
+     * padding, so what is inside starts on the same two edges as the page. */
+    .page-body > .status:has(> h2),
+    .repo-card {
+      display: grid;
+      grid-template-columns:
+        calc(
+          (100% + 2 * var(--box-pad) - var(--page-gutter)) / 3.5 -
+            var(--box-pad)
+        )
+        minmax(0, 1fr);
+      column-gap: var(--page-gutter);
+      align-items: start;
+      --box-pad: 1.5rem;
+    }
+
+    .page-body > .status:has(> h2) > * {
+      grid-column: 2;
+    }
+
+    .page-body > .status > h2 {
+      grid-column: 1;
+      grid-row: 1 / span 12;
+      margin-block: 0;
     }
 
     /* A short notice fills the page, and its words stop at the measure. */
@@ -871,10 +901,7 @@
 
     /* A repository's card: its name and role, then what it is. */
     .repo-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-      gap: var(--space-sm) var(--page-gutter);
-      align-items: start;
+      row-gap: var(--space-sm);
     }
 
     .repo-card > h2 {
@@ -896,9 +923,9 @@
       margin-block-start: 0;
     }
 
-    .status > h2,
-    .status > details,
-    .status > .status-lead {
+    #status .status > h2,
+    #status .status > details,
+    #status .status > .status-lead {
       column-span: all;
     }
   }
@@ -2841,5 +2868,40 @@ p.lede {
 
   [data-slot="section-header"] > :is(h1, h2) + p {
     margin-block-start: 0;
+  }
+
+  /* A page's own head uses the columns of the sections under it: the title in
+   * the narrow one, the summary in the wide one. A title with a word too long
+   * for the narrow column takes the whole row, and the summary goes under it. */
+  .page-head [data-slot="section-header"]:has(> h1 + p) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  }
+
+  .page-head [data-slot="section-header"] > h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .page-head [data-slot="section-header"] > h1 + p {
+    grid-column: 2;
+    max-width: var(--page-measure);
+  }
+
+  .page-head.long-title [data-slot="section-header"] > h1 {
+    grid-column: 1 / -1;
+  }
+
+  .page-head.long-title [data-slot="section-header"] > h1 + p {
+    margin-block-start: var(--space-lg);
+  }
+}
+
+/* Under 80rem the narrow column is too narrow for a title at its full size. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .page-head [data-slot="section-header"] > h1 {
+    grid-column: 1 / -1;
+  }
+
+  .page-head [data-slot="section-header"] > h1 + p {
+    margin-block-start: var(--space-lg);
   }
 }

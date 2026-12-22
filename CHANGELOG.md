@@ -22,6 +22,13 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — page heads line up with the text below them on a desktop (2026-12-22)
+
+No issue: follows the same request, "Why is content still half only" (owner, 2026-12-22).
+
+- **Changed, inner pages:** the summary beside a page's title starts where the text under it starts, not halfway across. Opening paragraphs and the text in notices and repository cards start on that edge too. A title with a word too long for the narrow column takes its own row.
+- **Not changed:** phones, tablets and the landing page.
+
 ### Changed — pages use the whole width on a desktop (2026-12-22)
 
 No issue: the owner asked (2026-12-22), "Why is content still half only". Text stopped at 68 characters inside a frame of 48 or 78rem, so on a desktop half the page was empty.
