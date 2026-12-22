@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — the site says how to install `mz` (2026-12-22)
+
+- **Changed, `/cli`, `/language`, the landing page and `/llms.txt`:** they said `mz` had no published binary and gave a `cargo run --bin mz` command that no longer works, because the language's repository stopped building `mz` on 24 November. They now give `npm i -g @nyuchi/mzizi-cli` (or `cargo install mzizi-cli --locked`) and the `mz` commands to run. Refs mzizi-dev/mzizi-registry#838.
+
 ### Fixed — `llms.txt` states today's versions and reads as UTF-8 (2026-12-22)
 
 - **Changed, `/llms.txt`:** its version list was a month old. It now says MCP 0.30.0, registry 4.54.0, skills 0.29.0, CLI 0.15.0 and crates 0.14.0, ten unstyled Roots components (docs-shell and site-icon are new) and 35 Dashboard Standard contracts (`/ecosystem` says 35 too).

@@ -4,7 +4,7 @@
  *
  * Three things, in the order that matters to the language:
  *   1. `mz`, the compiler that implements the language. It is toolchain,
- *      not the language itself. Built from a checkout; no release.
+ *      not the language itself. Ships in @nyuchi/mzizi-cli.
  *   2. Installing components. React through `npx shadcn add`; Rust read from
  *      `/v1/rs`; `mz add` (React and Rust from `@nyuchi/mzizi-cli` 0.6.0,
  *      Astro from 0.7.0).
@@ -127,20 +127,23 @@ const mzCommands = [
     <div class="split-body">
       <div class="prose">
         <p>
-          <code>mz</code> is the binary in{" "}
-          <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>.
-          There is no release and no published binary yet, so it is built from a
-          checkout, with nothing beyond stable Rust:
+          <code>mz</code> is one binary: the language's commands below, the
+          component installer and the agent commands. Install it from npm, or
+          from crates.io with <code>cargo install mzizi-cli --locked</code>:
+        </p>
+      </div>
+      <code class="cmd lead">npm i -g @nyuchi/mzizi-cli</code>
+      <div class="prose">
+        <p>
+          The compiler inside it is written in{" "}
+          <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>,
+          which also holds programs to try it on:
         </p>
       </div>
       <code class="cmd lead">
-        {
-          "git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi/compiler"
-        }
+        {"git clone https://github.com/mzizi-dev/mzizi.git && cd mzizi"}
       </code>
-      <code class="cmd lead">
-        cargo run --bin mz -- contract ../primitives/button.mz
-      </code>
+      <code class="cmd lead">mz contract primitives/button.mz</code>
 
       <div class="scroller">
         <table>
@@ -200,9 +203,7 @@ const mzCommands = [
           since; it was not run again):
         </p>
       </div>
-      <code class="cmd lead">
-        cargo run --bin mz -- run ../examples/control.mz
-      </code>
+      <code class="cmd lead">mz run examples/control.mz</code>
       <ProgramRun program={controlProgram} />
       <div class="prose">
         <p>
@@ -235,7 +236,7 @@ const mzCommands = [
           plugin host is not built.
         </p>
       </div>
-      <code class="cmd lead">cargo run --bin mz -- harness entry try</code>
+      <code class="cmd lead">mz harness entry try</code>
     </div>
   </section>
 
