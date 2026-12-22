@@ -134,19 +134,19 @@ pages = {
 print("the language (mzizi-dev/mzizi main)")
 readme = upstream("the language README", lambda: fetch(LANGUAGE_README))
 if readme:
-    # The README lags its code (it says 765 in 29 suites where main has 771 in 38), so the
-    # site's figures are measured (cargo test --workspace) and held here. The README is a
-    # floor: a README count above ours means the figures need re-measuring (a failure); a
-    # lower one is the README lagging (a note).
-    MEASURED_TESTS, MEASURED_SUITES = 771, 38
+    # The README lags its code (it says 765 in 29 suites, its 20 October figures), so the
+    # site's figures are measured (src/lib/progress.ts says how) and held here. They count the
+    # compiler and the benchmark harness; the README counts the whole workspace. A README count that
+    # moves means the figures need re-measuring (a failure).
+    MEASURED_TESTS, MEASURED_SUITES = 742, 32
+    README_TESTS = 765
     tests = re.search(r"\b([\d,]+) tests in (\d+) suites\b", readme)
     if tests:
         readme_n = int(tests.group(1).replace(",", ""))
-        check(f"the README's test count ({readme_n}) is not above the measured {MEASURED_TESTS}",
-              readme_n <= MEASURED_TESTS)
-        if readme_n != MEASURED_TESTS or int(tests.group(2)) != MEASURED_SUITES:
-            notes.append(f"the language README says {readme_n} tests in {tests.group(2)} suites; the site cites the "
-                         f"measured {MEASURED_TESTS} in {MEASURED_SUITES}. The README lags its code.")
+        check(f"the README's test count is still {README_TESTS}, the one the figures were measured beside",
+              readme_n == README_TESTS, f"it says {readme_n}: measure the site's figures again")
+        notes.append(f"the language README says {readme_n} tests in {tests.group(2)} suites in the workspace; the site "
+                     f"cites the measured {MEASURED_TESTS} in {MEASURED_SUITES} in the compiler and the harness.")
     n, suites = MEASURED_TESTS, MEASURED_SUITES
     check(f"index.html shows {n} tests, {suites} suites",
           re.search(rf"{n}\s*tests, {suites} suites", pages["index.html"]) is not None)
@@ -251,7 +251,8 @@ if tracker:
 # yet" for the rest, and the landing page's React arm follows the same listing.
 arms = upstream("the language's benchmarks/arms/ listing", lambda: fetch_json(LANGUAGE_ARMS))
 if arms:
-    present = {entry["name"] for entry in arms if entry["type"] == "dir"}
+    # lib/ holds the arms' shared scripts; it is not an arm.
+    present = {entry["name"] for entry in arms if entry["type"] == "dir"} - {"lib"}
     raw_language = (DIST / "language.html").read_text(encoding="utf-8")
     # Astro adds data-astro-cid-* attributes to scoped elements, so match tags loosely.
     table = dict(re.findall(r'<th scope="row"[^>]*><code[^>]*>([^<]+)</code></th>.*?<td class="state"[^>]*>([^<]+)</td>',
@@ -270,9 +271,8 @@ if arms:
 
 # Progress toward M2 (owner, 2026-10-07; M1 met in v0.8.0; v0.9.0 on 2026-10-20). The landing page and /language list
 # the pull requests that are in progress, labelled as not available. One that
-# has merged or closed is no longer in progress: move it (to "Landing on
-# staging", or "On main today" once released) in src/lib/progress.ts and
-# llms.txt. A pull request that merges into main and turns a tracker row ✅
+# has merged or closed is no longer in progress: move it to "On main today" in
+# src/lib/progress.ts and llms.txt. A pull request that merges into main and turns a tracker row ✅
 # also changes what the site says Mzizi lacks (the tracker check above).
 print("\nprogress toward M2 (open pull requests)")
 PULL = r'https://github\.com/mzizi-dev/mzizi/pull/(\d+)'
@@ -301,8 +301,8 @@ for number in sorted(set(listed) | set(llms_listed)):
               if merged else "closed: take it out of “In progress”")
 # Every open pull request that works toward M2 (its body refers to #110, or to #69,
 # M1's issue, which earlier M2 work cited) is listed.
-# A release pull request (staging to main) is not work toward M2, though its
-# body quotes the entries that do: what it carries is the staging column.
+# A release pull request is not work toward M2, though its body quotes the
+# entries that do.
 open_prs = upstream("the language's open pull requests",
                     lambda: fetch_json("https://api.github.com/repos/mzizi-dev/mzizi/pulls?state=open&per_page=100"))
 if open_prs is not None:
@@ -346,10 +346,10 @@ if lagging:
     notes.append(f"skill pages still carry pre-62a0f32 language facts ({', '.join(lagging)}): "
                  "@nyuchi/mzizi-skills lags the language; tell the skills-freshness agent.")
 
-# The language's release tag. The pages name v0.9.0 (main-release.yml tags main
+# The language's release tag. The pages name TAG (main-release.yml tags main
 # after CI passes); the tag must exist and point at the commit the figures cite.
 print("\nthe language's release tag")
-TAG = "v0.12.0"
+TAG = "v0.24.0"
 tag_commit = upstream(f"tag {TAG}", lambda: fetch_json(f"https://api.github.com/repos/mzizi-dev/mzizi/commits/{TAG}")["sha"])
 if tag_commit:
     cited_tag = re.search(r"mzizi-dev/mzizi/commit/([0-9a-f]{7,40})", (DIST / "index.html").read_text(encoding="utf-8"))
