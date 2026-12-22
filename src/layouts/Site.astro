@@ -61,6 +61,10 @@ const documentTitle =
     ? "Mzizi — a general-purpose programming language, built to make Rust better"
     : `${title} · Mzizi`;
 
+// On a desktop the title sits in the narrow column beside its summary. A word
+// over 13 characters does not fit there, so that title takes the whole row.
+const longTitle = title.split(/[\s-]+/).some((word) => word.length > 13);
+
 // A reading order, not an alphabet: the language first, then the toolchain and
 // the components built to support it, then the wider estate. The toolchain and
 // the components are not the language (owner, 2026-09-30).
@@ -378,7 +382,12 @@ const crumbs =
         <slot />
       ) : (
         <>
-          <Section space="tight" border container={false} class="page-head">
+          <Section
+            space="tight"
+            border
+            container={false}
+            class={longTitle ? "page-head long-title" : "page-head"}
+          >
             <div class="frame">
               {crumbs.length > 1 && (
                 <Breadcrumb
