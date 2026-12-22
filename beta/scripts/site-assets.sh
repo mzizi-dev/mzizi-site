@@ -11,6 +11,17 @@
 #   $OUT/reference/*.html      those pages as mzizi.dev renders them, which `mzizi-beta check`
 #                              holds the Rust header, menu and footer against
 #
+# Where api.mzizi.dev answers (Docker builds, CI, the Workers build), it also builds
+# mzizi.dev's tokens, components and overview pages from the live API, as mzizi.dev's own
+# build does, and writes:
+#
+#   $OUT/api/*.json            what those pages read from the API, so the Rust pages draw
+#                              from the same data
+#   $OUT/reference/{tokens,components,index}.html
+#                              those pages as mzizi.dev renders them
+#
+# Without the API (an offline machine) it builds as before, and the beta says so on /checks.
+#
 # Usage: beta/scripts/site-assets.sh <repo-root> <out-dir>
 set -euo pipefail
 root="$(cd "$1" && pwd)"
@@ -28,16 +39,54 @@ else
 fi
 cd "$work"
 rm -rf beta
-mkdir -p src/unbuilt
-find src/pages -name '*.astro' \
-  ! -path 'src/pages/404.astro' ! -path 'src/pages/legal/*' -print0 |
-  while IFS= read -r -d '' page; do
-    mkdir -p "src/unbuilt/$(dirname "${page#src/pages/}")"
-    mv "$page" "src/unbuilt/${page#src/pages/}"
-  done
+
+# The API pages, kept only where the API answers.
+api="${MZIZI_API_ORIGIN:-https://api.mzizi.dev}"
+keep=()
+mkdir -p "$out/api"
+if node -e '
+  const [api, out] = process.argv.slice(1);
+  const fs = require("fs");
+  const get = async (path, file) => {
+    const r = await fetch(`${api}/v1${path}`, { headers: { accept: "application/json" } });
+    if (!r.ok) throw new Error(`${path} answered ${r.status}`);
+    fs.writeFileSync(`${out}/${file}`, JSON.stringify(await r.json()));
+  };
+  (async () => {
+    await get("/brand", "brand.json");
+    await get("/ui/mzizi-tokens-globals", "mzizi-tokens-globals.json");
+  })().catch((e) => { console.error(`site-assets: ${e.message}`); process.exit(1); });
+' "$api" "$out/api"; then
+  keep=(src/pages/tokens.astro src/pages/components.astro src/pages/index.astro)
+else
+  rm -rf "$out/api"
+  echo "site-assets: $api did not answer; building without the API pages" >&2
+fi
+
+unbuild() {
+  mkdir -p src/unbuilt
+  find src/pages -name '*.astro' \
+    ! -path 'src/pages/404.astro' ! -path 'src/pages/legal/*' -print0 |
+    while IFS= read -r -d '' page; do
+      for k in "$@"; do [ "$page" = "$k" ] && continue 2; done
+      mkdir -p "src/unbuilt/$(dirname "${page#src/pages/}")"
+      mv "$page" "src/unbuilt/${page#src/pages/}"
+    done
+}
 
 pnpm install --frozen-lockfile --ignore-scripts >/dev/null
-pnpm exec astro build >/dev/null
+unbuild "${keep[@]}"
+if [ "${#keep[@]}" -gt 0 ] && ! pnpm exec astro build >/dev/null; then
+  # The API answered but a page would not build: keep the stylesheet and the chrome check.
+  echo "site-assets: the API pages would not build; building without them" >&2
+  for k in "${keep[@]}"; do
+    mkdir -p "src/unbuilt/$(dirname "${k#src/pages/}")"
+    mv "$k" "src/unbuilt/${k#src/pages/}"
+  done
+  keep=()
+  rm -rf "$out/api" dist
+fi
+[ -d dist ] || pnpm exec astro build >/dev/null
 
 css="$(find dist/_astro -name 'Site.*.css' | head -n 1)"
 [ -n "$css" ] || { echo "site-assets: the Astro build wrote no Site.*.css" >&2; exit 1; }
@@ -45,4 +94,8 @@ cp "$css" "$out/site.css"
 cp dist/404.html "$out/reference/404.html"
 cp dist/legal/privacy.html "$out/reference/privacy.html"
 cp dist/legal/terms.html "$out/reference/terms.html"
-echo "site-assets: $(wc -c <"$out/site.css") bytes of site.css, 3 reference pages"
+for k in "${keep[@]}"; do
+  name="$(basename "$k" .astro)"
+  cp "dist/$name.html" "$out/reference/$name.html"
+done
+echo "site-assets: $(wc -c <"$out/site.css") bytes of site.css, $((3 + ${#keep[@]})) reference pages"
