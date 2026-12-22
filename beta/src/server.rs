@@ -27,7 +27,7 @@ pub struct Served {
 }
 
 const CSP: &str = "default-src 'none'; style-src 'self' https://fonts.googleapis.com; \
-font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'self'; \
+font-src https://fonts.gstatic.com; img-src 'self' https://mzizi.dev; base-uri 'none'; form-action 'self'; \
 frame-ancestors 'none'";
 
 fn respond(status: StatusCode, asset: &Asset, head: bool) -> Response {

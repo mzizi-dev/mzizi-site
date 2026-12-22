@@ -11,6 +11,7 @@ use std::fmt::Write as _;
 
 use crate::checks::{self, Check, MINERALS, Outcome};
 use crate::chrome;
+use crate::components_page;
 use crate::css;
 use crate::icons;
 use crate::tokens;
@@ -243,6 +244,8 @@ struct Site {
     /// `/v1/brand`, the registry's sizes by screen and when they were read, where the build
     /// read them: the data mzizi.dev's `/tokens` draws from.
     brand: Option<(serde_json::Value, Vec<tokens::SizeLayer>, String)>,
+    /// mzizi.dev's `/components` body, lede and description, drawn from the same answers.
+    mzizi_components: Option<(String, String, String)>,
     css_loaded: String,
     tokens: &'static str,
     theme: &'static str,
@@ -411,6 +414,23 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
     }
 
     fn components(&self) -> Page {
+        if let Some((body, lede, description)) = &self.mzizi_components {
+            return Page {
+                path: "/components",
+                title: "Components".to_owned(),
+                eyebrow: "Components",
+                description: Box::leak(description.clone().into_boxed_str()),
+                lede: Box::leak(lede.clone().into_boxed_str()),
+                body: body.clone(),
+            };
+        }
+        self.rust_components()
+    }
+
+    /// The Mzizi Roots components rendered in Rust in their states: the beta's own page, at
+    /// `/components` where the build could not read mzizi.dev's API, and on `/identity` where
+    /// it could.
+    fn rust_components(&self) -> Page {
         let mut body = self.build_line();
 
         // Button: the Mzizi look exists (mzizi-theme.css + floor.css).
@@ -757,6 +777,14 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
                 wrap("div", &[("data-slot", "beta-icons")], &glyphs.concat())
             ),
         ));
+        if self.mzizi_components.is_some() {
+            // `/components` is mzizi.dev's page on this build; the Rust specimens move here.
+            body.push_str(&section(
+                "rust-components",
+                "Components in Rust",
+                &self.rust_components().body,
+            ));
+        }
         if self.brand.is_some() {
             // `/tokens` is mzizi.dev's page on this build; the registry's raw values move here.
             body.push_str(&section(
@@ -1169,8 +1197,18 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
         let layers = tokens::size_layers(&css)?;
         Some((brand, layers, assets.api_read_at.clone()))
     });
+    let mzizi_components = (|| {
+        components_page::body(
+            &assets.api("ui")?,
+            &assets.api("architecture")?,
+            &assets.api("rust")?,
+            &assets.api("previews").unwrap_or_default(),
+            &assets.api_read_at,
+        )
+    })();
     let site = Site {
         brand,
+        mzizi_components,
         build,
         css_loaded: SHEETS.iter().map(|(_, css)| *css).collect(),
         tokens: registry::TOKENS,
@@ -1350,6 +1388,14 @@ fn body_alignment(page: &Page, ours: &str, assets: &SiteAssets) -> Vec<Check> {
     ] {
         let norm = |html: &str| {
             chrome::alignment::region(html, open, close).map(|r| {
+                // mzizi.dev's filter box shows only once its script runs; the beta runs none.
+                let r = &match (
+                    r.find("<div class=\"finder\""),
+                    r.find("<ul class=\"jump\""),
+                ) {
+                    (Some(a), Some(b)) if a < b => format!("{}{}", &r[..a], &r[b..]),
+                    _ => r.to_owned(),
+                };
                 if body {
                     chrome::alignment::normalise_body(r)
                 } else {

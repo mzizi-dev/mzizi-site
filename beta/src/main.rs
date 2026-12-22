@@ -16,6 +16,7 @@
 
 mod checks;
 mod chrome;
+mod components_page;
 mod css;
 mod icons;
 mod server;
@@ -163,7 +164,7 @@ fn export(dir: &str) -> ExitCode {
         result = result.and(write(path, body));
     }
     // The same headers the server sends, for a static host that reads `_headers`.
-    let headers = "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n";
+    let headers = "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://mzizi.dev; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n";
     result = result
         .and(write("/_headers", headers.as_bytes()))
         .and(write("/404.html", &site.not_found.body))

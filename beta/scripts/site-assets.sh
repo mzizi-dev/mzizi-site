@@ -52,13 +52,48 @@ if node -e '
     if (!r.ok) throw new Error(`${path} answered ${r.status}`);
     fs.writeFileSync(`${out}/${file}`, JSON.stringify(await r.json()));
   };
+  const json = async (url, headers = {}) => {
+    const r = await fetch(url, { headers: { accept: "application/json", ...headers } });
+    return { status: r.status, ok: r.ok, body: r.ok ? await r.json() : await r.text() };
+  };
   (async () => {
     await get("/brand", "brand.json");
     await get("/ui/mzizi-tokens-globals", "mzizi-tokens-globals.json");
+    await get("/ui", "ui.json");
+    await get("/architecture", "architecture.json");
+    // Which components have a Rust implementation, and the crate each names: what
+    // mzizi.dev reads from /rs/<name> for every component.
+    const { items } = JSON.parse(fs.readFileSync(`${out}/ui.json`, "utf8"));
+    const rust = {};
+    for (let i = 0; i < items.length; i += 16) {
+      await Promise.all(items.slice(i, i + 16).map(async ({ name }) => {
+        const r = await json(`${api}/v1/rs/${encodeURIComponent(name)}`);
+        if (r.ok) rust[name] = { crate: r.body.crate };
+        else if (r.status === 404 && String(r.body).includes("has no Rust implementation")) rust[name] = null;
+        else throw new Error(`/rs/${name} answered ${r.status}`);
+      }));
+    }
+    // The state of each crate on crates.io, as mzizi.dev asks it.
+    const names = new Set(["mzizi-roots", "mzizi-roots-server"]);
+    for (const r of Object.values(rust)) if (r) names.add(r.crate.name);
+    const crates = {};
+    for (const name of names) {
+      try {
+        const r = await json(`https://crates.io/api/v1/crates/${encodeURIComponent(name)}`, {
+          "user-agent": "mzizi-site build (https://github.com/mzizi-dev/mzizi-site)",
+        });
+        const v = r.ok && r.body.crate && r.body.crate.max_version;
+        crates[name] = r.status === 404 ? { state: "absent" } : v ? { state: "published", version: v } : { state: "unknown" };
+      } catch {
+        crates[name] = { state: "unknown" };
+      }
+    }
+    fs.writeFileSync(`${out}/rust.json`, JSON.stringify({ rust, crates }));
   })().catch((e) => { console.error(`site-assets: ${e.message}`); process.exit(1); });
 ' "$api" "$out/api"; then
   keep=(src/pages/tokens.astro src/pages/components.astro src/pages/index.astro)
   date -u +%Y-%m-%dT%H:%MZ >"$out/api/read-at.txt"
+  cp src/data/component-previews.json "$out/api/previews.json" 2>/dev/null || echo '{}' >"$out/api/previews.json"
 else
   rm -rf "$out/api"
   echo "site-assets: $api did not answer; building without the API pages" >&2
