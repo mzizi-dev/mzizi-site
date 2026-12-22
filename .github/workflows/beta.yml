@@ -75,6 +75,10 @@ jobs:
           line="$(curl -fsS 'http://127.0.0.1:8080/?step=sm%3A-4' | grep -o 'error \[MZ0603\]' | head -1 || true)"
           echo "/?step=sm:-4: ${line:-no contract error}"
           [ -n "$line" ] || fail=1
+          # And its tab set: asking for the second tab shows that panel.
+          line="$(curl -fsS 'http://127.0.0.1:8080/?tab=isnt' | grep -o 'aria-labelledby="language-tabs-trigger-isnt" tabindex="0" data-slot="tabs-content" data-state="active"' || true)"
+          echo "/?tab=isnt: ${line:+panel shown}"
+          [ -n "$line" ] || fail=1
           docker exec beta /usr/local/bin/mzizi-beta healthcheck || fail=1
           docker logs beta
           exit "$fail"

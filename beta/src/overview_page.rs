@@ -214,9 +214,24 @@ pub fn bench_heights(query: &str) -> [i32; 5] {
     h
 }
 
-/// The overview as the server sends it: the bench with its step buttons, drawn for `h`.
+/// The tab a request asks for: the last `tab=` in the query (a pressed tab comes after the
+/// form's own field), as given; the page shows its first tab when it is not one of them.
 #[must_use]
-pub fn with_bench(page: &str, h: &[i32; 5]) -> String {
+pub fn requested_tab(query: &str) -> String {
+    query
+        .rsplit('&')
+        .find_map(|pair| pair.strip_prefix("tab="))
+        .unwrap_or("")
+        .to_owned()
+}
+
+/// The overview as the server sends it: the bench with its step buttons, drawn for `h`, and the
+/// tab set showing `tab`. One form carries both, so a step keeps the tab and a tab keeps the
+/// heights.
+#[must_use]
+pub fn with_bench(page: &str, h: &[i32; 5], tab: &str) -> String {
+    let page = with_tabs(page, tab);
+    let tab = selected_tab(&page);
     let mut form =
         String::from("<form id=\"bench-form\" method=\"get\" action=\"/#bench\" hidden>");
     for (k, v) in SIZES.iter().zip(h) {
@@ -224,8 +239,13 @@ pub fn with_bench(page: &str, h: &[i32; 5]) -> String {
             "<input type=\"hidden\" name=\"{k}\" value=\"{v}\">"
         ));
     }
+    if !tab.is_empty() {
+        form.push_str(&format!(
+            "<input type=\"hidden\" name=\"tab\" value=\"{tab}\">"
+        ));
+    }
     form.push_str("</form>");
-    let page = between(page, BENCH_FORM, BENCH_FORM_END, &form);
+    let page = between(&page, BENCH_FORM, BENCH_FORM_END, &form);
     let page = between(&page, BENCH_SRC, BENCH_SRC_END, &bench_src(h, true));
     let page = between(&page, BENCH_TERM, BENCH_TERM_END, &bench_term(h));
     page.replacen(
@@ -233,6 +253,92 @@ pub fn with_bench(page: &str, h: &[i32; 5]) -> String {
         "<button class=\"bench-reset\" id=\"bench-reset\" type=\"submit\" form=\"bench-form\" name=\"step\" value=\"reset\"",
         1,
     )
+}
+
+const TRIGGER: &str = "<button type=\"button\" role=\"tab\" id=\"";
+const PANEL: &str = "<div role=\"tabpanel\" id=\"";
+
+/// The tab set with `tab` showing: each tab becomes a button that sends the overview's form,
+/// and the panels' `hidden` follows. A tab the page does not have shows the first.
+fn with_tabs(page: &str, tab: &str) -> String {
+    let values: Vec<&str> = page
+        .match_indices(TRIGGER)
+        .filter_map(|(i, _)| {
+            let rest = &page[i + TRIGGER.len()..];
+            let id = &rest[..rest.find('"')?];
+            Some(&id[id.find("-tabs-trigger-")? + "-tabs-trigger-".len()..])
+        })
+        .collect();
+    let Some(first) = values.first() else {
+        return page.to_owned();
+    };
+    let tab = if values.contains(&tab) { tab } else { first };
+    let (yes, no) = (("true", "0", "active"), ("false", "-1", "inactive"));
+    let mut out = String::with_capacity(page.len() + 512);
+    let mut rest = page;
+    while let Some(start) = [rest.find(TRIGGER), rest.find(PANEL)]
+        .into_iter()
+        .flatten()
+        .min()
+    {
+        let Some(len) = rest[start..].find('>') else {
+            break;
+        };
+        out.push_str(&rest[..start]);
+        let tag = &rest[start..=start + len];
+        let on = tag.contains(&format!("-tabs-trigger-{tab}\""))
+            || tag.contains(&format!("-tabs-content-{tab}\""));
+        let (now, was) = if on { (yes, no) } else { (no, yes) };
+        let tag = tag.replace(
+            &format!("data-state=\"{}\"", was.2),
+            &format!("data-state=\"{}\"", now.2),
+        );
+        if let Some(id) = tag.strip_prefix(TRIGGER) {
+            let id = &id[..id.find('"').unwrap_or(0)];
+            let value = id.rsplit("-tabs-trigger-").next().unwrap_or("");
+            out.push_str(
+                &tag.replacen(
+                    "type=\"button\"",
+                    &format!(
+                        "type=\"submit\" form=\"bench-form\" formaction=\"/#language\" name=\"tab\" value=\"{value}\""
+                    ),
+                    1,
+                )
+                .replace(
+                    &format!("aria-selected=\"{}\"", was.0),
+                    &format!("aria-selected=\"{}\"", now.0),
+                )
+                .replace(
+                    &format!("tabindex=\"{}\"", was.1),
+                    &format!("tabindex=\"{}\"", now.1),
+                ),
+            );
+        } else {
+            let tag = tag.replace(" hidden=\"\"", "");
+            out.push_str(&if on {
+                tag
+            } else {
+                tag.replacen(PANEL, "<div role=\"tabpanel\" hidden=\"\" id=\"", 1)
+            });
+        }
+        rest = &rest[start + len + 1..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// The value of the tab a drawn page shows, or "" where it has no tab set.
+fn selected_tab(page: &str) -> String {
+    page.match_indices("name=\"tab\" value=\"")
+        .find_map(|(i, m)| {
+            let tag_end = i + page[i..].find('>')?;
+            if !page[i..tag_end].contains("aria-selected=\"true\"") {
+                return None;
+            }
+            let value = &page[i + m.len()..];
+            Some(value[..value.find('"')?].to_owned())
+        })
+        .unwrap_or_default()
 }
 
 /// `html` with what lies between `open` and `close` replaced by `inner`.
@@ -297,10 +403,37 @@ mod tests {
         let page = super::with_bench(
             "<!--bench-form--><!--/bench-form--><!--bench-src-->x<!--/bench-src--><!--bench-term-->y<!--/bench-term-->",
             &h,
+            "",
         );
         assert!(page.contains("value=\"sm:4\""));
         assert!(page.contains("name=\"sm\" value=\"44\""));
         assert!(!page.contains(">x<") && !page.contains(">y<"));
+    }
+
+    #[test]
+    fn a_tab_press_is_answered_by_the_server() {
+        let page = concat!(
+            r#"<!--bench-form--><!--/bench-form-->"#,
+            r#"<button type="button" role="tab" id="language-tabs-trigger-is" aria-selected="true" tabindex="0" data-slot="tabs-trigger" data-state="active">It is</button>"#,
+            r#"<button type="button" role="tab" id="language-tabs-trigger-isnt" aria-selected="false" tabindex="-1" data-slot="tabs-trigger" data-state="inactive">It isn't</button>"#,
+            r#"<div role="tabpanel" id="language-tabs-content-is" data-slot="tabs-content" data-state="active">a</div>"#,
+            r#"<div role="tabpanel" id="language-tabs-content-isnt" hidden="" data-slot="tabs-content" data-state="inactive">b</div>"#,
+        );
+        assert_eq!(super::requested_tab("default=56&tab=is&tab=isnt"), "isnt");
+        let out = super::with_bench(page, &super::INIT, "isnt");
+        assert!(out.contains(r#"<button type="submit" form="bench-form" formaction="/#language" name="tab" value="isnt" role="tab" id="language-tabs-trigger-isnt" aria-selected="true" tabindex="0" data-slot="tabs-trigger" data-state="active">"#), "{out}");
+        assert!(out.contains(r#"<div role="tabpanel" hidden="" id="language-tabs-content-is" data-slot="tabs-content" data-state="inactive">"#), "{out}");
+        assert!(out.contains(r#"<div role="tabpanel" id="language-tabs-content-isnt" data-slot="tabs-content" data-state="active">"#), "{out}");
+        assert!(
+            out.contains(r#"<input type="hidden" name="tab" value="isnt">"#),
+            "{out}"
+        );
+        // A tab the page does not have shows the first.
+        let out = super::with_bench(page, &super::INIT, "nope");
+        assert!(
+            out.contains(r#"<input type="hidden" name="tab" value="is">"#),
+            "{out}"
+        );
     }
 
     #[test]

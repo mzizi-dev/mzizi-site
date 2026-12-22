@@ -150,7 +150,9 @@ node -e '
   const seen = new Set();
   let css = "";
   for (const page of pages) {
-    const html = fs.readFileSync(page, "utf8");
+    // Not the style inside <noscript>: it is for a browser with scripts off, and the beta
+    // draws the tab sets itself (beta.css shows every panel where the server has not).
+    const html = fs.readFileSync(page, "utf8").replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
     for (const m of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
       const block = m[1].trim();
       if (block && !seen.has(block)) { seen.add(block); css += block + "\n"; }

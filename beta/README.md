@@ -24,7 +24,11 @@ search is answered by the server.
   and `/healthz`. Pages live at mzizi.dev's paths, such as `/components`; a
   page mzizi.dev has and the beta does not draw yet links to mzizi.dev. The
   components page's filter box is a form the server answers
-  (`/components?q=&type=`); static exports leave it out.
+  (`/components?q=&type=`); static exports leave it out. On the overview, the
+  contract bench's step buttons and its tab set do the same (`/?sm=48&step=sm:-4`,
+  `/?tab=isnt`), with the bench's messages as `mz contract` gives them; static
+  exports show the bench's first paint and every tab panel, as mzizi.dev does
+  with scripts off.
 - **mzizi.dev's pages:** `/` (the overview), `/components` and `/tokens` are
   mzizi.dev's own, drawn in Rust from the API answers the build read, and each
   body is held against mzizi.dev's render. The overview's fixed prose is kept
