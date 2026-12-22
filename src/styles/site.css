@@ -48,6 +48,12 @@
   /* The page margin steps up the registry's scale, 17, 28, 35, 42 (owner, 2026-12-22), at the
    * widths its containers use. The media queries under this block set the last three. */
   --page-margin: var(--space-page-x);
+  /* The frame, the longest line of text and the gap between two columns: the
+   * registry's wide container (1281px), reading measure (833px) and widest page
+   * margin (42px), written out until `@bundu/ui` carries the first two. */
+  --page-wide: 80.0625rem;
+  --page-measure: 52.0625rem;
+  --page-gutter: var(--space-page-x-xl, calc(var(--spacing) * 10.5));
 
   /* Type: the package's scale (theme.css, read from its preset). */
   --text-body-small: var(--text-body-sm);
@@ -326,8 +332,10 @@
     background: var(--color-copper);
   }
 
+  /* Running text stops at the reading measure. Beside a section heading the
+ * column is narrower than that, so it fills its column. */
   .prose {
-    max-width: 68ch;
+    max-width: var(--page-measure);
   }
 
   code,
@@ -782,19 +790,75 @@
     font-size: var(--text-body-small);
   }
 
-  /* One column width for an inner page's header band and its body, so the
- * breadcrumb, the title and the prose share a left edge. */
+  /* One frame for every page's header band, body and footer, so they share a
+ * left edge and the content uses the width of the screen (owner, 2026-12-22:
+ * "Why is content still half only"). It is the registry's wide container. */
   .frame {
-    max-width: 48rem;
+    max-width: var(--page-wide);
     margin-inline: auto;
-    /* A narrow column stops at 35px, as the registry's narrow and prose containers do. */
-    padding-inline: min(var(--page-margin), calc(var(--spacing) * 8.75));
+    padding-inline: var(--page-margin);
   }
 
-  body.wide .frame,
-  body.wide .footer-inner {
-    max-width: 78rem;
-    padding-inline: var(--page-margin);
+  /* A section of a page: its heading, and what it says. On a phone and a
+ * tablet they stack. From 64rem the heading takes the narrow column and stays
+ * in view while the wide one, 2.5 times its width, scrolls past. */
+  .split {
+    margin-block-start: var(--space-3xl);
+  }
+
+  .split:first-child {
+    margin-block-start: 0;
+  }
+
+  .split > h2,
+  .split-head > h2 {
+    margin-block: 0 var(--space-md);
+  }
+
+  .split-body {
+    min-inline-size: 0;
+  }
+
+  .split-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .split-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      column-gap: var(--page-gutter);
+      align-items: start;
+    }
+
+    .split > :first-child {
+      position: sticky;
+      inset-block-start: 6.125rem;
+    }
+
+    /* Text with nothing beside it: an opening paragraph and a notice run in
+ * two columns, so neither leaves half the page empty nor runs its full width. */
+    .page-body > p:not([class]),
+    .page-body > .prose,
+    .page-body > .status,
+    .floor > .prose,
+    .floor > .status,
+    .spacing > .status,
+    #status .status {
+      max-width: none;
+      columns: 2;
+      column-gap: var(--page-gutter);
+    }
+
+    .status > h2,
+    .status > details,
+    .status > .status-lead {
+      column-span: all;
+    }
   }
 
   .page-body {
@@ -814,10 +878,9 @@
   }
 
   .footer-inner {
-    max-width: 48rem;
+    max-width: var(--page-wide);
     margin-inline: auto;
-    padding: var(--space-2xl)
-      min(var(--page-margin), calc(var(--spacing) * 8.75));
+    padding: var(--space-2xl) var(--page-margin);
   }
 
   /* The canonical nav lives here, not in the header — a sectioned grid rather
@@ -1080,7 +1143,6 @@
   /* Landing page: the short claim is always visible, the long account is a
  * disclosure. Prose lives in the docs; the front door shows the verdict. */
   .status-lead {
-    max-width: 62ch;
     font-size: var(--text-h5);
   }
 
@@ -1125,7 +1187,7 @@
   }
 
   .lede {
-    max-width: 62ch;
+    max-width: var(--page-measure);
     margin-block: var(--space-md) 0;
     font-size: var(--text-h5);
     color: var(--muted-foreground);
@@ -1292,7 +1354,7 @@
     color: var(--muted-foreground);
     font-size: var(--text-body-small);
     margin-block-end: var(--space-lg);
-    max-width: 70ch;
+    max-width: var(--page-measure);
   }
 
   .node-covenant em {
@@ -1407,6 +1469,26 @@
     max-width: 42rem;
     height: auto;
     margin-inline: auto;
+  }
+
+  /* The drawing's note stands beside it, in the headings' column. */
+  @media (min-width: 64rem) {
+    .helix-figure {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      column-gap: var(--page-gutter);
+      align-items: center;
+    }
+
+    .helix-figure .helix {
+      grid-area: 1 / 2;
+    }
+
+    .helix-figure figcaption {
+      grid-area: 1 / 1;
+      margin: 0;
+      text-align: start;
+    }
   }
 
   .helix-figure figcaption {
@@ -1539,7 +1621,6 @@
     font-size: var(--text-body-small);
     line-height: var(--leading-body-small);
     color: var(--muted-foreground);
-    max-width: 78ch;
     margin-block: var(--space-xs) 0;
   }
 
@@ -1552,7 +1633,6 @@
     padding-inline-start: var(--space-base);
     font-size: var(--text-body-small);
     color: var(--muted-foreground);
-    max-width: 78ch;
   }
 
   .helix-entry .rules li {
@@ -2536,10 +2616,6 @@
     margin-block-start: var(--space-xl);
   }
 
-  .roots-install {
-    max-width: 68ch;
-  }
-
   /* The bench as the hero's media: it keeps its own card surface, and holds
  * the page width on a phone by scrolling its source inside itself. */
   [data-slot="hero-media"] .bench {
@@ -2669,4 +2745,28 @@
 p.text-body.text-muted-foreground,
 p.lede {
   color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));
+}
+
+/* Unlayered on purpose: the package's `SectionHeader` caps itself with a
+ * `max-w-*` utility, which beats every layer. On a wide screen the title takes
+ * the left half and its description the right, as bundu.org's page heads do. */
+@media (min-width: 64rem) {
+  [data-slot="section-header"] {
+    max-width: none;
+  }
+
+  [data-slot="section-header"]:has(> :is(h1, h2) + p) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--page-gutter);
+    align-items: end;
+  }
+
+  [data-slot="section-header"]:has(> :is(h1, h2) + p) > .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  [data-slot="section-header"] > :is(h1, h2) + p {
+    margin-block-start: 0;
+  }
 }

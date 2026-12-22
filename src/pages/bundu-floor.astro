@@ -352,7 +352,6 @@ const sources = [
   eyebrow="Mzizi design system · accessibility floor"
   description="The minimums no Mzizi screen can go under, set beside WCAG 2.2, Apple's Human Interface Guidelines, Google's Material 3 and Anthropic's brand guidelines."
   lede="The minimums no Mzizi screen can go under, set beside WCAG 2.2, Apple's Human Interface Guidelines, Google's Material 3 and Anthropic's brand guidelines."
-  wide
 >
   <div class="floor">
     <p class="prose">
@@ -383,275 +382,305 @@ const sources = [
       </span>
     </aside>
 
-    <section id="numbers" class="block">
-      <p class="eyebrow">01 · The numbers</p>
-      <h2>Floor against floor</h2>
-      <p class="prose">
-        Green means the system enforces the value. Amber means it recommends it.
-        A dash means the system does not set that value.
-      </p>
-      <div class="scroller table-wrap">
-        <table class="floor-table">
-          <thead>
-            <tr>
-              <th scope="col">Requirement</th>
-              <th scope="col" class="mz">
-                Mzizi · Bundu floor
-              </th>
-              <th scope="col">WCAG 2.2</th>
-              <th scope="col">Apple HIG</th>
-              <th scope="col">Material 3</th>
-              <th scope="col">Anthropic brand</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
+    <section id="numbers" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">01 · The numbers</p>
+        <h2>Floor against floor</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          Green means the system enforces the value. Amber means it recommends
+          it. A dash means the system does not set that value.
+        </p>
+        <div class="scroller table-wrap">
+          <table class="floor-table">
+            <thead>
               <tr>
-                <th scope="row">{row.name}</th>
-                {[row.mz, row.wcag, row.apple, row.m3, row.anth].map(
-                  (cell, i) => (
-                    <td class={i === 0 ? "mz" : undefined}>
-                      <span class="v">{cell.v}</span>
-                      {cell.n && <span class="n">{cell.n}</span>}
-                      <span class={`chip ${cell.s ?? "plain"}`}>{cell.l}</span>
-                    </td>
-                  ),
-                )}
+                <th scope="col">Requirement</th>
+                <th scope="col" class="mz">
+                  Mzizi · Bundu floor
+                </th>
+                <th scope="col">WCAG 2.2</th>
+                <th scope="col">Apple HIG</th>
+                <th scope="col">Material 3</th>
+                <th scope="col">Anthropic brand</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.name}</th>
+                  {[row.mz, row.wcag, row.apple, row.m3, row.anth].map(
+                    (cell, i) => (
+                      <td class={i === 0 ? "mz" : undefined}>
+                        <span class="v">{cell.v}</span>
+                        {cell.n && <span class="n">{cell.n}</span>}
+                        <span class={`chip ${cell.s ?? "plain"}`}>
+                          {cell.l}
+                        </span>
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section id="scale" class="block">
-      <p class="eyebrow">02 · To scale</p>
-      <h2>What a fingertip gets</h2>
-      <p class="prose">
-        Drawn at 1 CSS pixel per pixel. Mzizi's touch floor is 1 px above WCAG
-        AAA and Apple's 44, and Material asks for 3 px more than Mzizi. The
-        dashed box is the old 49 px floor.
-      </p>
-      <div
-        class="scale"
-        role="img"
-        aria-label="Target sizes drawn to scale: 24, 44, 45, 48 and 49 pixels square."
-      >
-        <div class="targets">
-          {targets.map((t) => (
-            <div class="t">
-              <div
-                class={`box ${t.mz ? "mz" : ""} ${t.old ? "old" : ""}`}
-                style={`width:${t.px}px;height:${t.px}px`}
-              />
-              <span class="lbl">{t.label}</span>
-              <span class="src">{t.name}</span>
+    <section id="scale" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">02 · To scale</p>
+        <h2>What a fingertip gets</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          Drawn at 1 CSS pixel per pixel. Mzizi's touch floor is 1 px above WCAG
+          AAA and Apple's 44, and Material asks for 3 px more than Mzizi. The
+          dashed box is the old 49 px floor.
+        </p>
+        <div
+          class="scale"
+          role="img"
+          aria-label="Target sizes drawn to scale: 24, 44, 45, 48 and 49 pixels square."
+        >
+          <div class="targets">
+            {targets.map((t) => (
+              <div class="t">
+                <div
+                  class={`box ${t.mz ? "mz" : ""} ${t.old ? "old" : ""}`}
+                  style={`width:${t.px}px;height:${t.px}px`}
+                />
+                <span class="lbl">{t.label}</span>
+                <span class="src">{t.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contrast" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">03 · Contrast</p>
+        <h2>Anthropic's palette against the floor</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          Anthropic's guidelines name colours and typefaces but set no
+          accessibility rules. Each accent was measured against the brand's own
+          Light (#faf9f5) and Dark (#141413) backgrounds with the WCAG 2
+          formula. On Light, no accent reaches 4.5 : 1 for text; only Green
+          (3.49 : 1) clears the 3 : 1 floor for shapes. On Dark, Orange, Blue
+          and Green pass non-body text at 4.5 : 1 but not the 7 : 1 body floor.
+          Mid Gray, at 8.29 : 1 on Dark, clears it.
+        </p>
+        <div class="swatches">
+          {accents.map((a) => (
+            <div class="sw">
+              <div class="pair" aria-hidden="true">
+                <div style={`background:${LIGHT}`}>
+                  <span class="fill" style={`background:${a.hex}`}></span>
+                </div>
+                <div style={`background:${DARK}`}>
+                  <span class="fill" style={`background:${a.hex}`}></span>
+                </div>
+              </div>
+              <div class="meta">
+                <div class="row">
+                  <span>{a.name}</span>
+                  <span class="mono">{a.hex}</span>
+                </div>
+                <div class="row">
+                  <span>on Light</span>
+                  <span class="mono">{a.onLight} : 1</span>
+                </div>
+                <div class="row">
+                  <span>on Dark</span>
+                  <span class="mono">{a.onDark} : 1</span>
+                </div>
+              </div>
             </div>
+          ))}
+          <div class="sw">
+            <div class="pair">
+              <div style={`background:${LIGHT};color:${DARK}`}>Text</div>
+              <div style={`background:${DARK};color:${LIGHT}`}>Text</div>
+            </div>
+            <div class="meta">
+              <div class="row">
+                <span>Dark on Light</span>
+                <span class="mono">17.50 : 1</span>
+              </div>
+              <div class="row muted">
+                <span>Bundu body passes 7 : 1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="prose">
+          That fits how Anthropic uses the palette: the accents are for shapes
+          and highlights, and running text stays in Dark on Light. Mzizi's floor
+          makes the same split explicit and testable.
+        </p>
+      </div>
+    </section>
+
+    <section id="principles" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">04 · Principles</p>
+        <h2>What each system believes</h2>
+      </div>
+      <div class="split-body">
+        <div class="systems">
+          {systems.map((s) => (
+            <article class={`card ${s.mz ? "mz" : ""}`}>
+              <p class="who">{s.who}</p>
+              <h3>{s.title}</h3>
+              <ul>
+                {s.body.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section id="contrast" class="block">
-      <p class="eyebrow">03 · Contrast</p>
-      <h2>Anthropic's palette against the floor</h2>
-      <p class="prose">
-        Anthropic's guidelines name colours and typefaces but set no
-        accessibility rules. Each accent was measured against the brand's own
-        Light (#faf9f5) and Dark (#141413) backgrounds with the WCAG 2 formula.
-        On Light, no accent reaches 4.5 : 1 for text; only Green (3.49 : 1)
-        clears the 3 : 1 floor for shapes. On Dark, Orange, Blue and Green pass
-        non-body text at 4.5 : 1 but not the 7 : 1 body floor. Mid Gray, at 8.29
-        : 1 on Dark, clears it.
-      </p>
-      <div class="swatches">
-        {accents.map((a) => (
-          <div class="sw">
-            <div class="pair" aria-hidden="true">
-              <div style={`background:${LIGHT}`}>
-                <span class="fill" style={`background:${a.hex}`}></span>
-              </div>
-              <div style={`background:${DARK}`}>
-                <span class="fill" style={`background:${a.hex}`}></span>
-              </div>
-            </div>
-            <div class="meta">
-              <div class="row">
-                <span>{a.name}</span>
-                <span class="mono">{a.hex}</span>
-              </div>
-              <div class="row">
-                <span>on Light</span>
-                <span class="mono">{a.onLight} : 1</span>
-              </div>
-              <div class="row">
-                <span>on Dark</span>
-                <span class="mono">{a.onDark} : 1</span>
-              </div>
-            </div>
-          </div>
-        ))}
-        <div class="sw">
-          <div class="pair">
-            <div style={`background:${LIGHT};color:${DARK}`}>Text</div>
-            <div style={`background:${DARK};color:${LIGHT}`}>Text</div>
-          </div>
-          <div class="meta">
-            <div class="row">
-              <span>Dark on Light</span>
-              <span class="mono">17.50 : 1</span>
-            </div>
-            <div class="row muted">
-              <span>Bundu body passes 7 : 1</span>
-            </div>
-          </div>
-        </div>
+    <section id="reading" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">05 · Reading the comparison</p>
+        <h2>Where the Bundu floor stands</h2>
       </div>
-      <p class="prose">
-        That fits how Anthropic uses the palette: the accents are for shapes and
-        highlights, and running text stays in Dark on Light. Mzizi's floor makes
-        the same split explicit and testable.
-      </p>
-    </section>
-
-    <section id="principles" class="block">
-      <p class="eyebrow">04 · Principles</p>
-      <h2>What each system believes</h2>
-      <div class="systems">
-        {systems.map((s) => (
-          <article class={`card ${s.mz ? "mz" : ""}`}>
-            <p class="who">{s.who}</p>
-            <h3>{s.title}</h3>
+      <div class="split-body">
+        <div class="verdicts">
+          <article class="card mz">
+            <h3>Ahead of the field</h3>
             <ul>
-              {s.body.map((line) => (
-                <li>{line}</li>
-              ))}
+              <li>
+                7 : 1 body contrast is WCAG AAA. Apple and Material ask for 4.5
+                : 1.
+              </li>
+              <li>
+                Enforced, not advised. A build fails below the floor; elsewhere
+                a review might catch it.
+              </li>
+              <li>
+                Layered spacing floors. Controls, chips, pills, cards,
+                containers and page layout each have a default and a dense
+                minimum. No other system here sets spacing minimums at all.
+              </li>
+              <li>
+                1.5 leading by default. WCAG only requires that content survive
+                it.
+              </li>
             </ul>
           </article>
-        ))}
+          <article class="card">
+            <h3>Now in line</h3>
+            <ul>
+              <li>
+                45 px touch and 24 px desktop meet WCAG 2.5.5 and 2.5.8 and
+                Apple's 44 pt. 45 is 1 px above 44, the smallest Mzizi number
+                that still clears it.
+              </li>
+              <li>
+                Material's 48 dp stays 3 px larger. An Android-only product can
+                still choose 48.
+              </li>
+              <li>
+                The old 49 px was above every standard and cost 5 px of every
+                row on small phones.
+              </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Worth watching</h3>
+            <ul>
+              <li>
+                Text scaling. Apple's Dynamic Type and Android font scaling grow
+                text with the user's setting. Mzizi's px floors must use rem or
+                respect the OS text scale.
+              </li>
+              <li>
+                A 3, 7 and prime rhythm. Material and most tools count in 4 and
+                8. Each Mzizi value is the nearest number at or above theirs: 9
+                for 8, 17 for 16, 21 for 16 on cards, 28 for 24. Designers
+                coming from Figma kits will notice.
+              </li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="reading" class="block">
-      <p class="eyebrow">05 · Reading the comparison</p>
-      <h2>Where the Bundu floor stands</h2>
-      <div class="verdicts">
-        <article class="card mz">
-          <h3>Ahead of the field</h3>
-          <ul>
-            <li>
-              7 : 1 body contrast is WCAG AAA. Apple and Material ask for 4.5 :
-              1.
-            </li>
-            <li>
-              Enforced, not advised. A build fails below the floor; elsewhere a
-              review might catch it.
-            </li>
-            <li>
-              Layered spacing floors. Controls, chips, pills, cards, containers
-              and page layout each have a default and a dense minimum. No other
-              system here sets spacing minimums at all.
-            </li>
-            <li>
-              1.5 leading by default. WCAG only requires that content survive
-              it.
-            </li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Now in line</h3>
-          <ul>
-            <li>
-              45 px touch and 24 px desktop meet WCAG 2.5.5 and 2.5.8 and
-              Apple's 44 pt. 45 is 1 px above 44, the smallest Mzizi number that
-              still clears it.
-            </li>
-            <li>
-              Material's 48 dp stays 3 px larger. An Android-only product can
-              still choose 48.
-            </li>
-            <li>
-              The old 49 px was above every standard and cost 5 px of every row
-              on small phones.
-            </li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Worth watching</h3>
-          <ul>
-            <li>
-              Text scaling. Apple's Dynamic Type and Android font scaling grow
-              text with the user's setting. Mzizi's px floors must use rem or
-              respect the OS text scale.
-            </li>
-            <li>
-              A 3, 7 and prime rhythm. Material and most tools count in 4 and 8.
-              Each Mzizi value is the nearest number at or above theirs: 9 for
-              8, 17 for 16, 21 for 16 on cards, 28 for 24. Designers coming from
-              Figma kits will notice.
-            </li>
-          </ul>
-        </article>
+    <section id="people" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">06 · How to talk about it</p>
+        <h2>Who the floor serves</h2>
       </div>
-    </section>
-
-    <section id="people" class="block">
-      <p class="eyebrow">06 · How to talk about it</p>
-      <h2>Who the floor serves</h2>
-      <p class="prose">
-        A specification sheet won't sell the floor. Describe the people it
-        protects, and lead with what it guarantees them, not with the WCAG
-        criteria.
-      </p>
-      <ul class="people">
-        <li>
-          A market trader in Mbare at midday reads prices on a cracked phone in
-          full sun. 7 : 1 contrast and 17 px text are what make that possible:
-          the outdoor-readability constraint.
-        </li>
-        <li>
-          A family sharing one phone, from a grandmother with less-steady hands
-          to a child, can hit every button. The 45 px target and the 9 px gap
-          between controls are why.
-        </li>
-        <li>
-          A developer in Bulawayo or Nairobi doesn't need to know the WCAG
-          numbers to ship to them, because Mzizi won't let the build go under.
-        </li>
-      </ul>
-      <blockquote>
-        Every screen built on Mzizi is readable in the sun and usable with one
-        thumb, because the system won't let it be anything less.
-      </blockquote>
-    </section>
-
-    <section id="sources" class="block">
-      <p class="eyebrow">Sources</p>
-      <h2>Where the numbers come from</h2>
-      <ul class="sources">
-        <li>
-          Mzizi: the floors the registry serves, and the owner's ruling of 19
-          November 2026.
-        </li>
-        {sources.map((s) => (
+      <div class="split-body">
+        <p class="prose">
+          A specification sheet won't sell the floor. Describe the people it
+          protects, and lead with what it guarantees them, not with the WCAG
+          criteria.
+        </p>
+        <ul class="people">
           <li>
-            <a href={s.href}>{s.label}</a>
-            {s.note && <> · {s.note}</>}
+            A market trader in Mbare at midday reads prices on a cracked phone
+            in full sun. 7 : 1 contrast and 17 px text are what make that
+            possible: the outdoor-readability constraint.
           </li>
-        ))}
-        <li>
-          Contrast ratios: computed with the WCAG 2 relative-luminance formula
-          against the Light and Dark backgrounds of the Anthropic brand.
-        </li>
-        <li>
-          Modern web guidance on form-factor adaptation: 24 px by default, and
-          44 px under <code>pointer: coarse</code>.
-        </li>
-      </ul>
-      <p class="prose muted">
-        The spacing values that follow from this floor are on{" "}
-        <a href="/spacing">/spacing</a>.
-      </p>
+          <li>
+            A family sharing one phone, from a grandmother with less-steady
+            hands to a child, can hit every button. The 45 px target and the 9
+            px gap between controls are why.
+          </li>
+          <li>
+            A developer in Bulawayo or Nairobi doesn't need to know the WCAG
+            numbers to ship to them, because Mzizi won't let the build go under.
+          </li>
+        </ul>
+        <blockquote>
+          Every screen built on Mzizi is readable in the sun and usable with one
+          thumb, because the system won't let it be anything less.
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="sources" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">Sources</p>
+        <h2>Where the numbers come from</h2>
+      </div>
+      <div class="split-body">
+        <ul class="sources">
+          <li>
+            Mzizi: the floors the registry serves, and the owner's ruling of 19
+            November 2026.
+          </li>
+          {sources.map((s) => (
+            <li>
+              <a href={s.href}>{s.label}</a>
+              {s.note && <> · {s.note}</>}
+            </li>
+          ))}
+          <li>
+            Contrast ratios: computed with the WCAG 2 relative-luminance formula
+            against the Light and Dark backgrounds of the Anthropic brand.
+          </li>
+          <li>
+            Modern web guidance on form-factor adaptation: 24 px by default, and
+            44 px under <code>pointer: coarse</code>.
+          </li>
+        </ul>
+        <p class="prose muted">
+          The spacing values that follow from this floor are on{" "}
+          <a href="/spacing">/spacing</a>.
+        </p>
+      </div>
     </section>
   </div>
 
@@ -664,8 +693,15 @@ const sources = [
 
     .block {
       display: grid;
-      gap: var(--space-md);
+      gap: var(--space-md) var(--page-gutter);
+      margin-block-start: 0;
       scroll-margin-top: var(--space-xl);
+    }
+
+    .block > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
     }
 
     .block h2 {

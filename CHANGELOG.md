@@ -22,6 +22,14 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — pages use the whole width on a desktop (2026-12-22)
+
+No issue: the owner asked (2026-12-22), "Why is content still half only". Text stopped at 68 characters inside a frame of 48 or 78rem, so on a desktop half the page was empty.
+
+- **Changed, every page:** one frame of 1281px, the registry's wide container, for the page head, the body and the footer. The `wide` switch is gone.
+- **Changed, inner pages:** from 1024px each section puts its heading in a narrow column that stays in view, with the text, tables, code and cards beside it in a column 2.5 times as wide. Lines stop at 833px. Opening paragraphs and notices run in two columns, and a page's title has its summary beside it.
+- **Not changed:** phones and tablets, and what the pages say.
+
 ### Changed — the Bundu Order sizes, 42px buttons on a phone and Mzizi's own icons (2026-12-22)
 
 The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and `@bundu/ui` 0.20.0 (was 0.17.0), which carries it.

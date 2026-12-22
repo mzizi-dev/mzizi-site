@@ -530,7 +530,6 @@ const scale: { step: string; px: number; was: number }[] = [
   eyebrow="Mzizi tokens · spacing"
   description="The Mzizi spacing layers: one value for each layer of component, controls, cards, containers and page layout, each value also that layer's floor, and the number rule that chooses them."
   lede="One spacing level for each layer of component: controls, cards, containers and page layout. Each level's value is also its floor. Controls sit tightest, and every layer above them steps up on the seven."
-  wide
 >
   <div class="spacing">
     <aside class="status" aria-labelledby="in-progress">
@@ -543,401 +542,434 @@ const scale: { step: string; px: number; was: number }[] = [
       </span>
     </aside>
 
-    <section id="rule" class="block">
-      <p class="eyebrow">The number rule</p>
-      <h2>Multiples of 3 or 7, or a prime number</h2>
-      <p class="prose">
-        Every Mzizi spacing or size value is a multiple of 3, a multiple of 7,
-        or a prime number. Start from the recommended value (WCAG, Apple HIG or
-        Material 3) and take the nearest Mzizi number at or above it. A little
-        larger is fine; lower never is. This is the Bundu Order, the number rule
-        Mzizi was first built on, so 4, 8, 16, 32 and 40 are never sizes.
-      </p>
-      <div class="rule-grid">
-        <div class="panel">
-          <h3>Layers that step on the seven</h3>
-          <p>
-            Cards, containers and page layout use multiples of 7: 7, 14, 21, 28,
-            35, 42 and 49. The phone page edge is 17, a prime, the one layout
-            value the owner set outside the seven.
-          </p>
-        </div>
-        <div class="panel">
-          <h3>Controls may sit tighter</h3>
-          <p>
-            Controls may use any Mzizi number, so they can sit tighter: 9
-            between neighbours, 12 for a chip, 17 for a button.
-          </p>
-        </div>
-        <div class="panel">
-          <h3>Why 45</h3>
-          <p>
-            44 is 4 × 11, so it is not a Mzizi number. The next one up is 45 = 3
-            × 15, which is the touch floor.
-          </p>
-        </div>
+    <section id="rule" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">The number rule</p>
+        <h2>Multiples of 3 or 7, or a prime number</h2>
       </div>
-    </section>
-
-    <section id="dense" class="block">
-      <p class="eyebrow">Default and dense</p>
-      <h2>White space where it serves, dense where the content needs it</h2>
-      <p class="prose">
-        Each layer has a default value and a dense value. Both are floors: the
-        default is the floor at default density, the dense value is the absolute
-        floor, and nothing goes below dense. A screen that has room uses the
-        default; a screen that is full, a table or a list of many items, can
-        step down to dense.
-      </p>
-      <p class="prose">
-        Dense controls are drawn smaller but keep the full hit area, 45 px on
-        touch and 24 px on desktop, through the hit-area pseudo-element. The
-        dense tokens are named <code>&lt;token&gt;-dense</code>, for example{" "}
-        <code>--space-card-dense</code>. Control gap between targets has no
-        dense step: it stays at 9.
-      </p>
-    </section>
-
-    <section id="calculator" class="block">
-      <p class="eyebrow">Try it</p>
-      <h2>Number calculator</h2>
-      <div class="calc panel">
-        <div class="calc-row">
-          <label for="ref">Recommended value (px)</label>
-          <input
-            id="ref"
-            type="number"
-            min="1"
-            max="10000"
-            step="1"
-            value="44"
-            inputmode="numeric"
-          />
-        </div>
-        <div class="calc-row">
-          <label for="layer">Layer</label>
-          <select id="layer">
-            <option value="controls" selected>
-              Controls: 3, 7 or prime
-            </option>
-            <option value="cards">Cards and up: multiple of 7</option>
-          </select>
-        </div>
-        <p class="result-line">
-          <span class="muted">Mzizi value</span>
-          <output id="out" class="result">
-            45
-          </output>
+      <div class="split-body">
+        <p class="prose">
+          Every Mzizi spacing or size value is a multiple of 3, a multiple of 7,
+          or a prime number. Start from the recommended value (WCAG, Apple HIG
+          or Material 3) and take the nearest Mzizi number at or above it. A
+          little larger is fine; lower never is. This is the Bundu Order, the
+          number rule Mzizi was first built on, so 4, 8, 16, 32 and 40 are never
+          sizes.
         </p>
-        <p id="why" class="why" aria-live="polite">
-          44 is 4 × 11. The next Mzizi number up is 45 = 3 × 15.
-        </p>
-      </div>
-
-      <h3 class="sub">Worked examples</h3>
-      <p class="prose muted">
-        The same rule, applied to recommended values from the three systems. The
-        table is computed when the page is built, so it reads with scripts off.
-      </p>
-      <div class="scroller table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Recommended</th>
-              <th scope="col">Layer</th>
-              <th scope="col">Where it comes from</th>
-              <th scope="col">Mzizi value</th>
-              <th scope="col">Built from</th>
-            </tr>
-          </thead>
-          <tbody>
-            {examples.map((e) => (
-              <tr>
-                <td class="num">{e.ref}</td>
-                <td>{e.layer === "cards" ? "Cards and up" : "Controls"}</td>
-                <td>{e.what}</td>
-                <td class="num">{e.value}</td>
-                <td class="mono">{e.from}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="specimen" class="block">
-      <p class="eyebrow">Live specimen</p>
-      <h2>The layers, nested</h2>
-      <p class="prose">
-        A dialog built from the values above: a container holding cards that
-        hold controls. Turn on the overlay to see each layer's padding in its
-        own colour.
-      </p>
-      <label class="toggle">
-        <input id="overlay" type="checkbox" />
-        Show spacing
-      </label>
-
-      <div class="stage" id="stage">
-        <div class="dialog">
-          <span class="tag tl">container 28 · gap 21</span>
-          <div class="dialog-head">
-            <h3>Choose a data bundle</h3>
-            <p class="muted">
-              Prices in US dollars. Bundles last 30 days and roll over once.
+        <div class="rule-grid">
+          <div class="panel">
+            <h3>Layers that step on the seven</h3>
+            <p>
+              Cards, containers and page layout use multiples of 7: 7, 14, 21,
+              28, 35, 42 and 49. The phone page edge is 17, a prime, the one
+              layout value the owner set outside the seven.
             </p>
           </div>
-          <div class="cards">
-            <article class="card">
-              <span class="tag tl">card 21 · stack 7</span>
-              <span class="chip-tag" data-mzizi-layer="chip">
-                Popular
-              </span>
-              <h4>Daily 1 GB</h4>
-              <p class="price">$1.00</p>
-              <p class="muted">
-                For the market day: maps, payments and WhatsApp.
-              </p>
-              <div class="actions">
-                <button type="button" class="btn">
-                  Buy
-                </button>
-                <button type="button" class="btn ghost">
-                  Details
-                </button>
-              </div>
-            </article>
-            <article class="card">
-              <span class="tag tl">card gap 14</span>
-              <h4>Family</h4>
-              <p class="muted">Shared 10 GB</p>
-              <p class="price">$7.00</p>
-              <p class="muted">One bundle for every phone in the household.</p>
-              <div class="actions">
-                <button type="button" class="btn">
-                  Buy
-                </button>
-                <button type="button" class="btn ghost">
-                  Details
-                </button>
-              </div>
-            </article>
+          <div class="panel">
+            <h3>Controls may sit tighter</h3>
+            <p>
+              Controls may use any Mzizi number, so they can sit tighter: 9
+              between neighbours, 12 for a chip, 17 for a button.
+            </p>
           </div>
-          <div class="dialog-foot">
-            <button type="button" class="btn ghost">
-              Cancel
-            </button>
-            <button type="button" class="btn">
-              Continue
-            </button>
+          <div class="panel">
+            <h3>Why 45</h3>
+            <p>
+              44 is 4 × 11, so it is not a Mzizi number. The next one up is 45 =
+              3 × 15, which is the touch floor.
+            </p>
           </div>
         </div>
       </div>
-      <p class="prose muted">
-        Buttons are 42 px tall on touch, inside a 45 px hit area, with 17 px of
-        side padding and 9 px between the icon and the label. Only a hero button
-        or a call to action is 49 px. Chips are drawn at 30 px with 12 px of
-        side padding. A chip is a label, not a control, so it has no hit region
-        of its own. Neighbouring controls sit 9 px apart.
-      </p>
     </section>
 
-    <section id="ladder" class="block">
-      <p class="eyebrow">To scale</p>
-      <h2>The ladder</h2>
-      <p class="prose">
-        Every value drawn at its real size in px, from tightest to loosest.
-        Colour shows the layer.
-      </p>
-      <div class="ladder">
-        {ladder.map((r) => (
-          <div class={`rung l-${r.layer}`}>
-            <span class="name">
-              {r.name}{" "}
-              <small>
-                {r.token} · {r.px} px
-              </small>
-            </span>
-            <span class="bar" style={`width:${r.px}px`} aria-hidden="true" />
+    <section id="dense" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">Default and dense</p>
+        <h2>White space where it serves, dense where the content needs it</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          Each layer has a default value and a dense value. Both are floors: the
+          default is the floor at default density, the dense value is the
+          absolute floor, and nothing goes below dense. A screen that has room
+          uses the default; a screen that is full, a table or a list of many
+          items, can step down to dense.
+        </p>
+        <p class="prose">
+          Dense controls are drawn smaller but keep the full hit area, 45 px on
+          touch and 24 px on desktop, through the hit-area pseudo-element. The
+          dense tokens are named <code>&lt;token&gt;-dense</code>, for example{" "}
+          <code>--space-card-dense</code>. Control gap between targets has no
+          dense step: it stays at 9.
+        </p>
+      </div>
+    </section>
+
+    <section id="calculator" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">Try it</p>
+        <h2>Number calculator</h2>
+      </div>
+      <div class="split-body">
+        <div class="calc panel">
+          <div class="calc-row">
+            <label for="ref">Recommended value (px)</label>
+            <input
+              id="ref"
+              type="number"
+              min="1"
+              max="10000"
+              step="1"
+              value="44"
+              inputmode="numeric"
+            />
+          </div>
+          <div class="calc-row">
+            <label for="layer">Layer</label>
+            <select id="layer">
+              <option value="controls" selected>
+                Controls: 3, 7 or prime
+              </option>
+              <option value="cards">Cards and up: multiple of 7</option>
+            </select>
+          </div>
+          <p class="result-line">
+            <span class="muted">Mzizi value</span>
+            <output id="out" class="result">
+              45
+            </output>
+          </p>
+          <p id="why" class="why" aria-live="polite">
+            44 is 4 × 11. The next Mzizi number up is 45 = 3 × 15.
+          </p>
+        </div>
+
+        <h3 class="sub">Worked examples</h3>
+        <p class="prose muted">
+          The same rule, applied to recommended values from the three systems.
+          The table is computed when the page is built, so it reads with scripts
+          off.
+        </p>
+        <div class="scroller table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Recommended</th>
+                <th scope="col">Layer</th>
+                <th scope="col">Where it comes from</th>
+                <th scope="col">Mzizi value</th>
+                <th scope="col">Built from</th>
+              </tr>
+            </thead>
+            <tbody>
+              {examples.map((e) => (
+                <tr>
+                  <td class="num">{e.ref}</td>
+                  <td>{e.layer === "cards" ? "Cards and up" : "Controls"}</td>
+                  <td>{e.what}</td>
+                  <td class="num">{e.value}</td>
+                  <td class="mono">{e.from}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="specimen" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">Live specimen</p>
+        <h2>The layers, nested</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          A dialog built from the values above: a container holding cards that
+          hold controls. Turn on the overlay to see each layer's padding in its
+          own colour.
+        </p>
+        <label class="toggle">
+          <input id="overlay" type="checkbox" />
+          Show spacing
+        </label>
+
+        <div class="stage" id="stage">
+          <div class="dialog">
+            <span class="tag tl">container 28 · gap 21</span>
+            <div class="dialog-head">
+              <h3>Choose a data bundle</h3>
+              <p class="muted">
+                Prices in US dollars. Bundles last 30 days and roll over once.
+              </p>
+            </div>
+            <div class="cards">
+              <article class="card">
+                <span class="tag tl">card 21 · stack 7</span>
+                <span class="chip-tag" data-mzizi-layer="chip">
+                  Popular
+                </span>
+                <h4>Daily 1 GB</h4>
+                <p class="price">$1.00</p>
+                <p class="muted">
+                  For the market day: maps, payments and WhatsApp.
+                </p>
+                <div class="actions">
+                  <button type="button" class="btn">
+                    Buy
+                  </button>
+                  <button type="button" class="btn ghost">
+                    Details
+                  </button>
+                </div>
+              </article>
+              <article class="card">
+                <span class="tag tl">card gap 14</span>
+                <h4>Family</h4>
+                <p class="muted">Shared 10 GB</p>
+                <p class="price">$7.00</p>
+                <p class="muted">
+                  One bundle for every phone in the household.
+                </p>
+                <div class="actions">
+                  <button type="button" class="btn">
+                    Buy
+                  </button>
+                  <button type="button" class="btn ghost">
+                    Details
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="dialog-foot">
+              <button type="button" class="btn ghost">
+                Cancel
+              </button>
+              <button type="button" class="btn">
+                Continue
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="prose muted">
+          Buttons are 42 px tall on touch, inside a 45 px hit area, with 17 px
+          of side padding and 9 px between the icon and the label. Only a hero
+          button or a call to action is 49 px. Chips are drawn at 30 px with 12
+          px of side padding. A chip is a label, not a control, so it has no hit
+          region of its own. Neighbouring controls sit 9 px apart.
+        </p>
+      </div>
+    </section>
+
+    <section id="ladder" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">To scale</p>
+        <h2>The ladder</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          Every value drawn at its real size in px, from tightest to loosest.
+          Colour shows the layer.
+        </p>
+        <div class="ladder">
+          {ladder.map((r) => (
+            <div class={`rung l-${r.layer}`}>
+              <span class="name">
+                {r.name}{" "}
+                <small>
+                  {r.token} · {r.px} px
+                </small>
+              </span>
+              <span class="bar" style={`width:${r.px}px`} aria-hidden="true" />
+            </div>
+          ))}
+        </div>
+        <div class="legend">
+          <span>
+            <i class="sw-controls" /> Controls
+          </span>
+          <span>
+            <i class="sw-cards" /> Cards
+          </span>
+          <span>
+            <i class="sw-containers" /> Containers
+          </span>
+          <span>
+            <i class="sw-layout" /> Layout
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokens" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">Tokens</p>
+        <h2>Every value, and where it comes from</h2>
+      </div>
+      <div class="split-body">
+        {tokenRows.map((g) => (
+          <div class="token-group">
+            <h3>{g.title}</h3>
+            <p class="muted">{g.note}</p>
+            <div class="scroller table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Token</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Built from</th>
+                    <th scope="col">Recommended</th>
+                    <th scope="col">Dense</th>
+                    <th scope="col">Built from</th>
+                    <th scope="col">Dense recommended</th>
+                    <th scope="col">Before 4.45</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.tokens.map((t) => (
+                    <tr>
+                      <td class="mono">{t.token}</td>
+                      <td class="num">{t.px} px</td>
+                      <td class="mono">{t.from}</td>
+                      <td>
+                        {t.rec} · {t.source}
+                      </td>
+                      <td class="num">
+                        {t.dense === null ? "—" : `${t.dense} px`}
+                      </td>
+                      <td class="mono">{t.denseFrom}</td>
+                      <td>
+                        {t.dense === null
+                          ? "—"
+                          : `${t.denseRec} · ${t.denseSource}`}
+                      </td>
+                      <td class="muted">{t.today}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         ))}
-      </div>
-      <div class="legend">
-        <span>
-          <i class="sw-controls" /> Controls
-        </span>
-        <span>
-          <i class="sw-cards" /> Cards
-        </span>
-        <span>
-          <i class="sw-containers" /> Containers
-        </span>
-        <span>
-          <i class="sw-layout" /> Layout
-        </span>
+        <p class="prose muted">
+          Both values are floors. The default is the floor at default density,
+          the dense value is the absolute floor, and nothing goes below dense. A
+          component can go larger, never smaller. No brand pack or density layer
+          can lower one.
+        </p>
       </div>
     </section>
 
-    <section id="tokens" class="block">
-      <p class="eyebrow">Tokens</p>
-      <h2>Every value, and where it comes from</h2>
-      {tokenRows.map((g) => (
-        <div class="token-group">
-          <h3>{g.title}</h3>
-          <p class="muted">{g.note}</p>
-          <div class="scroller table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Token</th>
-                  <th scope="col">Default</th>
-                  <th scope="col">Built from</th>
-                  <th scope="col">Recommended</th>
-                  <th scope="col">Dense</th>
-                  <th scope="col">Built from</th>
-                  <th scope="col">Dense recommended</th>
-                  <th scope="col">Before 4.45</th>
-                </tr>
-              </thead>
-              <tbody>
-                {g.tokens.map((t) => (
-                  <tr>
-                    <td class="mono">{t.token}</td>
-                    <td class="num">{t.px} px</td>
-                    <td class="mono">{t.from}</td>
-                    <td>
-                      {t.rec} · {t.source}
-                    </td>
-                    <td class="num">
-                      {t.dense === null ? "—" : `${t.dense} px`}
-                    </td>
-                    <td class="mono">{t.denseFrom}</td>
-                    <td>
-                      {t.dense === null
-                        ? "—"
-                        : `${t.denseRec} · ${t.denseSource}`}
-                    </td>
-                    <td class="muted">{t.today}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ))}
-      <p class="prose muted">
-        Both values are floors. The default is the floor at default density, the
-        dense value is the absolute floor, and nothing goes below dense. A
-        component can go larger, never smaller. No brand pack or density layer
-        can lower one.
-      </p>
-    </section>
-
-    <section id="changes" class="block">
-      <p class="eyebrow">Changes in 4.53</p>
-      <h2>Everything on the Bundu Order</h2>
-      <p class="prose">
-        Decided on 22 December 2026. Text gets more room on a phone, and a
-        button is as easy to press as before.
-      </p>
-      <ul class="changes">
-        <li>
-          <strong>Buttons on touch are drawn at 42 px, not 49.</strong> The hit
-          area stays 45 px, so a thumb still finds them. 49 px is for hero
-          buttons and calls to action. Inputs are 45 px, and a 56 px extra large
-          size is there for a layout that needs one.
-        </li>
-        <li>
-          <strong>The large desktop control goes 41 → 42 px,</strong> so touch
-          and desktop share one number.
-        </li>
-        <li>
-          <strong>Page margins step 17, 28, 35 and 42 px</strong> from a phone
-          to a wide desktop.
-        </li>
-        <li>
-          <strong>The smallest corner is 5 px,</strong> not 4.
-        </li>
-        <li>
-          <strong>The general ladder moves onto the rule:</strong>
-        </li>
-      </ul>
-      <div class="scroller table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Token</th>
-              <th scope="col">Value</th>
-              <th scope="col">Built from</th>
-              <th scope="col">Before 4.53</th>
-            </tr>
-          </thead>
-          <tbody>
-            {scale.map((s) => (
+    <section id="changes" class="block split">
+      <div class="split-head">
+        <p class="eyebrow">Changes in 4.53</p>
+        <h2>Everything on the Bundu Order</h2>
+      </div>
+      <div class="split-body">
+        <p class="prose">
+          Decided on 22 December 2026. Text gets more room on a phone, and a
+          button is as easy to press as before.
+        </p>
+        <ul class="changes">
+          <li>
+            <strong>Buttons on touch are drawn at 42 px, not 49.</strong> The
+            hit area stays 45 px, so a thumb still finds them. 49 px is for hero
+            buttons and calls to action. Inputs are 45 px, and a 56 px extra
+            large size is there for a layout that needs one.
+          </li>
+          <li>
+            <strong>The large desktop control goes 41 → 42 px,</strong> so touch
+            and desktop share one number.
+          </li>
+          <li>
+            <strong>Page margins step 17, 28, 35 and 42 px</strong> from a phone
+            to a wide desktop.
+          </li>
+          <li>
+            <strong>The smallest corner is 5 px,</strong> not 4.
+          </li>
+          <li>
+            <strong>The general ladder moves onto the rule:</strong>
+          </li>
+        </ul>
+        <div class="scroller table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td class="mono">--space-{s.step}</td>
-                <td class="num">{s.px} px</td>
-                <td class="mono">{builtFrom(s.px)}</td>
-                <td class="muted">{s.was === s.px ? "Same" : s.was}</td>
+                <th scope="col">Token</th>
+                <th scope="col">Value</th>
+                <th scope="col">Built from</th>
+                <th scope="col">Before 4.53</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {scale.map((s) => (
+                <tr>
+                  <td class="mono">--space-{s.step}</td>
+                  <td class="num">{s.px} px</td>
+                  <td class="mono">{builtFrom(s.px)}</td>
+                  <td class="muted">{s.was === s.px ? "Same" : s.was}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-      <p class="eyebrow">Changes in 4.45</p>
-      <h2>What a reader will see</h2>
-      <ul class="changes">
-        <li>
-          <strong>Touch target 49 → 45 px.</strong> Desktop 28 → 24 px.
-        </li>
-        <li>
-          <strong>The gap between controls goes 7 → 9 px.</strong> Material asks
-          for 8, and 9 is the next Mzizi number. The 7 px value remains only as
-          the card stack gap.
-        </li>
-        <li>
-          <strong>
-            The single 14 px inset floor becomes a floor per layer,
-          </strong>{" "}
-          each with a dense step: 17 px for buttons and fields (12 dense), 12 px
-          for chips (9 dense), 21 px for cards (14 dense), 28 px for containers
-          (21 dense).
-        </li>
-        <li>
-          <strong>Control heights round up onto the rule:</strong> the small
-          control, dense control and small input heights 32 → 33 (3 × 11), the
-          large control height 40 → 41 (prime), and{" "}
-          <code>--touch-target-sm</code> 40 → 41 (prime).
-        </li>
-        <li>
-          <strong>
-            Status pills and badges use <code>--space-pill-x</code>, 9 px (5
-            dense),
-          </strong>{" "}
-          and <code>--space-pill-gap</code>, 5 px (3 dense). The 14 px inline
-          inset on pills is replaced.
-        </li>
-        <li>
-          <strong>The page edge is 17 px on phones</strong>, a prime the owner
-          chose. It is the one layout value outside the multiples of 7. The wide
-          edge is 28 px on wide screens (21 dense), against the 16 px of
-          Material 3's compact margin and the 16 to 20 px of Apple's layout
-          margins.
-        </li>
-        <li>
-          <strong>Enforcement:</strong> a layer-aware checker ships with the
-          tokens. Each component is checked against its own layer's dense floor.
-        </li>
-        <li>
-          <strong>Unchanged:</strong> body text, captions, contrast (7 : 1 body,
-          4.5 : 1 other text, 3 : 1 UI parts) and the 1.5 body leading.
-        </li>
-      </ul>
-      <p class="prose">
-        Screens built on the old 7 and 14 values get a little roomier when they
-        update. Nothing breaks.
-      </p>
+        <p class="eyebrow">Changes in 4.45</p>
+        <h2>What a reader will see</h2>
+        <ul class="changes">
+          <li>
+            <strong>Touch target 49 → 45 px.</strong> Desktop 28 → 24 px.
+          </li>
+          <li>
+            <strong>The gap between controls goes 7 → 9 px.</strong> Material
+            asks for 8, and 9 is the next Mzizi number. The 7 px value remains
+            only as the card stack gap.
+          </li>
+          <li>
+            <strong>
+              The single 14 px inset floor becomes a floor per layer,
+            </strong>{" "}
+            each with a dense step: 17 px for buttons and fields (12 dense), 12
+            px for chips (9 dense), 21 px for cards (14 dense), 28 px for
+            containers (21 dense).
+          </li>
+          <li>
+            <strong>Control heights round up onto the rule:</strong> the small
+            control, dense control and small input heights 32 → 33 (3 × 11), the
+            large control height 40 → 41 (prime), and{" "}
+            <code>--touch-target-sm</code> 40 → 41 (prime).
+          </li>
+          <li>
+            <strong>
+              Status pills and badges use <code>--space-pill-x</code>, 9 px (5
+              dense),
+            </strong>{" "}
+            and <code>--space-pill-gap</code>, 5 px (3 dense). The 14 px inline
+            inset on pills is replaced.
+          </li>
+          <li>
+            <strong>The page edge is 17 px on phones</strong>, a prime the owner
+            chose. It is the one layout value outside the multiples of 7. The
+            wide edge is 28 px on wide screens (21 dense), against the 16 px of
+            Material 3's compact margin and the 16 to 20 px of Apple's layout
+            margins.
+          </li>
+          <li>
+            <strong>Enforcement:</strong> a layer-aware checker ships with the
+            tokens. Each component is checked against its own layer's dense
+            floor.
+          </li>
+          <li>
+            <strong>Unchanged:</strong> body text, captions, contrast (7 : 1
+            body, 4.5 : 1 other text, 3 : 1 UI parts) and the 1.5 body leading.
+          </li>
+        </ul>
+        <p class="prose">
+          Screens built on the old 7 and 14 values get a little roomier when
+          they update. Nothing breaks.
+        </p>
+      </div>
     </section>
   </div>
 
@@ -1055,8 +1087,15 @@ const scale: { step: string; px: number; was: number }[] = [
 
     .block {
       display: grid;
-      gap: var(--space-container-gap);
+      gap: var(--space-container-gap) var(--page-gutter);
+      margin-block-start: 0;
       scroll-margin-top: var(--space-xl);
+    }
+
+    .block > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-container-gap);
     }
 
     .block h2 {

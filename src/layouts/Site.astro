@@ -30,12 +30,6 @@ interface Props {
   /** Small caps label above the title. The old apex used one; it earns its place. */
   eyebrow?: string;
   lede?: string;
-  /**
-   * Widen the measure. Prose pages want a reading column; the pages built from
-   * the registry are grids of cards and swatches and a helix diagram, and a
-   * reading column crushes them into a single file of narrow boxes.
-   */
-  wide?: boolean;
   /** The landing page: no header band, the page composes its own hero. */
   bare?: boolean;
   /** Breadcrumb trail on inner pages (default on). Off for the 404 page. */
@@ -49,7 +43,6 @@ const {
   description,
   eyebrow,
   lede,
-  wide = false,
   bare = false,
   breadcrumb = true,
   crumb,
@@ -252,7 +245,7 @@ const crumbs =
     </noscript>
     <slot name="head" />
   </head>
-  <body class={wide ? "wide" : undefined}>
+  <body>
     <a class="skip" href="#main">
       Skip to content
     </a>
