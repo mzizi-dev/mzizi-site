@@ -19,7 +19,7 @@ import ProgramRun from "../components/ProgramRun.astro";
 import {
   controlProgram,
   PROGRAMS_COMMIT,
-  PROGRAMS_RELEASE_COMMIT,
+  PROGRAMS_RELEASE,
 } from "../lib/programs";
 import {
   getComponentRecords,
@@ -196,11 +196,8 @@ const mzCommands = [
           <code>examples/control.mz</code> (FizzBuzz, <code>match</code> over an
           enum, an <code>int</code> and a <code>text</code>, loops with{" "}
           <code>break</code> and <code>continue</code>), unedited, and what{" "}
-          <code>mz run</code> printed for it at <code>{PROGRAMS_COMMIT}</code>{" "}
-          (a commit no longer in the repository's history; the same release is{" "}
-          <code>v0.12.0</code>, <code>{PROGRAMS_RELEASE_COMMIT}</code>, and
-          nothing under <code>examples/</code> or <code>compiler/</code> changed
-          since; it was not run again):
+          <code>mz run</code> printed for it at <code>{PROGRAMS_COMMIT}</code> (
+          <code>{PROGRAMS_RELEASE}</code>), on 22 December 2026:
         </p>
       </div>
       <code class="cmd lead">mz run examples/control.mz</code>
@@ -225,15 +222,15 @@ const mzCommands = [
           The language harness is the spine of the language: every feature a
           program has is registered once, in{" "}
           <code>compiler/src/harness.rs</code>, and <code>mz harness</code>{" "}
-          prints that definition for an agent to read (197 entries, 79 distinct
-          diagnostic codes, measured at <code>{PROGRAMS_COMMIT}</code>, now{" "}
-          <code>v0.12.0</code>). Tests hold the compiler and the entries
-          together: a code with no entry, a trigger that stops raising its code,
-          or an example that stops checking or printing its stated output fails
-          the build. Each code's <code>say</code> text and each feature's
-          teaching text are written by hand and not compared with the checker. A
-          component's and a service's codes are not registered yet, and the
-          plugin host is not built.
+          prints that definition for an agent to read (199 entries, 81 of them
+          diagnostic codes, measured at <code>{PROGRAMS_COMMIT}</code>,{" "}
+          <code>{PROGRAMS_RELEASE}</code>). Tests hold the compiler and the
+          entries together: a code with no entry, a trigger that stops raising
+          its code, or an example that stops checking or printing its stated
+          output fails the build. Each code's <code>say</code> text and each
+          feature's teaching text are written by hand and not compared with the
+          checker. A component's and a service's codes are not registered yet,
+          and the plugin host is not built.
         </p>
       </div>
       <code class="cmd lead">mz harness entry try</code>

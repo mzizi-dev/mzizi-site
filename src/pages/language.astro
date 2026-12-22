@@ -25,21 +25,15 @@ import {
 const TRACKER =
   "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
 const CHARTER = "https://github.com/mzizi-dev/mzizi/blob/main/CHARTER.md";
-// The language commit this page links: the tag v0.12.0 (9766929). The figures and
-// captured output were measured at MEASURED_COMMIT, 2b36c8f, a commit the language
-// repository's rewritten history no longer contains (the same release); compiler/,
-// examples/ and primitives/ are identical at 9766929 and at main (f9bea2b), and
-// nothing was re-run.
-const LANG_COMMIT = "9766929";
-const MEASURED_COMMIT = "2b36c8f";
-// Captured from `mz build examples/registry.mz --out out/registry` at 6f7b096
-// (v0.9.0); the same output at 1d5e578 (v0.8.0) and at 4d0cdc3, the third 8 October
-// release (#104). examples/registry.mz is unchanged since 1d5e578; lower.rs changed in
-// v0.12.0 (#134: HOST, a slim release profile) and the message line is the same.
+// The language release this page links and quotes. On 2026-12-22 every figure and
+// every captured output below was measured or run again from a clone of its tag;
+// src/lib/progress.ts records how.
+const LANG_COMMIT = "52cc7c0";
+// Captured from `mz build examples/registry.mz --out out/registry` at v0.24.0.
 const buildOutput =
   "mz: built `service registry` into out/registry (3 routes, 1 fixtures); run it with `cargo run --release --manifest-path out/registry/Cargo.toml`";
 
-// LANGUAGE-TRACKER.md at 2b36c8f (identical to main's, f9bea2b), condensed by area (no mark changed since 1d5e578). Each mark is the one the
+// LANGUAGE-TRACKER.md at v0.24.0, condensed by area. Each mark is the one the
 // tracker's Tier 1, Tier 2 and tooling rows give (C1–C10, P1–P11, T1): its
 // "Against the languages" table still describes the program slice as an open
 // pull request, and the rows are the ones it keeps current.
@@ -219,7 +213,7 @@ const rfcs = [
   {
     id: "RFC-0009",
     file: "RFC-0009-comparison-benchmark.md",
-    what: "The comparison benchmark: every language arm, the task families, per-language checkers, fairness rules, the kill criterion (§6) and publication (§7). Draft; the kill criterion and the publication rule are owner decisions. Its runner steps are partly built (arm.toml, spec.md input, the React and mzizi-be arms); nothing has been measured.",
+    what: "The comparison benchmark: every language arm, the task families, per-language checkers, fairness rules, the kill criterion (§6) and publication (§7). Draft; the kill criterion and the publication rule are owner decisions. Its runner steps are partly built (arm.toml, spec.md input, probe scoring, and every arm it names); no arm but Dioxus, React and Mzizi's has run, and the kill criterion has not been measured.",
   },
   {
     id: "RFC-0010",
@@ -246,10 +240,20 @@ const rfcs = [
     file: "RFC-0014-tier2.md",
     what: "Tier 2, the design of modules and imports across files (P1), the standard library as a closed list (P2), lowering and runnable builds (P3, P4), errors mapped back to .mz (P5) and Rust crates through an exact pin (P6). A draft (#111), on main since 20 October 2026. Designed, not built: mz check does not accept import, module, public or extern today, and no test reads the draft.",
   },
+  {
+    id: "RFC-0017",
+    file: "RFC-0017-render.md",
+    what: "Rendering a component: an element tree with escaping, children, pass-through attributes, conditional attributes and render clauses in a contract. Draft. Built in part, as a library with no mz command: a static view serialises to escaped markup, and mz contract tests render clauses against it. Nothing renders in a browser or on a server.",
+  },
+  {
+    id: "RFC-0018",
+    file: "RFC-0018-function-values.md",
+    what: "Function values. Draft. Wave 1 is built: a function type such as fn(int): bool, and a named fn passed by name. Inline functions and captures are not.",
+  },
 ];
 // RFC-0009 §1, the arms; each state is benchmarks/arms/ at mzizi-dev/mzizi
-// 2b36c8f, v0.12.0 (arms unchanged since 4d0cdc3). "exists" is a directory there; "not added yet" is proposed by
-// RFC-0009 with no directory. scripts/check-facts.py compares this table with
+// v0.24.0. "exists" is a directory there (`lib/` is the arms' shared scripts, not an
+// arm); "not added yet" would be one RFC-0009 proposes with no directory. scripts/check-facts.py compares this table with
 // the live directory listing.
 const arms = [
   { id: "mzizi", family: "UI", lang: "Mzizi", state: "exists" },
@@ -264,43 +268,43 @@ const arms = [
     id: "react",
     family: "UI",
     lang: "TypeScript, React, class-variance-authority (pins from the registry's lockfile)",
-    state: "exists; never run",
+    state: "exists",
   },
   {
     id: "mzizi-be",
     family: "backend",
-    lang: "Mzizi, with the probe crate mzprobe and task B1",
+    lang: "Mzizi, with the probe crate mzprobe and public tasks B1 to B5",
     state: "exists; never run",
   },
   {
     id: "ts",
     family: "backend",
     lang: "TypeScript, Hono on Node",
-    state: "not added yet",
+    state: "exists; never run",
   },
   {
     id: "python",
     family: "backend",
     lang: "Python, FastAPI with pydantic v2, served by uvicorn",
-    state: "not added yet",
+    state: "exists; never run",
   },
   {
     id: "go",
     family: "backend",
     lang: "Go, net/http from the standard library",
-    state: "not added yet",
+    state: "exists; never run",
   },
   {
     id: "cpp",
     family: "backend",
     lang: "C++20, cpp-httplib and nlohmann/json",
-    state: "not added yet",
+    state: "exists; never run",
   },
   {
     id: "rust",
     family: "backend",
     lang: "Rust, axum on tokio, serde",
-    state: "not added yet",
+    state: "exists; never run",
   },
 ];
 ---
@@ -349,39 +353,30 @@ const arms = [
     <p>
       Real today, in the toolchain: the lexer, a recovering parser, a resolver,
       the agent diagnostic protocol and <code>mz fix</code>, and the
-      content-addressed IR, plus nine primitives written in Mzizi itself,
-      covered by 771 tests in 38 suites (<code>mzizi-dev/mzizi</code>{" "}
-      <code>main</code> at <code>f9bea2b</code> (<code>v0.13.0</code>, 1
-      November), measured on Linux on 12 November 2026 with{" "}
-      <code>cargo test --workspace</code>: 770 passed, none failed, and one is
-      ignored because it needs <code>axum</code> and <code>tokio</code> in the
-      cargo cache; 33,540 lines in <code>compiler/src</code>, counted at{" "}
-      <code>main</code>). The upstream README, which lags, still gives the 20
-      October figures (765 tests, 29 suites). Since <code>v0.12.0</code> (
+      content-addressed IR, plus twelve primitives written in Mzizi itself,
+      covered by 742 tests in 32 suites in the compiler and the benchmark
+      harness (<code>mzizi-dev/mzizi</code> <code>main</code> at{" "}
       <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
         <code>{LANG_COMMIT}</code>
       </a>
-      ), <code>main</code> changes benchmarks and tooling and nothing under{" "}
-      <code>compiler/</code>, <code>examples/</code> or <code>primitives/</code>{" "}
-      (<code>git diff 9766929 f9bea2b</code> is empty there); the release adds
-      tests to the benchmark runner, which is why the count is higher than the
-      767 measured at <code>v0.12.0</code> on a Mac. <code>staging</code>{" "}
-      (<code>1749471</code>, <code>v0.13.11</code>) is ahead of{" "}
-      <code>main</code> by work toward components written in Mzizi, none of it
-      released and none of it measured (the staging column below). Blocks nest
-      at most 64 deep (MZ0411), and robustness tests hold every command to
-      ending with a diagnostic on random and deeply nested input.{" "}
-      <code>mz contract</code> evaluates contract blocks. A <code>service</code>{" "}
-      with HTTP routes and handlers (RFC-0011) is checked by{" "}
-      <code>mz check</code>, run in process by <code>mz contract</code>, and
-      lowered by <code>mz build</code> to a local Rust + axum package. A{" "}
-      <code>program</code> (RFC-0013) computes, with functions, control flow and
-      errors as values, and <code>mz run</code> builds and runs it; the language
-      harness registers every feature it has. The benchmark harness
-      (<code>mzbench</code>) runs agent episodes on the Mzizi, Dioxus, Leptos
-      and React arms (Leptos and React never yet run) and scores each result
-      against the registry's reference; the Mzizi backend arm,{" "}
-      <code>mzizi-be</code>, has its probe crate and a first task, and has never
+      , <code>v0.24.0</code>), measured on Linux on 22 December 2026: all
+      passed. The benchmark runner's and probe's tests were not run, so the
+      count is not comparable with the 771 this page gave for the whole
+      workspace at <code>v0.13.0</code>. <code>compiler/src</code> is 35,315
+      lines. The upstream README, which lags, still gives the 20 October figures
+      (765 tests, 29 suites). Blocks nest at most 64 deep (MZ0411), and
+      robustness tests hold every command to ending with a diagnostic on random
+      and deeply nested input. <code>mz contract</code> evaluates contract
+      blocks. A <code>service</code> with HTTP routes and handlers (RFC-0011) is
+      checked by <code>mz check</code>, run in process by{" "}
+      <code>mz contract</code>, and lowered by <code>mz build</code> to a local
+      Rust + axum package. A <code>program</code> (RFC-0013) computes, with
+      functions, control flow and errors as values, and <code>mz run</code>{" "}
+      builds and runs it; the language harness registers every feature it has.
+      The benchmark harness (<code>mzbench</code>) runs agent episodes on the
+      Mzizi, Dioxus, Leptos and React arms (Leptos has never run) and scores
+      each result against the registry's reference; the Mzizi backend arm,{" "}
+      <code>mzizi-be</code>, has its probe crate and five tasks, and has never
       run.
     </p>
     <p>
@@ -438,8 +433,8 @@ const arms = [
       lockfile. Still to come: held-out tasks in a private repository, written
       by maintainers or drafted by another vendor's model and reviewed by a
       person (the owner is to confirm which); the <code>PLAN.md</code>; the
-      Leptos and React arms run end to end; and, for the backend family, probe
-      scoring in the runner, tasks B2–B5 and the other-language backend arms.
+      Leptos arm run end to end; and, for the backend family, every arm run end
+      to end.
     </p>
   </Alert>
 
@@ -513,9 +508,9 @@ const arms = [
         Next is M2, a working programming language: modules and imports across
         files (P1) and the standard library (P2) first, which the public suites
         wait on, then lowering, errors mapped back to <code>.mz</code> and Rust
-        crate interop (P3–P6). No pull request toward M2 is open on 29 October,
-        and the tracker marks P1 and P2 ❌. Anything in the third column below
-        is not merged, and Mzizi does not have it.
+        crate interop (P3–P6). No pull request toward M2 is open on 22 December,
+        and the tracker marks P1 and P2 ❌. Nothing in the second column below
+        is in Mzizi today.
       </p>
 
       <Progress />
@@ -844,11 +839,10 @@ const arms = [
           <code>examples/connectivity_bar.mz</code>
         </a>
         , one of the repository's two component examples, at{" "}
-        <code>{MEASURED_COMMIT}</code> (now v0.12.0,{" "}
         <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
           <code>{LANG_COMMIT}</code>
-        </a>
-        ).
+        </a>{" "}
+        (v0.24.0).
       </p>
 
       <p>Clean input, run through the whole pipeline:</p>
@@ -884,7 +878,7 @@ const arms = [
 
       <div class="terminal">
         <p class="terminal-cmd">$ mz hash examples/connectivity_bar.mz</p>
-        <pre><code>{`40c3b85d31c1  connectivity_bar  23 nodes`}</code></pre>
+        <pre><code>{`42afa2ab52c2  connectivity_bar  23 nodes`}</code></pre>
       </div>
 
       <p>
@@ -913,12 +907,11 @@ const arms = [
         with <code>MZ0991</code> and exit 101; a <code>float</code> follows IEEE
         754 and never traps. Below is <code>examples/numbers.mz</code>,
         unedited, and what <code>mz run</code> printed for it at{" "}
-        <code>{MEASURED_COMMIT}</code> (now v0.12.0, <code>{LANG_COMMIT}</code>;
-        not run again). CI runs it and the other example programs
-        (<code>hello</code>, <code>fib</code>, <code>control</code> for loops
-        and <code>match</code>, and <code>errors</code> for <code>result</code>{" "}
-        and <code>try</code>) and compares each with its committed{" "}
-        <code>.expected</code> file.
+        <code>{LANG_COMMIT}</code> (v0.24.0). CI runs it and the other example
+        programs (<code>hello</code>, <code>fib</code>, <code>control</code> for
+        loops and <code>match</code>, and <code>errors</code> for{" "}
+        <code>result</code> and <code>try</code>) and compares each with its
+        committed <code>.expected</code> file.
       </p>
 
       <ProgramRun program={numbersProgram} />
@@ -926,11 +919,10 @@ const arms = [
       <p>
         Records (RFC-0013 §11, C8) are the next example:{" "}
         <code>examples/records.mz</code>, unedited, with the output{" "}
-        <code>mz run</code> printed for it at <code>{MEASURED_COMMIT}</code>{" "}
-        (now v0.12.0, <code>{LANG_COMMIT}</code>; not run again). Its fields are
-        read and assigned, its methods read <code>self</code>, and its{" "}
-        <code>always</code> clause holds for every value. CI compares it with{" "}
-        <code>examples/records.expected</code>.
+        <code>mz run</code> printed for it at <code>{LANG_COMMIT}</code>{" "}
+        (v0.24.0). Its fields are read and assigned, its methods read{" "}
+        <code>self</code>, and its <code>always</code> clause holds for every
+        value. CI compares it with <code>examples/records.expected</code>.
       </p>
 
       <ProgramRun program={recordsProgram} />
@@ -943,20 +935,20 @@ const arms = [
         The language harness is the spine of the language (RFC-0012): every
         feature is defined once, as an entry in the compiler, and that entry is
         what an agent reads. Its first slice is built.{" "}
-        <code>compiler/src/harness.rs</code> registers 197 entries on{" "}
-        <code>main</code> measured at <code>{MEASURED_COMMIT}</code> (now
-        v0.12.0, <code>{LANG_COMMIT}</code>): the <code>program</code> kind and
-        everything a program has (types, operators, methods, statement forms,{" "}
-        <code>result</code> and <code>try</code>), the nine <code>mz</code>{" "}
-        commands, and 80 diagnostic codes, each with its <code>say</code> text,
-        fix kinds and a trigger. <code>component</code> and <code>service</code>{" "}
-        are registered at kind level only, and their 49 codes are on a pending
-        list that a test lets only shrink.
+        <code>compiler/src/harness.rs</code> registers 199 entries on{" "}
+        <code>main</code> measured at <code>{LANG_COMMIT}</code> (v0.24.0): the{" "}
+        <code>program</code> kind and everything a program has (types,
+        operators, methods, statement forms, <code>result</code> and{" "}
+        <code>try</code>), the nine <code>mz</code> commands, and 81 diagnostic
+        codes, each with its <code>say</code> text, fix kinds and a trigger.{" "}
+        <code>component</code> and <code>service</code> are registered at kind
+        level only, and their 49 codes are on a pending list that a test lets
+        only shrink.
       </p>
 
       <div class="terminal">
         <p class="terminal-cmd">$ mz harness version</p>
-        <pre><code>{`{"protocol":1,"language":"phase-0, RFC-0013 wave 0, wave 1 numbers, control flow and errors","definition_sha256":"ca44fa70aa98f36fed6ca0bc7824c594aca6620cc4b5195a6ecc47c73ad2b07b"}`}</code></pre>
+        <pre><code>{`{"protocol":1,"language":"phase-0, RFC-0013 wave 0, wave 1 numbers, control flow, errors, collections and records, wave 2 text","definition_sha256":"e580e99cfb7daf73e1e77f7105b53f1716bff24b89bd117226c50d7fb6f76ea8"}`}</code></pre>
       </div>
 
       <p>
@@ -983,12 +975,12 @@ const arms = [
         <a href="https://github.com/mzizi-dev/mzizi/blob/main/examples/registry.mz">
           <code>examples/registry.mz</code>
         </a>
-        , at <code>{MEASURED_COMMIT}</code> (now v0.12.0):
+        , at <code>{LANG_COMMIT}</code> (v0.24.0):
       </p>
 
       <div class="terminal">
         <p class="terminal-cmd">$ mz contract examples/registry.mz</p>
-        <pre><code>{`mz: 0 errors (0 exact-fixable), 22 contract clauses, 0 failed, tested over 61 generated requests, 1ms`}</code></pre>
+        <pre><code>{`mz: 0 errors (0 exact-fixable), 22 contract clauses, 0 failed, tested over 61 generated requests, 3ms`}</code></pre>
       </div>
 
       <div class="terminal">

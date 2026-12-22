@@ -86,14 +86,9 @@ const cliVersion = cli.state === "published" ? cli.version : null;
 const CHARTER = "https://github.com/mzizi-dev/mzizi/blob/main/CHARTER.md";
 const TRACKER =
   "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
-// The language commit the figures below link to: the tag v0.12.0, which
-// scripts/check-facts.py holds to this commit. The figures were measured at
-// MEASURED_COMMIT, 2b36c8f, which the language repository's rewritten history
-// no longer contains (the same release is now 9766929); compiler/, examples/ and
-// primitives/ are identical at 9766929 and at main (f9bea2b), and the figures
-// were not re-measured. A fresh build, not the README.
-const LANG_COMMIT = "9766929";
-const MEASURED_COMMIT = "2b36c8f";
+// The language release the figures below were measured at, on 2026-12-22, from a
+// clone of its tag and not from the README. src/lib/progress.ts records how.
+const LANG_COMMIT = "52cc7c0";
 
 // ---------------------------------------------------------------------------
 // The bench's first paint, rendered at build time.
@@ -121,25 +116,25 @@ const benchSrc = [
   ),
   ln(23, '  <span class="kw">end</span>'),
   ln("&#8942;", ""),
-  ln(46, '  <span class="kw">contract</span>'),
-  ln(
-    47,
-    '    <span class="kw">every</span> <span class="ty">button_size</span> height <span class="kw">at_least</span> <span class="num">48</span>',
-  ),
+  ln(47, '  <span class="kw">contract</span>'),
   ln(
     48,
-    '    <span class="ty">button_size</span>.default height <span class="kw">is</span> <span class="num">56</span>',
+    '    <span class="kw">every</span> <span class="ty">button_size</span> height <span class="kw">at_least</span> <span class="num">45</span>',
   ),
   ln(
     49,
-    '    <span class="ty">button_size</span>.sm height <span class="kw">is</span> <span class="num">48</span>',
+    '    <span class="ty">button_size</span>.default height <span class="kw">is</span> <span class="num">56</span>',
   ),
   ln(
     50,
+    '    <span class="ty">button_size</span>.sm height <span class="kw">is</span> <span class="num">48</span>',
+  ),
+  ln(
+    51,
     '    <span class="ty">button_variant</span>.default class <span class="kw">contains</span> "bg-primary"',
   ),
-  ln(51, '    slot <span class="kw">is</span> "button"'),
-  ln(52, '  <span class="kw">end</span>'),
+  ln(52, '    slot <span class="kw">is</span> "button"'),
+  ln(53, '  <span class="kw">end</span>'),
 ].join("");
 const benchTerm =
   '<div class="cmd">$ mz contract primitives/button.mz</div>' +
@@ -216,13 +211,13 @@ const direction = [
   },
   {
     what: "A wider benchmark",
-    note: "UI against TypeScript with React as well as Dioxus and Leptos; backend against TypeScript, Python, Go, C++ and Rust. RFC-0009 designs it and is a draft. The React arm and the Mzizi backend arm are added and have never run; the other-language backend arms are not added yet, and nothing has been measured against any of them.",
+    note: "UI against TypeScript with React as well as Dioxus and Leptos; backend against TypeScript, Python, Go, C++ and Rust. RFC-0009 designs it and is a draft. The React arm ran in pilots 3 and 4, which separated no arms. The six backend arms, Mzizi's among them, exist and have never run, so nothing has been measured there.",
   },
 ];
 
 // What Mzizi is measured against: the benchmark's question, not its answers.
 // Every family and pin is RFC-0009 §1 and §2; every state is benchmarks/arms/
-// at mzizi-dev/mzizi 9a88e1d. "exists" means a directory under
+// at mzizi-dev/mzizi v0.24.0. "exists" means a directory under
 // benchmarks/arms/, "not added yet" means RFC-0009 proposes it and there is no
 // directory. Nothing here has a result; the results are benchmarks/results/.
 type Arm = {
@@ -248,10 +243,10 @@ const families: {
     arms: [
       { lang: "Rust · Dioxus 0.7.10", state: "exists" },
       { lang: "Rust · Leptos 0.8.21", state: "exists, never run" },
-      { lang: "TypeScript · React", state: "exists, never run" },
+      { lang: "TypeScript · React", state: "exists" },
     ],
     mzizi:
-      "The Mzizi arm exists. The React arm's pins are taken from the registry's lockfile.",
+      "The Mzizi arm exists. It ran beside React in pilots 3 and 4, on public tasks. The React arm's pins are taken from the registry's lockfile.",
   },
   {
     id: "backend",
@@ -261,14 +256,14 @@ const families: {
     input:
       "HTTP routing, validation, a small stateful service and error paths, from a spec.md, scored by HTTP probes that do not care what language answered.",
     arms: [
-      { lang: "TypeScript · Hono", state: "not added yet" },
-      { lang: "Python · FastAPI", state: "not added yet" },
-      { lang: "Go · net/http", state: "not added yet" },
-      { lang: "C++20 · cpp-httplib", state: "not added yet" },
-      { lang: "Rust · axum", state: "not added yet" },
+      { lang: "TypeScript · Hono", state: "exists, never run" },
+      { lang: "Python · FastAPI", state: "exists, never run" },
+      { lang: "Go · net/http", state: "exists, never run" },
+      { lang: "C++20 · cpp-httplib", state: "exists, never run" },
+      { lang: "Rust · axum", state: "exists, never run" },
     ],
     mzizi:
-      "The Mzizi arm, mzizi-be, exists, with the probe crate (mzprobe) and the first backend task, B1. It has never run: the runner does not score an episode with probes yet, and tasks B2–B5 are not written.",
+      "The Mzizi arm, mzizi-be, exists, with the probe crate (mzprobe) and five public development tasks, B1 to B5. It has never run. B4 and B5 have no Mzizi reference, because a service has no state and cannot read a request body.",
   },
   {
     id: "ui-port",
@@ -317,7 +312,7 @@ const toolchain = [
     name: "benchmarks/",
     href: "https://github.com/mzizi-dev/mzizi/tree/main/benchmarks",
     kind: "Phase 0 benchmark",
-    note: "The Phase 0 benchmark harness (not the harness at the language's core), the runner, the mzizi, dioxus, leptos, react and mzizi-be arms, the backend probe crate (mzprobe) with task B1, an open-weight setup and the kill-criterion driver. It scored all four pilots. The held-out task set is not written yet, and will be private by design.",
+    note: "The Phase 0 benchmark harness (not the harness at the language's core), the runner, ten arms (mzizi, dioxus, leptos and react for UI; mzizi-be, ts, python, go, cpp and rust for the backend), the backend probe crate (mzprobe) with public tasks B1 to B5, an open-weight setup and the kill-criterion driver. It scored all four pilots. The held-out task set is not written yet, and will be private by design.",
   },
   {
     name: "mcp.mzizi.dev",
@@ -370,13 +365,13 @@ const toolchain = [
       />
       <div class="bench-foot">
         Messages are verbatim from <code>mz contract</code>, checked against a
-        real run at <code>{MEASURED_COMMIT}</code> (now{" "}
+        real run at{" "}
         <a
           href={`https://github.com/mzizi-dev/mzizi/blob/${LANG_COMMIT}/primitives/button.mz`}
         >
           {LANG_COMMIT}
         </a>
-        , v0.12.0). The check is re-implemented in this page's script so you can
+        , v0.24.0. The check is re-implemented in this page's script so you can
         play with it. Each step changes a size's class and its height together (
         <code>h-12</code> and 48 to <code>h-11</code> and 44): change the height
         alone and <code>mz check</code> stops first, with MZ0313, because the
@@ -440,10 +435,10 @@ const toolchain = [
           components, in its toolchain: the <code>mz</code> compiler has a
           lexer, a recovering parser, a resolver, an agent diagnostic protocol
           with <code>mz fix</code> to apply its exact fixes, and a
-          content-addressed IR, and nine primitives are written in Mzizi itself.
-          Contract blocks are evaluated (see the bench above). The first backend
-          slice is in too: a <code>service</code> with HTTP routes and handlers,
-          which <code>mz contract</code> runs in process and{" "}
+          content-addressed IR, and twelve primitives are written in Mzizi
+          itself. Contract blocks are evaluated (see the bench above). The first
+          backend slice is in too: a <code>service</code> with HTTP routes and
+          handlers, which <code>mz contract</code> runs in process and{" "}
           <code>mz build</code> lowers to a local Rust + axum package that CI
           compiles, tests and serves. Since the 8 October release (#96), a{" "}
           <code>program</code> computes: <code>mz run</code> checks it, lowers
@@ -472,17 +467,16 @@ const toolchain = [
           <strong>The language harness is the spine of the language.</strong>{" "}
           Every feature a program has registers an entry in the compiler, and on{" "}
           <code>main</code>, <code>mz harness definition</code> prints them as
-          JSON: 197 entries, 79 distinct diagnostic codes, measured at{" "}
-          <code>2b36c8f</code> (now v0.12.0, <code>9766929</code>), unchanged
-          since v0.9.0; 49 codes are pending. Tests enforce that every code the
-          compiler can emit has an entry (or, for a component's or a service's
-          codes, is on a frozen pending list) and that every entry's examples
-          and triggers still do what they say. Each code's <code>say</code> text
-          and each feature's teaching text are written by hand and not compared
-          with the checker, and the plugin host and the generated skills are not
-          built. Whether an agent taught by the harness writes Mzizi more
-          reliably is a hypothesis the benchmark is designed to test; nothing
-          has measured it.
+          JSON: 199 entries, 81 of them diagnostic codes, measured at v0.24.0 (
+          <code>{LANG_COMMIT}</code>); 49 codes are pending. Tests enforce that
+          every code the compiler can emit has an entry (or, for a component's
+          or a service's codes, is on a frozen pending list) and that every
+          entry's examples and triggers still do what they say. Each code's{" "}
+          <code>say</code> text and each feature's teaching text are written by
+          hand and not compared with the checker, and the plugin host and the
+          generated skills are not built. Whether an agent taught by the harness
+          writes Mzizi more reliably is a hypothesis the benchmark is designed
+          to test; nothing has measured it.
         </p>
         <p>
           <strong>
@@ -550,8 +544,8 @@ const toolchain = [
           now come from the registry's lockfile, with the UI guides balanced to
           within 5%. The run still waits on: held-out tasks, in a private
           repository that does not exist yet; the <code>PLAN.md</code> itself;
-          the Leptos and React arms run end to end; and, for the backend family,
-          probe scoring in the runner, tasks B2–B5 and the other-language arms.
+          the Leptos arm run end to end; and, for the backend family, every arm
+          run end to end: all six exist, and none has run.
         </p>
         <p>
           <strong>
@@ -587,15 +581,15 @@ const toolchain = [
 
     <ul class="figs">
       <li class="fig">
-        <b>771</b>
-        <span>tests, 38 suites (770 pass, 1 ignored)</span>
+        <b>742</b>
+        <span>tests, 32 suites (all pass)</span>
       </li>
       <li class="fig">
-        <b>29</b>
-        <span>contract clauses in the nine primitives, all passing</span>
+        <b>67</b>
+        <span>contract clauses in the twelve primitives, all passing</span>
       </li>
       <li class="fig">
-        <b>33,540</b>
+        <b>35,315</b>
         <span>lines of Rust in the compiler</span>
       </li>
       <li class="fig">
@@ -605,26 +599,17 @@ const toolchain = [
     </ul>
     <p class="provenance">
       <span>
-        Compiler figures from a fresh build of <code>mzizi-dev/mzizi</code>{" "}
-        measured at <code>{MEASURED_COMMIT}</code>, a commit no longer in the
-        repository's history: the same release is <code>v0.12.0</code>,{" "}
+        Compiler figures from a fresh build of <code>mzizi-dev/mzizi</code> at{" "}
         <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
           <code>{LANG_COMMIT}</code>
-        </a>
-        , and <code>compiler/</code> is unchanged between it and{" "}
-        <code>main</code> (<code>f9bea2b</code>, v0.13.0). The test count was
-        {" re-measured at "}
-        <code>main</code> on 12 November 2026 on Linux (16 GB):{" "}
-        <code>cargo test --workspace</code> ran 771 tests in 38 suites (cargo's
-        result blocks, 30 of them holding tests); 770 passed, none failed, and
-        one is ignored because it needs <code>axum</code> and <code>tokio</code>{" "}
-        in the cargo cache (the language's <code>lowering</code> job runs it).
-        Lines in <code>compiler/src</code> (33,540, counted at <code>main</code>
-        ), the harness definition (197 entries, 49 pending codes, the same
-        SHA-256) and <code>mz contract</code> over <code>primitives/*.mz</code>{" "}
-        are as at <code>v0.12.0</code>. The earlier macOS run of 767 tests
-        killed one, a range too long to hold in memory; on this machine it
-        passed. Pilots from{" "}
+        </a>{" "}
+        (<code>v0.24.0</code>), measured on 22 December 2026 on Linux. The 742
+        tests are the compiler's and the benchmark harness's, in 32 suites
+        (cargo's result blocks, 29 of them holding tests); none failed and none
+        was ignored. The benchmark runner's and probe's tests were not run, so
+        the count is not comparable with the 771 this page gave before, for the
+        whole workspace. The line count is the compiler's source. The clauses
+        are the ones in the twelve primitives. Pilots from{" "}
         <a href="https://github.com/mzizi-dev/mzizi/tree/main/benchmarks/results">
           <code>benchmarks/results/</code>
         </a>
@@ -774,7 +759,7 @@ const toolchain = [
       <Card className="flow">
         <Badge variant="outline" className="mb-3">Today</Badge>
         <p>
-          <code>primitives/button.mz</code> says every size is at least 48px
+          <code>primitives/button.mz</code> says every size is at least 45px
           tall. Break one and <code>mz contract</code> names the line.
         </p>
       </Card>
@@ -1028,11 +1013,11 @@ const toolchain = [
     const resetBtn = document.getElementById("bench-reset");
     if (!srcEl || !termEl || !resetBtn) return;
 
-    // The real button.mz, lines 17-23 and 46-52 (mzizi-dev/mzizi@9a88e1d,
-    // unchanged since 0d91ccd). The class column is left out of the view; a
+    // The real button.mz, lines 17-23 and 47-53 (mzizi-dev/mzizi v0.24.0,
+    // 52cc7c0). The class column is left out of the view; a
     // step stands for editing the class and the height together, since a
     // height that disagrees with its class is MZ0313 at check time.
-    // Line 45's own comment is left out of this abbreviated view only —
+    // The comment above the contract is left out of this abbreviated view only —
     // it doesn't affect the contract, and it ran long enough to force
     // horizontal scroll on a panel this narrow.
     const order = ["default", "sm", "lg", "icon", "icon_sm"];
@@ -1048,21 +1033,21 @@ const toolchain = [
 
     function evaluate() {
       const fails = [];
-      const low = order.filter((k) => h[k] < 48);
+      const low = order.filter((k) => h[k] < 45);
       if (low.length) {
         fails.push({
-          ln: 47,
+          ln: 48,
           msg:
-            "`every button_size height at_least 48` does not hold — `" +
+            "`every button_size height at_least 45` does not hold — `" +
             low[0] +
             "` is " +
             h[low[0]] +
-            ", below 48",
+            ", below 45",
         });
       }
       if (h.default !== 56) {
         fails.push({
-          ln: 48,
+          ln: 49,
           msg:
             "`button_size.default height is 56` does not hold — it is " +
             h.default +
@@ -1071,7 +1056,7 @@ const toolchain = [
       }
       if (h.sm !== 48) {
         fails.push({
-          ln: 49,
+          ln: 50,
           msg:
             "`button_size.sm height is 48` does not hold — it is " +
             h.sm +
@@ -1104,7 +1089,7 @@ const toolchain = [
         '  <span class="kw">enum</span> <span class="ty">button_size</span>',
       );
       order.forEach(function (k, i) {
-        const low = h[k] < 48;
+        const low = h[k] < 45;
         src +=
           '<div class="bench-size' +
           (low ? " fail" : "") +
@@ -1126,28 +1111,28 @@ const toolchain = [
       });
       src += line(23, '  <span class="kw">end</span>');
       src += line("&#8942;", "");
-      src += line(46, '  <span class="kw">contract</span>');
-      src += line(
-        47,
-        '    <span class="kw">every</span> <span class="ty">button_size</span> height <span class="kw">at_least</span> <span class="num">48</span>',
-        bad[47] ? "fail-ln" : "",
-      );
+      src += line(47, '  <span class="kw">contract</span>');
       src += line(
         48,
-        '    <span class="ty">button_size</span>.default height <span class="kw">is</span> <span class="num">56</span>',
+        '    <span class="kw">every</span> <span class="ty">button_size</span> height <span class="kw">at_least</span> <span class="num">45</span>',
         bad[48] ? "fail-ln" : "",
       );
       src += line(
         49,
-        '    <span class="ty">button_size</span>.sm height <span class="kw">is</span> <span class="num">48</span>',
+        '    <span class="ty">button_size</span>.default height <span class="kw">is</span> <span class="num">56</span>',
         bad[49] ? "fail-ln" : "",
       );
       src += line(
         50,
+        '    <span class="ty">button_size</span>.sm height <span class="kw">is</span> <span class="num">48</span>',
+        bad[50] ? "fail-ln" : "",
+      );
+      src += line(
+        51,
         '    <span class="ty">button_variant</span>.default class <span class="kw">contains</span> "bg-primary"',
       );
-      src += line(51, '    slot <span class="kw">is</span> "button"');
-      src += line(52, '  <span class="kw">end</span>');
+      src += line(52, '    slot <span class="kw">is</span> "button"');
+      src += line(53, '  <span class="kw">end</span>');
       srcEl.innerHTML = src;
 
       let out = '<div class="cmd">$ mz contract primitives/button.mz</div>';
