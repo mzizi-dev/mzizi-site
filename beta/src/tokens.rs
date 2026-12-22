@@ -589,9 +589,9 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
                 let small = l
                     .query
                     .as_ref()
-                    .map(|q| format!(" <small>{}</small>", e(q)))
+                    .map(|q| format!("<small>{}</small>", e(q)))
                     .unwrap_or_default();
-                format!("<th scope=\"col\">{}{small}</th>", l.label)
+                format!("<th scope=\"col\">{} {small}</th>", l.label)
             })
             .collect();
         let rows: String = SIZE_ROLES
