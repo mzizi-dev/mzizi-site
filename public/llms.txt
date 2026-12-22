@@ -319,11 +319,12 @@ Versions on 2026-11-17 (read the registries before repeating one):
   skills are in four categories: `mzizi-language` (language), `mzizi-design` and
   `mukoko-design` (design), `mzizi-roots`, `mzizi-backend`, `mzizi-architecture` and
   `discoverability` (build), and `digital-hygiene`, `progress-report`, `ship-release`,
-  `registry-propagation` and `pr-gates` (dev). Two Claude Code plugins carry them
-  (`/plugin marketplace add mzizi-dev/mzizi-registry`): the public `mzizi` plugin, and the
-  `mzizi-dev` plugin with the five dev skills, its scripts and hooks. mzizi-registry#520,
-  still open, would make it installable in Codex. A client that installs nothing gets the
-  skills from `get_skills`. How to connect each AI client (Claude, ChatGPT, Codex, the Claude
+  `registry-propagation` and `pr-gates` (dev). Two plugins in
+  <https://github.com/mzizi-dev/mzizi-plugin> carry them: the public `mzizi` plugin for Claude
+  Code (`/plugin marketplace add mzizi-dev/mzizi-plugin`, `/plugin install mzizi@mzizi`) and
+  Codex (`codex plugin marketplace add mzizi-dev/mzizi-plugin`, `codex plugin add mzizi@mzizi`),
+  and the `mzizi-dev` plugin for Claude Code with the five dev skills, its scripts and
+  hooks. A client that installs nothing gets the skills from `get_skills`. How to connect each AI client (Claude, ChatGPT, Codex, the Claude
   and OpenAI APIs, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf):
   <https://docs.mzizi.dev/toolchain/connect>
 - `@nyuchi/mzizi-cli` **0.14.1**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`

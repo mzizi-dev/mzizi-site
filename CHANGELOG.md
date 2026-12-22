@@ -24,14 +24,21 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ### Changed — the Bundu Order sizes, 42px buttons on a phone and Mzizi's own icons (2026-12-22)
 
-The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and the `@bundu/ui` release that carries it.
+The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and `@bundu/ui` 0.20.0 (was 0.17.0), which carries it.
 
 - **Changed, every page:** on a touch screen buttons and nav pills are drawn 42px tall inside the same 45px hit area, and fields 45px. On a desktop the large control goes from 41px to 42px, and the other sizes stay. Page margins step 17, 28, 35 and 42px from a phone to a wide desktop, spacing moves by 1 to 6px onto the ladder, and the icons are Mzizi's own.
 - **Changed, `/spacing`:** the touch control sizes, the two wider page margins and the general ladder are in the tables, with a "Changes in 4.53" section. The specimen's buttons use the control role.
 - **Changed, `/bundu-floor`:** says what a button is drawn at (42px) as distinct from what a finger can hit (45px), and that 49px is for hero buttons and calls to action.
 - **Changed, `/tokens`:** the button sentence reads its height from the API's component spec, not from the touch target.
 - **Changed, `llms.txt`:** the same sizes, the ladder and the name of the number rule, the Bundu Order. It also said the gap between controls has a 7px dense step; it has none.
-- **Checks:** `verify-rendered.py` expects the registry's current counts (698 components, 413 primitives, 95 pages), and allows the OAuth error code in the printed source of `server-m2m`.
+
+### Changed — the plugins install from mzizi-dev/mzizi-plugin (2026-12-22)
+
+The skills page and `llms.txt` give the plugins' new repository, and the Codex install beside the Claude Code one. Plugins installed from `mzizi-dev/mzizi-registry` keep updating.
+
+### Changed — 698 components, after registry 4.52.0 (2026-12-22)
+
+The API now serves registry 4.52.0, so the site renders 698 component cards and pages (was 693), with 413 in N2 (was 412) and 95 in N6 (was 93). The expected counts in `scripts/verify-rendered.py`, `AGENTS.md` and `README.md` follow. The check for the old "invalid_token" claim skips the `server-m2m` page, whose source code contains that standard OAuth error.
 
 ### Changed — latest stable dependencies and Astro formatter migration (2026-12-21)
 

@@ -564,14 +564,13 @@ stale = {
     "written but not published": "mz add ships in @nyuchi/mzizi-cli 0.6.0",
     "mzizi-registry.nyuchi.workers.dev/components": "component pages are served here",
 }
-# A component page prints the component's own source, and server-m2m's source
-# returns the OAuth error code "invalid_token". That is code, not a claim.
-shown_in_source = {("invalid_token", "components/server-m2m.html")}
 built = [p for p in DIST.rglob("*") if p.suffix in (".html", ".txt", ".json") and "pagefind" not in p.parts]
+# server-m2m is a server helper whose source answers a bad token with this standard OAuth
+# error. Its page prints that source, which says nothing about the MCP server.
+prints_it = {"invalid_token": {"components/server-m2m.html"}}
 for phrase, why in stale.items():
-    hits = [str(p.relative_to(DIST)) for p in built
-            if phrase in p.read_text(encoding="utf-8")
-            and (phrase, str(p.relative_to(DIST))) not in shown_in_source]
+    hits = [str(p.relative_to(DIST)) for p in built if phrase in p.read_text(encoding="utf-8")]
+    hits = [h for h in hits if h not in prints_it.get(phrase, set())]
     check("dist/", f"no page says “{phrase}” — {why}", not hits, ", ".join(hits[:5]))
 
 # The same idea for facts that break across tags or lines, matched against each
