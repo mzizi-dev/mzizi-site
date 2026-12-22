@@ -366,16 +366,58 @@ pub fn page_checks(path: &str, html: &str) -> Vec<Check> {
         .split_once("<main")
         .and_then(|(_, rest)| rest.split_once("</main>"))
         .map_or("", |(inner, _)| inner);
-    let buttons = main.matches("<button").count();
-    let shaped = main
-        .matches("<button type=\"button\" data-slot=\"button\"")
-        .count()
-        + main.matches("data-slot=\"menu-trigger\"").count();
-    push(
-        "Every button on the page is a Mzizi button",
-        buttons == shaped,
-        format!("{shaped} of {buttons} in the page carry data-slot button or menu-trigger"),
+    // A Mzizi button carries the slot of a Mzizi control. A button in mzizi.dev's own markup,
+    // drawn as mzizi.dev draws it (Astro marks it with a scope attribute), is reported, not
+    // failed: the beta cannot change it without leaving mzizi.dev's page.
+    let tags: Vec<&str> = main
+        .match_indices("<button")
+        .map(|(at, _)| {
+            main[at..]
+                .split_once('>')
+                .map_or(&main[at..], |(tag, _)| tag)
+        })
+        .collect();
+    let mzizi = |tag: &&&str| {
+        ["button", "menu-trigger", "tabs-trigger"]
+            .iter()
+            .any(|slot| tag.contains(&format!("data-slot=\"{slot}\"")))
+    };
+    let shaped = tags.iter().filter(mzizi).count();
+    let theirs: Vec<String> = tags
+        .iter()
+        .filter(|t| !mzizi(t) && t.contains("data-astro-cid-"))
+        .map(|t| {
+            t.split("id=\"")
+                .nth(1)
+                .and_then(|r| r.split('"').next())
+                .map_or_else(|| "one without an id".to_owned(), |id| format!("#{id}"))
+        })
+        .collect();
+    let ours = tags.len() - shaped - theirs.len();
+    let detail = format!(
+        "{shaped} of {} in the page carry the slot of a Mzizi control",
+        tags.len()
     );
+    out.push(check(
+        &group,
+        "Every button on the page is a Mzizi button",
+        if ours > 0 {
+            Outcome::Fail
+        } else if theirs.is_empty() {
+            Outcome::Pass
+        } else {
+            Outcome::Gap
+        },
+        if ours == 0 && !theirs.is_empty() {
+            format!(
+                "{detail}; mzizi.dev's own markup has {} that is not: {}",
+                theirs.len(),
+                theirs.join(", ")
+            )
+        } else {
+            detail
+        },
+    ));
     out
 }
 

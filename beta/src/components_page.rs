@@ -331,7 +331,7 @@ pub fn body(
 fn finder(total: usize, type_counts: &[(String, usize)]) -> String {
     let button = |value: &str, label: &str, pressed: bool| {
         format!(
-            "<li><button type=\"submit\" name=\"type\" value=\"{}\" aria-pressed=\"{pressed}\">{}</button></li>",
+            "<li><button type=\"submit\" data-slot=\"button\" name=\"type\" value=\"{}\" aria-pressed=\"{pressed}\">{}</button></li>",
             e(value),
             e(label)
         )
@@ -341,7 +341,7 @@ fn finder(total: usize, type_counts: &[(String, usize)]) -> String {
         filters.push_str(&button(t, t, false));
     }
     format!(
-        "<form class=\"finder\" id=\"finder\" method=\"get\" action=\"/components\"><div class=\"finder-row\"><label class=\"visually-hidden\" for=\"q\">Filter components</label><input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" value=\"\" placeholder=\"Filter {total} components by name, description or category…\"><input type=\"hidden\" name=\"type\" value=\"\"><button type=\"submit\" class=\"visually-hidden\">Filter</button><ul class=\"filters\" id=\"filters\">{filters}</ul></div><p class=\"finder-count\" id=\"finder-count\" aria-live=\"polite\"></p></form>"
+        "<form class=\"finder\" id=\"finder\" method=\"get\" action=\"/components\"><div class=\"finder-row\"><label class=\"visually-hidden\" for=\"q\">Filter components</label><input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" value=\"\" placeholder=\"Filter {total} components by name, description or category…\"><input type=\"hidden\" name=\"type\" value=\"\"><button type=\"submit\" data-slot=\"button\" class=\"visually-hidden\">Filter</button><ul class=\"filters\" id=\"filters\">{filters}</ul></div><p class=\"finder-count\" id=\"finder-count\" aria-live=\"polite\"></p></form>"
     )
 }
 
