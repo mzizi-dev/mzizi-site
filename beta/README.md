@@ -1,21 +1,28 @@
 # beta.mzizi.dev
 
-A small native Rust server that shows new Mzizi components and the visual
-identity, and runs Mzizi's own checks against them. It is built on Mzizi Roots
-(no Dioxus) and serves plain HTML and CSS. No JavaScript runs on the server or
-in the page.
+mzizi.dev, drawn and served by Rust. The beta wears mzizi.dev's own header,
+menu, page head and footer, on mzizi.dev's own stylesheet, and shows new Mzizi
+components and the visual identity inside them. It is built on Mzizi Roots (no
+Dioxus) and serves plain HTML and CSS. No JavaScript runs on the server or in
+the page: the menu and search panel open with the HTML popover attribute, and
+search is answered by the server.
 
 ## What it does
 
 - **Builds:** `cargo build` renders every page from Mzizi Roots and the
-  registry stylesheets pinned in `registry.rev`.
-- **Checks:** before serving, it checks every page for the shell, the tree mark
-  and the Bundu floor (hit regions, gaps, text sizes, contrast). It refuses to
-  start if a page fails.
+  registry pinned in `registry.rev`, in the chrome from `src/chrome.rs`.
+- **Matches mzizi.dev:** `scripts/site-assets.sh` builds mzizi.dev's stylesheet
+  from `src/styles/site.css` (Tailwind over `@bundu/ui`, the one step that is
+  not Rust) and three of its pages. `mzizi-beta check` holds the Rust header,
+  menu, page head and footer against those pages and fails on any difference.
+- **Checks:** every page is checked for the shell, the mark and the Bundu
+  floor (hit regions, gaps, text sizes, contrast). The server refuses to start
+  if a page fails.
 - **Suites:** the image build runs the Mzizi Roots tests, the beta's own tests
   and `mz floor`, and publishes the results at `/checks.tsv` and `/logs/`.
-- **Serves:** an axum server on port 8080, GET and HEAD only, with `/healthz`
-  for the container health check.
+- **Serves:** an axum server on port 8080, GET and HEAD only, with `/search`
+  and `/healthz`. Pages live at mzizi.dev's paths, such as `/components`; a
+  page mzizi.dev has and the beta does not draw yet links to mzizi.dev.
 
 ## Run it locally
 
@@ -23,9 +30,10 @@ in the page.
 cd beta
 git clone https://github.com/mzizi-dev/mzizi-registry registry
 git -C registry checkout "$(cat registry.rev)"
+scripts/site-assets.sh .. data/site   # needs pnpm; mzizi.dev's stylesheet
 cargo test
-cargo run -- check
-cargo run -- serve   # http://localhost:8080
+BETA_DATA=data cargo run -- check
+BETA_DATA=data cargo run -- serve      # http://localhost:8080
 ```
 
 `registry/` is gitignored. To test against a local registry checkout, point a
@@ -53,3 +61,10 @@ Create an application from this repository with these settings:
 - **Health check:** built into the image (`mzizi-beta healthcheck`)
 
 To move the beta to a newer registry, change `registry.rev` in a pull request.
+
+## Until the container serves
+
+`cf-build.sh` and `wrangler.jsonc` build the same pages as static files for the
+Cloudflare Worker `mzizi-beta`, which serves beta.mzizi.dev until the Coolify
+app does. On that host `/search` lists every page instead of answering a query.
+Retire both once beta.mzizi.dev points at the container.

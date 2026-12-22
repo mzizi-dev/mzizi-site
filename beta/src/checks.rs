@@ -347,8 +347,8 @@ pub fn page_checks(path: &str, html: &str) -> Vec<Check> {
     );
     push(
         "Skip link to the page",
-        html.contains("data-slot=\"skip-link\" href=\"#main\""),
-        "data-slot=\"skip-link\" targets #main".to_owned(),
+        html.contains("<a class=\"skip\" href=\"#main\">"),
+        "the skip link targets #main".to_owned(),
     );
     let h1 = html.matches("<h1").count();
     push("One h1", h1 == 1, format!("{h1} found"));
@@ -359,18 +359,22 @@ pub fn page_checks(path: &str, html: &str) -> Vec<Check> {
     );
     push(
         "Wordmark spelled Mzizi",
-        html.contains("<span data-slot=\"brand-name\">Mzizi Beta</span>"),
-        "brand-name reads \"Mzizi Beta\"".to_owned(),
+        html.contains("height=\"24\">Mzizi</a>"),
+        "the wordmark reads \"Mzizi\"".to_owned(),
     );
-    let buttons = html.matches("<button").count();
-    let shaped = html
+    let main = html
+        .split_once("<main")
+        .and_then(|(_, rest)| rest.split_once("</main>"))
+        .map_or("", |(inner, _)| inner);
+    let buttons = main.matches("<button").count();
+    let shaped = main
         .matches("<button type=\"button\" data-slot=\"button\"")
         .count()
-        + html.matches("data-slot=\"menu-trigger\"").count();
+        + main.matches("data-slot=\"menu-trigger\"").count();
     push(
-        "Every button is a Mzizi button",
+        "Every button on the page is a Mzizi button",
         buttons == shaped,
-        format!("{shaped} of {buttons} carry data-slot button or menu-trigger"),
+        format!("{shaped} of {buttons} in the page carry data-slot button or menu-trigger"),
     );
     out
 }

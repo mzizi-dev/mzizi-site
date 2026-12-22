@@ -3,15 +3,19 @@
 //! ```text
 //! mzizi-beta [serve]                         serve on $BETA_LISTEN (default 0.0.0.0:8080)
 //! mzizi-beta check                           render every page, print the checks, fail on a page
+//!                                            or on a difference from mzizi.dev's chrome
 //! mzizi-beta suites --registry DIR --beta DIR --out DIR
 //!                                            run the test suites and record them (image build)
 //! mzizi-beta healthcheck                     ask the running server for /healthz (container)
+//! mzizi-beta export DIR                      write every page and file to DIR, for static hosting
 //! ```
 //!
 //! The server reads the suites' results from `$BETA_DATA` (default `/srv/beta`) when it starts,
-//! and refuses to start if a page fails the shell or identity checks.
+//! and mzizi.dev's stylesheet and reference pages from `$BETA_DATA/site` (written by
+//! `scripts/site-assets.sh`). It refuses to start if a page fails the shell or identity checks.
 
 mod checks;
+mod chrome;
 mod css;
 mod icons;
 mod server;
@@ -75,9 +79,84 @@ fn load_data(dir: &str) -> (Vec<checks::Check>, BTreeMap<String, Vec<u8>>) {
     (suites, logs)
 }
 
+/// mzizi.dev's stylesheet and its reference pages, from `$BETA_DATA/site`.
+fn load_site_assets(dir: &str) -> site::SiteAssets {
+    let dir = PathBuf::from(dir).join("site");
+    let css = fs::read_to_string(dir.join("site.css")).unwrap_or_default();
+    if css.is_empty() {
+        eprintln!(
+            "mzizi-beta: no site.css in {}: run scripts/site-assets.sh; pages will be unstyled",
+            dir.display()
+        );
+    }
+    let mut reference = Vec::new();
+    if let Ok(entries) = fs::read_dir(dir.join("reference")) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if let (Some(stem), Ok(html)) =
+                (name.strip_suffix(".html"), fs::read_to_string(entry.path()))
+            {
+                reference.push((stem.to_owned(), html));
+            }
+        }
+    }
+    reference.sort();
+    site::SiteAssets { css, reference }
+}
+
+fn render_all() -> (site::Rendered, BTreeMap<String, Vec<u8>>) {
+    let data = env_or("BETA_DATA", DEFAULT_DATA);
+    let (suites, logs) = load_data(&data);
+    let assets = load_site_assets(&data);
+    (site::render(build_info(), suites, &assets), logs)
+}
+
+/// Writes every page and file to `dir` for static hosting: `/` as `index.html`, a page such as
+/// `/components` as `components.html`, the 404 page as `404.html`, and `/search` as the index of
+/// every page (a static host cannot answer a query).
+fn export(dir: &str) -> ExitCode {
+    let (site, logs) = render_all();
+    report(&site);
+    if site.pages_failed() {
+        return ExitCode::FAILURE;
+    }
+    let root = PathBuf::from(dir);
+    let write = |path: &str, body: &[u8]| -> std::io::Result<()> {
+        let relative = match path {
+            "/" => "index.html".to_owned(),
+            p if p.contains('.') || p.starts_with("/_") => p.trim_start_matches('/').to_owned(),
+            p => format!("{}.html", p.trim_start_matches('/')),
+        };
+        let target = root.join(relative);
+        if let Some(parent) = target.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::write(target, body)
+    };
+    let mut result = Ok(());
+    for (path, asset) in &site.files {
+        result = result.and(write(path, &asset.body));
+    }
+    for (path, body) in &logs {
+        result = result.and(write(path, body));
+    }
+    // The same headers the server sends, for a static host that reads `_headers`.
+    let headers = "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n";
+    result = result
+        .and(write("/_headers", headers.as_bytes()))
+        .and(write("/404.html", &site.not_found.body))
+        .and(write("/search", site.search("").as_bytes()));
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("mzizi-beta: export: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
 fn serve() -> ExitCode {
-    let (suites, logs) = load_data(&env_or("BETA_DATA", DEFAULT_DATA));
-    let site = site::render(build_info(), suites);
+    let (site, logs) = render_all();
     if site.pages_failed() {
         report(&site);
         eprintln!("mzizi-beta: a page failed the shell or identity checks; not serving");
@@ -127,10 +206,13 @@ fn report(site: &site::Rendered) {
 }
 
 fn check() -> ExitCode {
-    let (suites, _) = load_data(&env_or("BETA_DATA", DEFAULT_DATA));
-    let site = site::render(build_info(), suites);
+    let (site, _) = render_all();
     report(&site);
-    if site.pages_failed() {
+    let drifted = site
+        .checks
+        .iter()
+        .any(|c| c.group == "Same as mzizi.dev" && c.outcome == Outcome::Fail);
+    if site.pages_failed() || drifted {
         ExitCode::FAILURE
     } else {
         ExitCode::SUCCESS
@@ -168,6 +250,13 @@ fn main() -> ExitCode {
         None | Some("serve") => serve(),
         Some("check") => check(),
         Some("healthcheck") => healthcheck(),
+        Some("export") => match args.get(1) {
+            Some(dir) => export(dir),
+            None => {
+                eprintln!("usage: mzizi-beta export DIR");
+                ExitCode::FAILURE
+            }
+        },
         Some("suites") => {
             let flag = |name: &str| {
                 args.iter()
@@ -193,7 +282,7 @@ fn main() -> ExitCode {
         }
         Some(other) => {
             eprintln!(
-                "mzizi-beta: unknown command {other}; use serve, check, suites or healthcheck"
+                "mzizi-beta: unknown command {other}; use serve, check, export, suites or healthcheck"
             );
             ExitCode::FAILURE
         }

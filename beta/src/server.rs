@@ -1,9 +1,10 @@
 //! The HTTP server: axum on tokio, answering from the pages rendered at start.
 //!
-//! `GET` and `HEAD` only. A page path without its trailing slash is redirected to it. `/healthz`
-//! answers `ok` for the container's health check. Every response says it is not for search
-//! engines (`X-Robots-Tag`), and pages carry a strict Content Security Policy: there is no script
-//! anywhere on the site.
+//! `GET` and `HEAD` only. Pages live at paths without a trailing slash, as on mzizi.dev, and a
+//! path with one is redirected. `/search?q=` is answered here, from the rendered pages.
+//! `/healthz` answers `ok` for the container's health check. Every response says it is not for
+//! search engines (`X-Robots-Tag`), and pages carry a strict Content Security Policy: there is no
+//! script anywhere on the site, and the only other origins are mzizi.dev's web fonts.
 
 use std::collections::BTreeMap;
 use std::net::SocketAddr;
@@ -25,8 +26,9 @@ pub struct Served {
     pub logs: BTreeMap<String, Vec<u8>>,
 }
 
-const CSP: &str = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; \
-form-action 'none'; frame-ancestors 'none'";
+const CSP: &str = "default-src 'none'; style-src 'self' https://fonts.googleapis.com; \
+font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'self'; \
+frame-ancestors 'none'";
 
 fn respond(status: StatusCode, asset: &Asset, head: bool) -> Response {
     let body = if head {
@@ -94,6 +96,18 @@ async fn handle(State(served): State<Arc<Served>>, method: Method, uri: Uri) -> 
     if path == "/healthz" {
         return plain(StatusCode::OK, "ok\n");
     }
+    if path == "/search" {
+        let query = uri
+            .query()
+            .and_then(|q| q.split('&').find_map(|pair| pair.strip_prefix("q=")))
+            .map(decode)
+            .unwrap_or_default();
+        let asset = Asset {
+            content_type: "text/html; charset=utf-8",
+            body: served.site.search(&query).into_bytes(),
+        };
+        return respond(StatusCode::OK, &asset, head);
+    }
     if let Some(asset) = served.site.files.get(path) {
         return respond(StatusCode::OK, asset, head);
     }
@@ -104,16 +118,40 @@ async fn handle(State(served): State<Arc<Served>>, method: Method, uri: Uri) -> 
         };
         return respond(StatusCode::OK, &asset, head);
     }
-    // `/components` to `/components/`, for pages only.
-    let with_slash = format!("{path}/");
-    if served.site.files.contains_key(&with_slash) {
+    // `/components/` to `/components`, as mzizi.dev does.
+    let without = path.trim_end_matches('/');
+    if without != path && !without.is_empty() && served.site.files.contains_key(without) {
         let mut response = plain(StatusCode::PERMANENT_REDIRECT, "");
-        if let Ok(location) = HeaderValue::from_str(&with_slash) {
+        if let Ok(location) = HeaderValue::from_str(without) {
             response.headers_mut().insert(header::LOCATION, location);
         }
         return response;
     }
     respond(StatusCode::NOT_FOUND, &served.site.not_found, head)
+}
+
+/// A query string value: `+` as a space and `%XX` escapes, with anything malformed kept as is.
+fn decode(raw: &str) -> String {
+    let bytes = raw.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'+' => out.push(b' '),
+            b'%' if i + 2 < bytes.len() && raw.is_char_boundary(i + 3) => {
+                match u8::from_str_radix(&raw[i + 1..i + 3], 16) {
+                    Ok(b) => {
+                        out.push(b);
+                        i += 2;
+                    }
+                    Err(_) => out.push(b'%'),
+                }
+            }
+            b => out.push(b),
+        }
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).chars().take(100).collect()
 }
 
 /// Serves until SIGTERM or Ctrl-C.

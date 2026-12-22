@@ -10,11 +10,9 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
 use crate::checks::{self, Check, MINERALS, Outcome};
+use crate::chrome;
 use crate::css;
 use crate::icons;
-use mzizi_roots::components::docs_shell::{
-    self, Accent, Brand, FooterColumn, ShellLink, SidebarGroup, SidebarItem,
-};
 use mzizi_roots::components::{
     alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator,
 };
@@ -28,9 +26,6 @@ pub mod registry {
     pub const FLOOR_MIN: &str = include_str!("../registry/styles/pattern/dist/floor.min.css");
     /// `styles/pattern/dist/mzizi-theme.min.css`.
     pub const THEME_MIN: &str = include_str!("../registry/styles/pattern/dist/mzizi-theme.min.css");
-    /// `styles/pattern/dist/docs-shell.min.css`.
-    pub const DOCS_SHELL_MIN: &str =
-        include_str!("../registry/styles/pattern/dist/docs-shell.min.css");
     /// `styles/pattern/tokens.css`, read for the token, floor and contrast checks.
     pub const TOKENS: &str = include_str!("../registry/styles/pattern/tokens.css");
     /// `styles/pattern/mzizi-theme.css`, read for the pill check.
@@ -43,14 +38,48 @@ pub mod registry {
 }
 
 /// The Mzizi mark, the one mzizi.dev shows: `public/brand/mzizi-mark.svg` in this repository.
+#[cfg(test)]
 pub const MARK_SVG: &str = include_str!("../../public/brand/mzizi-mark.svg");
 
 /// The stylesheets in load order, as `(served name, contents)`: tokens, floor, theme, docs shell.
-pub const SHEETS: [(&str, &str); 4] = [
+pub const SHEETS: [(&str, &str); 3] = [
     ("tokens.min.css", registry::TOKENS_MIN),
     ("floor.min.css", registry::FLOOR_MIN),
     ("mzizi-theme.min.css", registry::THEME_MIN),
-    ("docs-shell.min.css", registry::DOCS_SHELL_MIN),
+];
+
+/// The files mzizi.dev serves from `public/` that the chrome uses: the icons and the manifest.
+const PUBLIC: [(&str, &str, &[u8]); 6] = [
+    (
+        "/favicon.svg",
+        "image/svg+xml",
+        include_bytes!("../../public/favicon.svg"),
+    ),
+    (
+        "/favicon.ico",
+        "image/x-icon",
+        include_bytes!("../../public/favicon.ico"),
+    ),
+    (
+        "/favicon-32.png",
+        "image/png",
+        include_bytes!("../../public/favicon-32.png"),
+    ),
+    (
+        "/apple-touch-icon.png",
+        "image/png",
+        include_bytes!("../../public/apple-touch-icon.png"),
+    ),
+    (
+        "/site.webmanifest",
+        "application/manifest+json",
+        include_bytes!("../../public/site.webmanifest"),
+    ),
+    (
+        "/brand/mzizi-mark.svg",
+        "image/svg+xml",
+        include_bytes!("../../public/brand/mzizi-mark.svg"),
+    ),
 ];
 
 const SHOWN: [&str; 9] = [
@@ -182,8 +211,18 @@ pub struct Build {
     pub sha: String,
 }
 
-/// Where the beta's own source lives, linked from the header and the footer.
+/// Where the beta's own source lives.
 const SOURCE_URL: &str = "https://github.com/mzizi-dev/mzizi-site/tree/main/beta";
+
+/// mzizi.dev's own stylesheet and the pages it renders, from `scripts/site-assets.sh`. The
+/// server reads them from its data directory when it starts.
+#[derive(Debug, Clone, Default)]
+pub struct SiteAssets {
+    /// The compiled `src/styles/site.css`, the stylesheet mzizi.dev serves.
+    pub css: String,
+    /// mzizi.dev's own render of some pages, as `(name, html)`, for the alignment check.
+    pub reference: Vec<(String, String)>,
+}
 
 struct Site {
     build: Build,
@@ -194,167 +233,78 @@ struct Site {
     suites: Vec<Check>,
 }
 
-/// A page: its path, its title, the sidebar entry it marks current, its body.
+/// A page: its path, its title, the paragraph under the title, its body.
 struct Page {
     path: &'static str,
     title: String,
-    nav: &'static str,
+    lede: &'static str,
     body: String,
 }
 
-const NAV: [(&str, &str); 5] = [
-    ("", "Overview"),
-    ("components/", "Components"),
-    ("identity/", "Identity"),
-    ("tokens/", "Tokens"),
-    ("checks/", "Checks"),
+/// The paths the beta renders itself. Every other mzizi.dev link goes to mzizi.dev.
+pub const SERVED: [&str; 6] = [
+    "/",
+    "/components",
+    "/identity",
+    "/tokens",
+    "/checks",
+    "/search",
 ];
 
+/// The stylesheets every page loads: the registry's (for the Roots specimens), then mzizi.dev's
+/// own, then the beta's layout for its specimens.
+const STYLESHEETS: [&str; 5] = [
+    "/assets/tokens.min.css",
+    "/assets/floor.min.css",
+    "/assets/mzizi-theme.min.css",
+    "/assets/site.css",
+    "/assets/beta.css",
+];
+
+fn chrome() -> chrome::Chrome<'static> {
+    chrome::Chrome {
+        served: &SERVED,
+        stylesheets: &STYLESHEETS,
+    }
+}
+
 impl Site {
-    fn href(&self, path: &str) -> String {
-        format!("/{path}")
-    }
-
-    fn brand(&self) -> Brand {
-        Brand {
-            name: "Mzizi Beta".to_owned(),
-            href: self.href(""),
-            mark: vec![el(
-                "img",
-                &[
-                    ("src", &self.href("assets/mzizi-mark.svg")),
-                    ("alt", ""),
-                    ("width", "28"),
-                    ("height", "28"),
-                    ("data-slot", "beta-mark"),
-                ],
-                vec![],
-            )],
-        }
-    }
-
     fn shell(&self, page: &Page) -> String {
-        let nav = NAV
-            .iter()
-            .map(|(path, label)| ShellLink {
-                label: (*label).to_owned(),
-                href: self.href(path),
-                current: *path == page.nav,
-                external: false,
-            })
-            .collect();
-        let sidebar = vec![
-            SidebarGroup {
-                label: "Beta".to_owned(),
-                items: NAV
-                    .iter()
-                    .map(|(path, label)| SidebarItem {
-                        label: (*label).to_owned(),
-                        href: self.href(path),
-                        current: *path == page.nav,
-                        children: Vec::new(),
-                    })
-                    .collect(),
-            },
-            SidebarGroup {
-                label: "Mzizi".to_owned(),
-                items: vec![
-                    SidebarItem {
-                        label: "mzizi.dev".to_owned(),
-                        href: "https://mzizi.dev/".to_owned(),
-                        ..SidebarItem::default()
-                    },
-                    SidebarItem {
-                        label: "Docs".to_owned(),
-                        href: "https://docs.mzizi.dev/".to_owned(),
-                        ..SidebarItem::default()
-                    },
-                ],
-            },
-        ];
-        let props = docs_shell::RenderProps {
-            brand: self.brand(),
-            accent: Some(Accent::Cobalt),
-            nav,
-            actions: vec![link_button("Source", SOURCE_URL, "outline")],
-            sidebar,
-            content: vec![txt(SLOT)],
-            footer_columns: vec![
-                FooterColumn {
-                    title: "Mzizi".to_owned(),
-                    links: vec![
-                        ShellLink {
-                            label: "mzizi.dev".to_owned(),
-                            href: "https://mzizi.dev/".to_owned(),
-                            ..ShellLink::default()
-                        },
-                        ShellLink {
-                            label: "Docs".to_owned(),
-                            href: "https://docs.mzizi.dev/".to_owned(),
-                            ..ShellLink::default()
-                        },
-                    ],
-                },
-                FooterColumn {
-                    title: "Source".to_owned(),
-                    links: vec![ShellLink {
-                        label: "mzizi-site/beta".to_owned(),
-                        href: SOURCE_URL.to_owned(),
-                        external: true,
-                        ..ShellLink::default()
-                    }],
-                },
-            ],
-            legal: "Beta: work in progress, not for production. © 2026 Nyuchi".to_owned(),
-            ..docs_shell::RenderProps::default()
-        };
-        let body = docs_shell::render(&props).replacen(SLOT, &page.body, 1);
-        let mut head = String::new();
-        let _ = write!(
-            head,
-            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\
-<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\
-<meta name=\"robots\" content=\"noindex, nofollow\">\
-<meta name=\"color-scheme\" content=\"light dark\">\
-<title>{} · Mzizi Beta</title>\
-<link rel=\"icon\" href=\"{}\" type=\"image/svg+xml\">",
-            mzizi_roots::escape(&page.title),
-            self.href("assets/mzizi-mark.svg"),
-        );
-        for (sheet, _) in SHEETS {
-            let _ = write!(
-                head,
-                "<link rel=\"stylesheet\" href=\"{}\">",
-                self.href(&format!("assets/{sheet}"))
-            );
-        }
-        let _ = write!(
-            head,
-            "<link rel=\"stylesheet\" href=\"{}\"></head><body>",
-            self.href("assets/beta.css")
-        );
-        format!("{head}{body}</body></html>\n")
+        chrome().render(&chrome::Page {
+            path: page.path.to_owned(),
+            title: page.title.clone(),
+            description: page.lede.to_owned(),
+            eyebrow: Some("Beta".to_owned()),
+            lede: Some(page.lede.to_owned()),
+            wide: page.path != "/404",
+            crumbs: Vec::new(),
+            body: page.body.clone(),
+        })
     }
 
-    fn intro(&self, title: &str, lead: &str) -> String {
-        let h1 = html(&[el("h1", &[], vec![txt(title)])]);
-        let build = if self.build.sha.is_empty() {
+    /// Where this build came from, at the top of every page body.
+    fn build_line(&self) -> String {
+        let rev = &registry::REV.trim()[..7];
+        let text = if self.build.sha.is_empty() {
             format!(
-                "Built from {}, with the registry at {}.",
-                self.build.label,
-                &registry::REV.trim()[..7]
+                "Built from {}, with the registry at {rev}.",
+                self.build.label
             )
         } else {
             format!(
-                "Built from {} at {}, with the registry at {}.",
+                "Built from {} at {}, with the registry at {rev}. Source: ",
                 self.build.label,
                 &self.build.sha[..self.build.sha.len().min(7)],
-                &registry::REV.trim()[..7]
             )
         };
-        let lead = html(&[el("p", &[("data-slot", "beta-lead")], vec![txt(lead)])]);
-        let build = html(&[el("p", &[("data-slot", "beta-caption")], vec![txt(&build)])]);
-        format!("{h1}{lead}{build}")
+        html(&[el(
+            "p",
+            &[("data-slot", "beta-caption")],
+            vec![
+                txt(&text),
+                el("a", &[("href", SOURCE_URL)], vec![txt("mzizi-site/beta")]),
+            ],
+        )])
     }
 
     // ── Pages ──
@@ -372,8 +322,8 @@ impl Site {
             "div",
             &[("data-slot", "beta-actions")],
             vec![
-                link_button("See every check", &self.href("checks/"), "default"),
-                link_button("Components", &self.href("components/"), "outline"),
+                link_button("See every check", "/checks", "default"),
+                link_button("Components", "/components", "outline"),
             ],
         )]);
         let about = markdown(
@@ -386,15 +336,12 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
             2,
         );
         Page {
-            path: "",
-            title: "Overview".to_owned(),
-            nav: "",
+            path: "/",
+            title: "Mzizi beta".to_owned(),
+            lede: "A live test bed for new Mzizi components and the visual identity, drawn and served by Rust.",
             body: format!(
                 "{}{}{}",
-                self.intro(
-                    "Mzizi Beta",
-                    "A live test bed for new Mzizi components and the visual identity."
-                ),
+                self.build_line(),
                 section(
                     "summary",
                     "Checks on this build",
@@ -428,10 +375,7 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
     }
 
     fn components(&self) -> Page {
-        let mut body = self.intro(
-            "Components",
-            "The Mzizi Roots components, rendered in Rust in their states. Roots builds are unstyled by rule; the look comes from the registry's stylesheets.",
-        );
+        let mut body = self.build_line();
 
         // Button: the Mzizi look exists (mzizi-theme.css + floor.css).
         let mut buttons = Vec::new();
@@ -658,22 +602,19 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
         ));
 
         Page {
-            path: "components/",
-            title: "Components".to_owned(),
-            nav: "components/",
+            path: "/components",
+            title: "Components in Rust".to_owned(),
+            lede: "The Mzizi Roots components, rendered in Rust in their states. Roots builds are unstyled by rule; the look comes from the registry's stylesheets.",
             body,
         }
     }
 
     fn identity(&self) -> Page {
-        let mut body = self.intro(
-            "Identity",
-            "The mark, the wordmark, the mineral strip and the icon set, as the registry ships them on this build.",
-        );
+        let mut body = self.build_line();
         let img = html(&[el(
             "img",
             &[
-                ("src", &self.href("assets/mzizi-mark.svg")),
+                ("src", "/brand/mzizi-mark.svg"),
                 ("alt", "The Mzizi mark"),
                 ("width", "160"),
                 ("height", "160"),
@@ -780,18 +721,15 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
             ),
         ));
         Page {
-            path: "identity/",
+            path: "/identity",
             title: "Identity".to_owned(),
-            nav: "identity/",
+            lede: "The mark, the wordmark, the mineral strip and the icon set, as the registry ships them on this build.",
             body,
         }
     }
 
     fn tokens_page(&self) -> Page {
-        let mut body = self.intro(
-            "Tokens",
-            "The custom properties in tokens.css on this build, light theme values.",
-        );
+        let mut body = self.build_line();
         let vars = css::block_vars(self.tokens, ":root");
         let mut colours = Vec::new();
         let mut rows: Vec<(String, String, String)> = Vec::new();
@@ -876,18 +814,15 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
             &table,
         ));
         Page {
-            path: "tokens/",
+            path: "/tokens",
             title: "Tokens".to_owned(),
-            nav: "tokens/",
+            lede: "The custom properties in tokens.css on this build, light theme values.",
             body,
         }
     }
 
     fn checks_page(&self, all: &[Check]) -> Page {
-        let mut body = self.intro(
-            "Checks",
-            "The Bundu floor, contrast, the pill rule and the identity, held to this build. Failing checks come first.",
-        );
+        let mut body = self.build_line();
         let mut groups: Vec<&str> = Vec::new();
         for c in all {
             if !groups.contains(&c.group.as_str()) {
@@ -913,7 +848,11 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
                 let mut detail_nodes = vec![txt(&c.detail)];
                 if let Some(log) = &c.log {
                     detail_nodes.push(txt(" "));
-                    detail_nodes.push(el("a", &[("href", &self.href(log))], vec![txt("Full log")]));
+                    detail_nodes.push(el(
+                        "a",
+                        &[("href", &format!("/{log}"))],
+                        vec![txt("Full log")],
+                    ));
                 }
                 let detail = html(&[el("td", &[], detail_nodes)]);
                 let status = wrap("td", &[], &status_badge(c.outcome));
@@ -944,23 +883,27 @@ This is a native Rust server in a container. It renders every page with Mzizi Ro
             body.push_str(&section(&format!("group-{i}"), group, &table));
         }
         Page {
-            path: "checks/",
+            path: "/checks",
             title: "Checks".to_owned(),
-            nav: "checks/",
+            lede: "The Bundu floor, contrast, the pill rule and the identity, held to this build. Failing checks come first.",
             body,
         }
     }
 
     fn not_found(&self) -> Page {
+        let c = chrome();
         let body = format!(
-            "{}{}",
-            self.intro("Not found", "There is no page at this address on the beta."),
-            html(&[link_button("Go to the overview", &self.href(""), "default")])
+            "<p>The address may have been typed with a mistake, or the page may have moved. You can look for it with the search button at the top of the page, or go to one of these:</p><ul><li><a href=\"/\">The beta's front page</a></li><li><a href=\"{}\">mzizi.dev's front page</a></li><li><a href=\"/components\">The components in Rust</a></li><li><a href=\"{}\">The language</a></li><li><a href=\"{}\">The command line tools</a></li><li><a href=\"{}\">Agent skills</a></li></ul><p>If you are an agent, <a href=\"{}\"><code>/llms.txt</code></a> lists everything mzizi.dev holds.</p>",
+            chrome::MZIZI_DEV,
+            c.href("/language"),
+            c.href("/cli"),
+            c.href("/skills"),
+            c.href("/llms.txt"),
         );
         Page {
-            path: "404",
+            path: "/404",
             title: "Not found".to_owned(),
-            nav: "-",
+            lede: "There is no page at this address.",
             body,
         }
     }
@@ -1041,9 +984,87 @@ pub struct Rendered {
     pub not_found: Asset,
     /// Every check, in the order the checks page lists its groups.
     pub checks: Vec<Check>,
+    /// Each page's path, title and text, for `/search`.
+    pub index: Vec<(String, String, String)>,
 }
 
 impl Rendered {
+    /// The search page for `query`: the beta's pages whose title or text holds every word, then
+    /// mzizi.dev's pages whose name does. An empty query lists them all.
+    #[must_use]
+    pub fn search(&self, query: &str) -> String {
+        let words: Vec<String> = query
+            .split_whitespace()
+            .map(str::to_lowercase)
+            .filter(|w| !w.is_empty())
+            .collect();
+        let matches = |hay: &str| {
+            let hay = hay.to_lowercase();
+            words.iter().all(|w| hay.contains(w.as_str()))
+        };
+        let mut items = String::new();
+        let mut found = 0;
+        for (path, title, text) in &self.index {
+            if words.is_empty() || matches(title) || matches(text) {
+                found += 1;
+                let snippet = words
+                    .first()
+                    .and_then(|w| text.to_lowercase().find(w.as_str()))
+                    .map_or_else(
+                        || text.chars().take(160).collect::<String>(),
+                        |at| {
+                            let start = (0..=at.saturating_sub(60))
+                                .rev()
+                                .find(|i| text.is_char_boundary(*i))
+                                .unwrap_or(0);
+                            text[start..].chars().take(160).collect()
+                        },
+                    );
+                let _ = write!(
+                    items,
+                    "<li><a href=\"{}\">{}</a> <span data-slot=\"beta-caption\">on the beta</span><p>{}…</p></li>",
+                    mzizi_roots::escape(path),
+                    mzizi_roots::escape(title),
+                    mzizi_roots::escape(snippet.trim())
+                );
+            }
+        }
+        for (path, label) in chrome::NAV {
+            if SERVED.contains(&path) {
+                continue;
+            }
+            if words.is_empty() || matches(label) || matches(path) {
+                found += 1;
+                let _ = write!(
+                    items,
+                    "<li><a href=\"{}{path}\">{label}</a> <span data-slot=\"beta-caption\">on mzizi.dev</span></li>",
+                    chrome::MZIZI_DEV
+                );
+            }
+        }
+        let shown = mzizi_roots::escape(query);
+        let lead = if words.is_empty() {
+            "Every page on the beta, and the mzizi.dev pages the beta does not draw yet.".to_owned()
+        } else if found == 0 {
+            format!("Nothing on the beta matches \u{201c}{shown}\u{201d}.")
+        } else {
+            format!("{found} pages match \u{201c}{shown}\u{201d}.")
+        };
+        let body = format!(
+            "<form action=\"/search\" method=\"get\" role=\"search\" data-slot=\"beta-search\"><label for=\"q\">Search the beta</label><input id=\"q\" name=\"q\" type=\"search\" value=\"{shown}\"><button type=\"submit\" data-slot=\"button\" data-variant=\"default\" data-size=\"default\">Search</button></form><p>{lead}</p><ul data-slot=\"beta-results\">{items}</ul>"
+        );
+        chrome().render(&chrome::Page {
+            path: "/search".to_owned(),
+            title: "Search".to_owned(),
+            description: "Search the beta.".to_owned(),
+            eyebrow: Some("Beta".to_owned()),
+            lede: Some("Searched on the server, in Rust. No script runs in the page.".to_owned()),
+            wide: false,
+            crumbs: Vec::new(),
+            body,
+        })
+    }
+
     /// Whether any page failed the shell or identity checks.
     #[must_use]
     pub fn pages_failed(&self) -> bool {
@@ -1058,7 +1079,7 @@ const HTML: &str = "text/html; charset=utf-8";
 /// Renders every page and runs every check. `suites` are the test suite results the image build
 /// recorded, if any.
 #[must_use]
-pub fn render(build: Build, suites: Vec<Check>) -> Rendered {
+pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered {
     let site = Site {
         build,
         css_loaded: SHEETS.iter().map(|(_, css)| *css).collect(),
@@ -1096,6 +1117,7 @@ pub fn render(build: Build, suites: Vec<Check>) -> Rendered {
         });
     }
     base_checks.extend(site.suites.iter().cloned());
+    base_checks.extend(alignment_checks(assets));
 
     // Pass 1: every page, to check them. The overview and checks pages change only in their
     // counts and rows between passes, not in their structure.
@@ -1111,11 +1133,7 @@ pub fn render(build: Build, suites: Vec<Check>) -> Rendered {
     };
     let mut page_checks = Vec::new();
     for page in draft(&base_checks) {
-        let shown = if page.path == "404" { "404" } else { page.path };
-        page_checks.extend(checks::page_checks(
-            &format!("/{shown}"),
-            &site.shell(&page),
-        ));
+        page_checks.extend(checks::page_checks(page.path, &site.shell(&page)));
     }
     let mut all = base_checks;
     all.extend(page_checks);
@@ -1123,15 +1141,23 @@ pub fn render(build: Build, suites: Vec<Check>) -> Rendered {
     // Pass 2: the pages as served.
     let mut files = BTreeMap::new();
     let mut not_found = None;
+    let mut index = Vec::new();
     for page in draft(&all) {
+        if page.path != "/404" {
+            index.push((
+                page.path.to_owned(),
+                page.title.clone(),
+                plain_text(&page.body),
+            ));
+        }
         let asset = Asset {
             content_type: HTML,
             body: site.shell(&page).into_bytes(),
         };
-        if page.path == "404" {
+        if page.path == "/404" {
             not_found = Some(asset);
         } else {
-            files.insert(format!("/{}", page.path), asset);
+            files.insert(page.path.to_owned(), asset);
         }
     }
     for (name, css) in SHEETS {
@@ -1144,17 +1170,26 @@ pub fn render(build: Build, suites: Vec<Check>) -> Rendered {
         );
     }
     files.insert(
+        "/assets/site.css".to_owned(),
+        Asset {
+            content_type: "text/css; charset=utf-8",
+            body: assets.css.as_bytes().to_vec(),
+        },
+    );
+    for (path, content_type, body) in PUBLIC {
+        files.insert(
+            path.to_owned(),
+            Asset {
+                content_type,
+                body: body.to_vec(),
+            },
+        );
+    }
+    files.insert(
         "/assets/beta.css".to_owned(),
         Asset {
             content_type: "text/css; charset=utf-8",
             body: site.beta_css().into_bytes(),
-        },
-    );
-    files.insert(
-        "/assets/mzizi-mark.svg".to_owned(),
-        Asset {
-            content_type: "image/svg+xml",
-            body: MARK_SVG.as_bytes().to_vec(),
         },
     );
     files.insert(
@@ -1189,7 +1224,97 @@ pub fn render(build: Build, suites: Vec<Check>) -> Rendered {
             body: b"Not found".to_vec(),
         }),
         checks: all,
+        index,
     }
+}
+
+/// The text of some HTML: tags dropped, entities left as written, spaces collapsed.
+fn plain_text(html: &str) -> String {
+    let mut out = String::with_capacity(html.len() / 2);
+    let mut in_tag = false;
+    for c in html.chars() {
+        match c {
+            '<' => in_tag = true,
+            '>' => {
+                in_tag = false;
+                out.push(' ');
+            }
+            c if !in_tag => out.push(c),
+            _ => {}
+        }
+    }
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The Rust header, menu, page head and footer held against mzizi.dev's own pages, region by
+/// region. A difference fails the check, with where it starts.
+fn alignment_checks(assets: &SiteAssets) -> Vec<Check> {
+    let group = "Same as mzizi.dev";
+    if assets.reference.is_empty() {
+        return vec![Check {
+            group: group.to_owned(),
+            name: "mzizi.dev's pages to compare with".to_owned(),
+            outcome: Outcome::Skip,
+            detail: "No reference pages: run scripts/site-assets.sh first".to_owned(),
+            log: None,
+        }];
+    }
+    let mut out = Vec::new();
+    for (name, theirs) in &assets.reference {
+        // The same page in the Rust chrome, with the props mzizi.dev gives it.
+        let ours = chrome().render(&chrome::Page {
+            path: format!("/{name}"),
+            title: "Not found".to_owned(),
+            lede: Some("There is no page at this address.".to_owned()),
+            ..chrome::Page::default()
+        });
+        for (region, open, close) in chrome::alignment::REGIONS {
+            if region == "Page head" && name != "404" {
+                continue;
+            }
+            let pair = (
+                chrome::alignment::region(&ours, open, close),
+                chrome::alignment::region(theirs, open, close),
+            );
+            let (outcome, detail) = match pair {
+                (Some(a), Some(b)) => {
+                    let (a, b) = (
+                        chrome::alignment::normalise(a),
+                        chrome::alignment::normalise(b),
+                    );
+                    match chrome::alignment::first_difference(&a, &b) {
+                        None => (Outcome::Pass, format!("Same markup as mzizi.dev's /{name}")),
+                        Some(diff) => (Outcome::Fail, diff),
+                    }
+                }
+                (None, _) => (Outcome::Fail, "Missing from the beta".to_owned()),
+                (_, None) => (Outcome::Fail, format!("Not found in mzizi.dev's /{name}")),
+            };
+            out.push(Check {
+                group: group.to_owned(),
+                name: format!("{region}, against /{name}"),
+                outcome,
+                detail,
+                log: None,
+            });
+        }
+    }
+    let theirs_cid = assets
+        .reference
+        .iter()
+        .all(|(_, html)| html.contains(chrome::STRIP_CID));
+    out.push(Check {
+        group: group.to_owned(),
+        name: "Mineral strip styling hook".to_owned(),
+        outcome: if theirs_cid {
+            Outcome::Pass
+        } else {
+            Outcome::Fail
+        },
+        detail: format!("mzizi.dev's strip carries {}", chrome::STRIP_CID),
+        log: None,
+    });
+    out
 }
 
 #[cfg(test)]
@@ -1198,7 +1323,7 @@ mod tests {
 
     #[test]
     fn every_page_passes_the_shell_and_identity_checks() {
-        let site = render(Build::default(), Vec::new());
+        let site = render(Build::default(), Vec::new(), &SiteAssets::default());
         let failed: Vec<_> = site
             .checks
             .iter()
@@ -1206,7 +1331,7 @@ mod tests {
             .map(|c| format!("{} / {}: {}", c.group, c.name, c.detail))
             .collect();
         assert!(failed.is_empty(), "{failed:#?}");
-        for path in ["/", "/components/", "/identity/", "/tokens/", "/checks/"] {
+        for path in ["/", "/components", "/identity", "/tokens", "/checks"] {
             assert!(site.files.contains_key(path), "{path} is not rendered");
         }
     }
@@ -1214,15 +1339,15 @@ mod tests {
     #[test]
     fn the_mark_is_the_tree_mzizi_dev_shows() {
         assert!(MARK_SVG.contains("a tree whose roots"));
-        let site = render(Build::default(), Vec::new());
-        let page = String::from_utf8(site.files["/identity/"].body.clone()).unwrap();
-        assert!(page.contains("/assets/mzizi-mark.svg"));
+        let site = render(Build::default(), Vec::new(), &SiteAssets::default());
+        let page = String::from_utf8(site.files["/identity"].body.clone()).unwrap();
+        assert!(page.contains("/brand/mzizi-mark.svg"));
         assert!(!page.contains("mzizi-mark-light"));
     }
 
     #[test]
     fn the_registry_tokens_hold_the_floor_and_contrast() {
-        let site = render(Build::default(), Vec::new());
+        let site = render(Build::default(), Vec::new(), &SiteAssets::default());
         let failed: Vec<_> = site
             .checks
             .iter()

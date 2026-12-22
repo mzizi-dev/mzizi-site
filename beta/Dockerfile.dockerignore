@@ -1,6 +1,10 @@
-# Only what the image needs: the beta and the Mzizi mark.
-*
-!beta/
-!public/brand/mzizi-mark.svg
-beta/target/
-beta/registry/
+# The whole repository is the build context: the first stage builds mzizi.dev's stylesheet.
+.git
+node_modules
+dist
+.astro
+beta/target
+beta/registry
+beta/generated
+beta/data
+beta/dist

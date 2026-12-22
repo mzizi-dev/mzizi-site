@@ -1,12 +1,20 @@
 # syntax=docker/dockerfile:1
 # beta.mzizi.dev: the native Rust server, as a standard OCI image.
 #
-# Build context: the root of mzizi-site (the server compiles in public/brand/mzizi-mark.svg).
+# Build context: the root of mzizi-site. The first stage builds mzizi.dev's own stylesheet from
+# src/styles/site.css (the one step that is not Rust, scripts/site-assets.sh); the server compiles
+# in mzizi.dev's icons from public/.
 #   docker build -f beta/Dockerfile --build-arg GIT_SHA="$(git rev-parse HEAD)" -t mzizi-beta .
 #   docker run --rm -p 8080:8080 mzizi-beta
 #
 # Both base images are pinned by digest, the same pins the Nyuchi Servers API origin uses, so a
 # moved tag cannot change what is built. Moving to newer images is a deliberate change here.
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS site
+WORKDIR /src
+COPY . .
+RUN corepack enable \
+ && beta/scripts/site-assets.sh /src /out/site
+
 FROM rust:1.97-slim-bookworm@sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3 AS build
 # git fetches mzizi-registry at the pinned commit; cmake builds aws-lc for the Mzizi CLI's TLS.
 RUN apt-get update \
@@ -15,8 +23,9 @@ RUN apt-get update \
 # `mz floor`, the Mzizi CLI's spacing-floor check, built from crates.io.
 RUN cargo install mzizi-cli --version 0.15.0 --locked
 WORKDIR /src
-COPY public/brand/mzizi-mark.svg public/brand/mzizi-mark.svg
+COPY public/ public/
 COPY beta/ beta/
+COPY --from=site /out/site /srv/beta/site
 # mzizi-registry at the commit in registry.rev: the Roots crate, the stylesheets and the icons.
 RUN rev="$(tr -d '[:space:]' < beta/registry.rev)" \
  && rm -rf beta/registry \
@@ -24,8 +33,10 @@ RUN rev="$(tr -d '[:space:]' < beta/registry.rev)" \
  && git -C beta/registry fetch -q --depth 1 https://github.com/mzizi-dev/mzizi-registry "$rev" \
  && git -C beta/registry checkout -q FETCH_HEAD
 WORKDIR /src/beta
-# A page that fails the shell or identity checks fails the build here.
-RUN cargo build --release --locked && cargo test --release --locked
+# A page that fails the shell or identity checks, or a header, menu, page head or footer that is
+# no longer the same as mzizi.dev's, fails the build here.
+RUN cargo build --release --locked && cargo test --release --locked \
+ && BETA_DATA=/srv/beta ./target/release/mzizi-beta check
 # The suites the beta reports (Roots tests, its own tests, mz floor). A failing suite is shown
 # on /checks/, not fatal.
 RUN ./target/release/mzizi-beta suites --registry registry --beta . --out /srv/beta

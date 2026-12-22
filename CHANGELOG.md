@@ -24,7 +24,7 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ### Added — beta.mzizi.dev as a Rust server (2026-12-22)
 
-A new `beta/` folder holds the beta site: a native Rust server built on Mzizi Roots, with a Dockerfile for a Coolify container. It shows new components and the identity with the tree mark, and runs Mzizi's checks against them. The main site at mzizi.dev does not change.
+A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.
 
 ### Changed — the plugins install from mzizi-dev/mzizi-plugin (2026-12-22)
 

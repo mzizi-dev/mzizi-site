@@ -1,3 +1,7 @@
 target/
 # mzizi-registry at the commit in registry.rev, fetched before a build.
 registry
+# mzizi.dev's stylesheet and reference pages, from scripts/site-assets.sh.
+generated
+data
+dist
