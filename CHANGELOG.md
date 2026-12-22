@@ -48,6 +48,7 @@ The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and 
 - **Changed, `/bundu-floor`:** says what a button is drawn at (42px) as distinct from what a finger can hit (45px), and that 49px is for hero buttons and calls to action.
 - **Changed, `/tokens`:** the button sentence reads its height from the API's component spec, not from the touch target.
 - **Changed, `llms.txt`:** the same sizes, the ladder and the name of the number rule, the Bundu Order. It also said the gap between controls has a 7px dense step; it has none.
+
 ### Added — beta.mzizi.dev as a Rust server (2026-12-22)
 
 A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.
