@@ -234,10 +234,10 @@ const groups: { title: string; note: string; tokens: Token[] }[] = [
       },
       {
         token: "--spacing-control-lg",
-        px: 41,
+        px: 42,
         rec: "40",
         source:
-          "Control height on a desktop, large; rounded up (41 is the nearest Mzizi number)",
+          "Control height on a desktop, large; the same 42 as a standard button on touch",
         dense: null,
         denseRec: "",
         denseSource: "Height, not padding",
@@ -834,8 +834,11 @@ const scale: { step: string; px: number; was: number }[] = [
           <strong>Buttons on touch are drawn at 42 px, not 49.</strong> The hit
           area stays 45 px, so a thumb still finds them. 49 px is for hero
           buttons and calls to action. Inputs are 45 px, and a 56 px extra large
-          size is there for a layout that needs one. Nothing changes on a
-          desktop.
+          size is there for a layout that needs one.
+        </li>
+        <li>
+          <strong>The large desktop control goes 41 → 42 px,</strong> so touch
+          and desktop share one number.
         </li>
         <li>
           <strong>Page margins step 17, 28, 35 and 42 px</strong> from a phone

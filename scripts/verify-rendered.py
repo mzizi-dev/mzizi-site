@@ -28,7 +28,7 @@ DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 # The registry's own numbers. Kept here deliberately rather than read from the
 # API: if the corpus really grows, that is a change someone should make on
 # purpose, in a commit, with the number in the diff.
-EXPECTED_COMPONENTS = 693
+EXPECTED_COMPONENTS = 698
 EXPECTED_NODES = 8
 EXPECTED_RUNGS = 4
 EXPECTED_STRANDS = 6
@@ -176,7 +176,7 @@ body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("playground.ht
 check("playground.html", "says plainly it is not interactive", "Not interactive." in body)
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("observability.html")))
 check("observability.html", "links the console", "app.mzizi.dev" in body)
-check("observability.html", "shows the file-backed N2 count", "N2" in body and "412" in body)
+check("observability.html", "shows the file-backed N2 count", "N2" in body and "413" in body)
 
 # --- /architecture -------------------------------------------------------
 print("\narchitecture.html")
@@ -202,9 +202,9 @@ for strand in ("Core guarantee", "Shipped", "Swappable", "Spine",
                "Genetic code", "Transcription"):
     check("architecture.html", f"strand “{strand}” rendered", strand in plain)
 
-# Real component counts, not placeholders: N2 holds 412, N6 holds 93.
-check("architecture.html", "N2 shows its live count of 412", "412 components" in plain)
-check("architecture.html", "N6 shows its live count of 93", "93 components" in plain)
+# Real component counts, not placeholders: N2 holds 413, N6 holds 95.
+check("architecture.html", "N2 shows its live count of 413", "413 components" in plain)
+check("architecture.html", "N6 shows its live count of 95", "95 components" in plain)
 check("architecture.html", f"the {EXPECTED_COMPONENTS} total is printed", str(EXPECTED_COMPONENTS) in plain)
 
 # The diagram is in the HTML, not drawn by a script.
@@ -283,7 +283,7 @@ for heading in ("The number rule", "Number calculator", "Live specimen", "The la
     check("spacing.html", f"section “{heading}” renders", heading in body)
 check("spacing.html", "the calculator's answer is in the static HTML", re.search(r'<output id="out"[^>]*>45</output>', text_without_scripts("spacing.html")) is not None)
 check("spacing.html", "the worked examples render with scripts off", "Built from" in body and "3 × 15" in body)
-check("spacing.html", "desktop control heights are decided: 33 and 41", "33 px" in body and "41 px" in body)
+check("spacing.html", "desktop control heights are decided: 33 and 42", "33 px" in body and "41 → 42 px" in re.sub(r"\s+", " ", body))
 # Owner, 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA".
 check("spacing.html", "touch buttons are drawn at 42 px, and 49 px is for a hero button or a call to action",
       "42 px tall on touch" in re.sub(r"\s+", " ", body) and "Only a hero button or a call to action is 49 px" in re.sub(r"\s+", " ", body))
@@ -564,9 +564,14 @@ stale = {
     "written but not published": "mz add ships in @nyuchi/mzizi-cli 0.6.0",
     "mzizi-registry.nyuchi.workers.dev/components": "component pages are served here",
 }
+# A component page prints the component's own source, and server-m2m's source
+# returns the OAuth error code "invalid_token". That is code, not a claim.
+shown_in_source = {("invalid_token", "components/server-m2m.html")}
 built = [p for p in DIST.rglob("*") if p.suffix in (".html", ".txt", ".json") and "pagefind" not in p.parts]
 for phrase, why in stale.items():
-    hits = [str(p.relative_to(DIST)) for p in built if phrase in p.read_text(encoding="utf-8")]
+    hits = [str(p.relative_to(DIST)) for p in built
+            if phrase in p.read_text(encoding="utf-8")
+            and (phrase, str(p.relative_to(DIST))) not in shown_in_source]
     check("dist/", f"no page says “{phrase}” — {why}", not hits, ", ".join(hits[:5]))
 
 # The same idea for facts that break across tags or lines, matched against each

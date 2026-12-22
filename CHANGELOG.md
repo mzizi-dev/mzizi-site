@@ -26,11 +26,12 @@ When a dated section is cut, the Unreleased entries move under it.
 
 The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and the `@bundu/ui` release that carries it.
 
-- **Changed, every page:** on a touch screen buttons and nav pills are drawn 42px tall inside the same 45px hit area, and fields 45px. Desktop sizes are unchanged. Page margins step 17, 28, 35 and 42px from a phone to a wide desktop, spacing moves by 1 to 6px onto the ladder, and the icons are Mzizi's own.
+- **Changed, every page:** on a touch screen buttons and nav pills are drawn 42px tall inside the same 45px hit area, and fields 45px. On a desktop the large control goes from 41px to 42px, and the other sizes stay. Page margins step 17, 28, 35 and 42px from a phone to a wide desktop, spacing moves by 1 to 6px onto the ladder, and the icons are Mzizi's own.
 - **Changed, `/spacing`:** the touch control sizes, the two wider page margins and the general ladder are in the tables, with a "Changes in 4.53" section. The specimen's buttons use the control role.
 - **Changed, `/bundu-floor`:** says what a button is drawn at (42px) as distinct from what a finger can hit (45px), and that 49px is for hero buttons and calls to action.
 - **Changed, `/tokens`:** the button sentence reads its height from the API's component spec, not from the touch target.
 - **Changed, `llms.txt`:** the same sizes, the ladder and the name of the number rule, the Bundu Order. It also said the gap between controls has a 7px dense step; it has none.
+- **Checks:** `verify-rendered.py` expects the registry's current counts (698 components, 413 primitives, 95 pages), and allows the OAuth error code in the printed source of `server-m2m`.
 
 ### Changed — latest stable dependencies and Astro formatter migration (2026-12-21)
 
