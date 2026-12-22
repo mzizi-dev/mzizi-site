@@ -889,6 +889,13 @@ const scale: { step: string; px: number; was: number }[] = [
             <strong>The smallest corner is 5 px,</strong> not 4.
           </li>
           <li>
+            <strong>
+              Tailwind's numbered steps follow the rule from 4.54:
+            </strong>{" "}
+            <code>gap-4</code> is 17 px instead of 16, and <code>size-8</code>{" "}
+            33 instead of 32. A step already on the rule keeps its value.
+          </li>
+          <li>
             <strong>The general ladder moves onto the rule:</strong>
           </li>
         </ul>
