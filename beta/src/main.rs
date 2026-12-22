@@ -19,6 +19,7 @@ mod chrome;
 mod components_page;
 mod css;
 mod icons;
+mod overview_page;
 mod server;
 mod site;
 mod suites;
@@ -119,7 +120,9 @@ fn load_site_assets(dir: &str) -> site::SiteAssets {
         .unwrap_or_default()
         .trim()
         .to_owned();
+    let pages_css = fs::read_to_string(dir.join("pages.css")).unwrap_or_default();
     site::SiteAssets {
+        pages_css,
         css,
         reference,
         api,

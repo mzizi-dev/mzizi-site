@@ -49,7 +49,7 @@ const FAST_NAV: [&str; 3] = ["/language", "/cli", "/components"];
 
 /// The beta's own pages, listed in the drawer and the footer under Beta.
 pub const BETA_NAV: [(&str, &str); 5] = [
-    ("/", "Beta overview"),
+    ("/beta", "Beta overview"),
     ("/components", "Components in Rust"),
     ("/identity", "Identity"),
     ("/tokens", "Tokens"),
@@ -94,6 +94,9 @@ pub struct Page {
     pub crumbs: Vec<(String, String)>,
     /// The page body, already rendered.
     pub body: String,
+    /// A page that composes its own sections, as mzizi.dev's overview does (`<Site bare>`): no
+    /// page head and no body frame.
+    pub bare: bool,
 }
 
 /// Which paths the beta renders itself. Every other mzizi.dev path links to mzizi.dev.
@@ -345,13 +348,20 @@ impl Chrome<'_> {
             .map(|m| format!("<span data-mineral=\"{m}\" {STRIP_CID}></span>"))
             .collect();
         format!(
-            "{}<body><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"mineral-strip\" aria-hidden=\"true\" data-slot=\"mineral-strip\" {STRIP_CID}>{strip}</div>{}{}{}<main id=\"main\">{}<div class=\"frame flow page-body\">{}</div></main>{}</body></html>\n",
+            "{}<body><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"mineral-strip\" aria-hidden=\"true\" data-slot=\"mineral-strip\" {STRIP_CID}>{strip}</div>{}{}{}<main id=\"main\">{}</main>{}</body></html>\n",
             self.head(page),
             self.header(&page.path),
             Self::search_panel(),
             self.drawer(&page.path),
-            self.page_head(page),
-            page.body,
+            if page.bare {
+                page.body.clone()
+            } else {
+                format!(
+                    "{}<div class=\"frame flow page-body\">{}</div>",
+                    self.page_head(page),
+                    page.body
+                )
+            },
             self.footer(&page.path),
         )
     }
@@ -452,6 +462,8 @@ pub mod alignment {
 
     /// The page body region: what follows the page head inside `<main>`.
     pub const BODY: (&str, &str) = ("<div class=\"frame flow page-body\"", "</main>");
+    /// The same, on a page with no page head: all of `<main>`.
+    pub const BARE_BODY: (&str, &str) = ("<main id=\"main\">", "</main>");
 
     /// A page body with what does not change the drawing taken out: Astro's scoping attributes
     /// and comments, whitespace between tags and runs of it, and the time the API was read.

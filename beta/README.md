@@ -22,7 +22,14 @@ search is answered by the server.
   and `mz floor`, and publishes the results at `/checks.tsv` and `/logs/`.
 - **Serves:** an axum server on port 8080, GET and HEAD only, with `/search`
   and `/healthz`. Pages live at mzizi.dev's paths, such as `/components`; a
-  page mzizi.dev has and the beta does not draw yet links to mzizi.dev.
+  page mzizi.dev has and the beta does not draw yet links to mzizi.dev. The
+  components page's filter box is a form the server answers
+  (`/components?q=&type=`); static exports leave it out.
+- **mzizi.dev's pages:** `/` (the overview), `/components` and `/tokens` are
+  mzizi.dev's own, drawn in Rust from the API answers the build read, and each
+  body is held against mzizi.dev's render. The overview's fixed prose is kept
+  as mzizi.dev renders it, in `src/overview.html`, with its data filled in by
+  `src/overview_page.rs`. The beta's own summary is at `/beta`.
 
 ## Run it locally
 

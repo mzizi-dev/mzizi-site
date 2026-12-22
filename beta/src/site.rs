@@ -14,6 +14,7 @@ use crate::chrome;
 use crate::components_page;
 use crate::css;
 use crate::icons;
+use crate::overview_page;
 use crate::tokens;
 use mzizi_roots::components::{
     alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator,
@@ -228,6 +229,8 @@ pub struct SiteAssets {
     /// `(name, json)`, and when it was read. Empty where the build had no network.
     pub api: Vec<(String, String)>,
     pub api_read_at: String,
+    /// The styles Astro inlines into mzizi.dev's pages, served as `/assets/pages.css`.
+    pub pages_css: String,
 }
 
 impl SiteAssets {
@@ -246,6 +249,8 @@ struct Site {
     brand: Option<(serde_json::Value, Vec<tokens::SizeLayer>, String)>,
     /// mzizi.dev's `/components` body, lede and description, drawn from the same answers.
     mzizi_components: Option<(String, String, String)>,
+    /// mzizi.dev's overview body, drawn from the same answers.
+    mzizi_overview: Option<String>,
     css_loaded: String,
     tokens: &'static str,
     theme: &'static str,
@@ -264,11 +269,14 @@ struct Page {
     /// as mzizi.dev gives them. Empty on the beta's own pages, which say "Beta".
     eyebrow: &'static str,
     description: &'static str,
+    /// mzizi.dev's `<Site bare>`: the body is the whole of `<main>`.
+    bare: bool,
 }
 
 /// The paths the beta renders itself. Every other mzizi.dev link goes to mzizi.dev.
-pub const SERVED: [&str; 6] = [
+pub const SERVED: [&str; 7] = [
     "/",
+    "/beta",
     "/components",
     "/identity",
     "/tokens",
@@ -288,7 +296,7 @@ const STYLESHEETS: [&str; 5] = [
 
 /// The stylesheets of a page that is one of mzizi.dev's own: mzizi.dev's alone, as it loads it,
 /// and the beta's few rules for the popover menu and search.
-const MZIZI_STYLESHEETS: [&str; 2] = ["/assets/site.css", "/assets/beta.css"];
+const MZIZI_STYLESHEETS: [&str; 3] = ["/assets/site.css", "/assets/pages.css", "/assets/beta.css"];
 
 fn chrome() -> chrome::Chrome<'static> {
     chrome::Chrome {
@@ -316,6 +324,7 @@ impl Site {
             lede: Some(page.lede.to_owned()),
             crumbs: Vec::new(),
             body: page.body.clone(),
+            bare: page.bare,
         })
     }
 
@@ -373,7 +382,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             2,
         );
         Page {
-            path: "/",
+            path: "/beta",
             title: "Mzizi beta".to_owned(),
             lede: "A live test bed for new Mzizi components and the visual identity, drawn and served by Rust.",
             body: format!(
@@ -412,6 +421,25 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
         )
     }
 
+    /// `/`: mzizi.dev's overview where the build read the API, otherwise the beta's own.
+    fn home(&self, all: &[Check]) -> Page {
+        match &self.mzizi_overview {
+            Some(body) => Page {
+                path: "/",
+                title: "Mzizi".to_owned(),
+                eyebrow: "Mzizi",
+                description: "Mzizi is a general-purpose programming language, built to make Rust better, the way TypeScript makes JavaScript better. It has no borrows, lifetimes or ownership in the language you write, and a harness at its core, the layer an agent reads; the aim is that you write Mzizi instead of TypeScript, Python or C++. Phase 0: four pilots have run, and none showed an advantage yet.",
+                body: body.clone(),
+                bare: true,
+                ..Page::default()
+            },
+            None => Page {
+                path: "/",
+                ..self.overview(all)
+            },
+        }
+    }
+
     fn components(&self) -> Page {
         if let Some((body, lede, description)) = &self.mzizi_components {
             return Page {
@@ -421,6 +449,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
                 description: Box::leak(description.clone().into_boxed_str()),
                 lede: Box::leak(lede.clone().into_boxed_str()),
                 body: body.clone(),
+                bare: false,
             };
         }
         self.rust_components()
@@ -814,6 +843,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
                 description: "The Mzizi design tokens: 21 colour families across minerals, heritage and experimental, plus the surface ladder, semantic roles, typography, spacing, radii and component specs.",
                 lede: "The fixed ground every Mzizi component is rendered and contract-tested against. Twenty-one colour families, each with a light value and a dark one, and most with a place they came from — plus the surfaces, type, spacing and dimensions this very page is built out of.",
                 body,
+                bare: false,
             };
         }
         self.token_values()
@@ -989,7 +1019,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
     fn not_found(&self) -> Page {
         let c = chrome();
         let body = format!(
-            "<p>The address may have been typed with a mistake, or the page may have moved. You can look for it with the search button at the top of the page, or go to one of these:</p><ul><li><a href=\"/\">The beta's front page</a></li><li><a href=\"{}\">mzizi.dev's front page</a></li><li><a href=\"/components\">The components in Rust</a></li><li><a href=\"{}\">The language</a></li><li><a href=\"{}\">The command line tools</a></li><li><a href=\"{}\">Agent skills</a></li></ul><p>If you are an agent, <a href=\"{}\"><code>/llms.txt</code></a> lists everything mzizi.dev holds.</p>",
+            "<p>The address may have been typed with a mistake, or the page may have moved. You can look for it with the search button at the top of the page, or go to one of these:</p><ul><li><a href=\"/beta\">About this beta</a></li><li><a href=\"{}\">mzizi.dev's front page</a></li><li><a href=\"/components\">The components in Rust</a></li><li><a href=\"{}\">The language</a></li><li><a href=\"{}\">The command line tools</a></li><li><a href=\"{}\">Agent skills</a></li></ul><p>If you are an agent, <a href=\"{}\"><code>/llms.txt</code></a> lists everything mzizi.dev holds.</p>",
             chrome::MZIZI_DEV,
             c.href("/language"),
             c.href("/cli"),
@@ -1167,6 +1197,7 @@ impl Rendered {
             lede: Some("Searched on the server, in Rust. No script runs in the page.".to_owned()),
             crumbs: Vec::new(),
             body,
+            bare: false,
         })
     }
 
@@ -1213,9 +1244,19 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
             &assets.api_read_at,
         )
     })();
+    let mzizi_overview = (|| {
+        overview_page::body(
+            &assets.api("ui")?,
+            &assets.api("rust")?,
+            assets.api("cli").as_ref(),
+            &assets.api_read_at,
+            &SERVED,
+        )
+    })();
     let site = Site {
         brand,
         mzizi_components,
+        mzizi_overview,
         build,
         css_loaded: SHEETS.iter().map(|(_, css)| *css).collect(),
         tokens: registry::TOKENS,
@@ -1258,6 +1299,7 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
     // counts and rows between passes, not in their structure.
     let draft = |checks: &[Check]| {
         vec![
+            site.home(checks),
             site.overview(checks),
             site.components(),
             site.identity(),
@@ -1311,6 +1353,13 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
         Asset {
             content_type: "text/css; charset=utf-8",
             body: assets.css.as_bytes().to_vec(),
+        },
+    );
+    files.insert(
+        "/assets/pages.css".to_owned(),
+        Asset {
+            content_type: "text/css; charset=utf-8",
+            body: assets.pages_css.as_bytes().to_vec(),
         },
     );
     for (path, content_type, body) in PUBLIC {
@@ -1385,14 +1434,19 @@ fn body_alignment(page: &Page, ours: &str, assets: &SiteAssets) -> Vec<Check> {
         }];
     };
     let mut out = Vec::new();
-    for (region, (open, close), body) in [
-        (
-            "Page head",
-            ("<section class=\"section-tight", "</section>"),
-            false,
-        ),
-        ("Page body", chrome::alignment::BODY, true),
-    ] {
+    let regions = if page.bare {
+        vec![("Page body", chrome::alignment::BARE_BODY, true)]
+    } else {
+        vec![
+            (
+                "Page head",
+                ("<section class=\"section-tight", "</section>"),
+                false,
+            ),
+            ("Page body", chrome::alignment::BODY, true),
+        ]
+    };
+    for (region, (open, close), body) in regions {
         let norm = |html: &str| {
             chrome::alignment::region(html, open, close).map(|r| {
                 // mzizi.dev's filter box shows only once its script runs; the beta runs none.

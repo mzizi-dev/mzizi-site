@@ -78,6 +78,39 @@ fn by_name(a: &str, b: &str) -> std::cmp::Ordering {
     a.cmp(b)
 }
 
+/// What the overview reads from the same answers: the registry's total, how many components
+/// have Rust, and the crates list as `RustCrates` draws it.
+pub fn summary(ui: &Value, rust: &Value) -> Option<(usize, usize, String)> {
+    let items = ui.get("items")?.as_array()?;
+    let records = rust.get("rust")?.as_object()?;
+    let crates = rust.get("crates")?;
+    let total = ui
+        .pointer("/meta/registryTotal")
+        .and_then(Value::as_u64)
+        .unwrap_or(items.len() as u64) as usize;
+    let rust_count = items
+        .iter()
+        .filter(|i| records.get(s(i, "name")).is_some_and(|r| !r.is_null()))
+        .count();
+    Some((total, rust_count, rust_crates(&crate_list(records), crates)))
+}
+
+/// The crates the Rust documents name, largest first, in the API's order of first mention.
+fn crate_list(records: &serde_json::Map<String, Value>) -> Vec<(String, Vec<String>)> {
+    let mut crate_list: Vec<(String, Vec<String>)> = Vec::new();
+    for (name, record) in records {
+        let Some(crate_name) = record.pointer("/crate/name").and_then(Value::as_str) else {
+            continue;
+        };
+        match crate_list.iter_mut().find(|(n, _)| n == crate_name) {
+            Some((_, list)) => list.push(name.clone()),
+            None => crate_list.push((crate_name.to_owned(), vec![name.clone()])),
+        }
+    }
+    crate_list.sort_by(|a, b| b.1.len().cmp(&a.1.len()).then(by_name(&a.0, &b.0)));
+    crate_list
+}
+
 /// The `/components` body and the page's lede and description, or `None` where the answers
 /// are not the shape the page reads.
 pub fn body(
@@ -108,18 +141,7 @@ pub fn body(
             .then(by_name(s(a, "name"), s(b, "name")))
     });
 
-    // The crates the Rust documents name, largest first, in the API's order of first mention.
-    let mut crate_list: Vec<(String, Vec<String>)> = Vec::new();
-    for (name, record) in records {
-        let Some(crate_name) = record.pointer("/crate/name").and_then(Value::as_str) else {
-            continue;
-        };
-        match crate_list.iter_mut().find(|(n, _)| n == crate_name) {
-            Some((_, list)) => list.push(name.clone()),
-            None => crate_list.push((crate_name.to_owned(), vec![name.clone()])),
-        }
-    }
-    crate_list.sort_by(|a, b| b.1.len().cmp(&a.1.len()).then(by_name(&a.0, &b.0)));
+    let crate_list = crate_list(records);
     let all_published = !crate_list.is_empty()
         && crate_list
             .iter()

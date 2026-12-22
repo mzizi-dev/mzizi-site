@@ -19,6 +19,7 @@
 #                              from the same data
 #   $OUT/reference/{tokens,components,index}.html
 #                              those pages as mzizi.dev renders them
+#   $OUT/pages.css             the styles Astro inlines into those pages
 #
 # Without the API (an offline machine) it builds as before, and the beta says so on /checks.
 #
@@ -89,6 +90,13 @@ if node -e '
       }
     }
     fs.writeFileSync(`${out}/rust.json`, JSON.stringify({ rust, crates }));
+    // The CLI version the overview names, as mzizi.dev asks npm for it: `latest`.
+    let cli = { state: "unknown" };
+    try {
+      const r = await json("https://registry.npmjs.org/@nyuchi%2fmzizi-cli/latest");
+      cli = r.status === 404 ? { state: "absent" } : r.ok && r.body.version ? { state: "published", version: r.body.version } : cli;
+    } catch {}
+    fs.writeFileSync(`${out}/cli.json`, JSON.stringify(cli));
   })().catch((e) => { console.error(`site-assets: ${e.message}`); process.exit(1); });
 ' "$api" "$out/api"; then
   keep=(src/pages/tokens.astro src/pages/components.astro src/pages/index.astro)
@@ -134,4 +142,20 @@ for k in "${keep[@]}"; do
   name="$(basename "$k" .astro)"
   cp "dist/$name.html" "$out/reference/$name.html"
 done
+# The styles Astro inlines into those pages (a component's scoped style, a page's own), for
+# the beta to serve as a stylesheet: its policy refuses style elements.
+node -e '
+  const fs = require("fs");
+  const [out, ...pages] = process.argv.slice(1);
+  const seen = new Set();
+  let css = "";
+  for (const page of pages) {
+    const html = fs.readFileSync(page, "utf8");
+    for (const m of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+      const block = m[1].trim();
+      if (block && !seen.has(block)) { seen.add(block); css += block + "\n"; }
+    }
+  }
+  fs.writeFileSync(out, css);
+' "$out/pages.css" "$out"/reference/*.html
 echo "site-assets: $(wc -c <"$out/site.css") bytes of site.css, $((3 + ${#keep[@]})) reference pages"
