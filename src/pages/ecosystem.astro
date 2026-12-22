@@ -92,7 +92,7 @@ const repos = [
   </p>
 
   {repos.map((r) => (
-    <Card className="flow my-6">
+    <Card className="repo-card flow my-6">
       <h2>
         {r.name} <span class="state state-wrap">— {r.role}</span>
       </h2>
@@ -298,11 +298,10 @@ const repos = [
     <h2>Naming</h2>
     <div class="split-body">
       <p>
-        The Mzizi wordmark is capitalized: <code>Mzizi</code>. Every other brand
-        wordmark in this ecosystem is lowercase: <code>nyuchi</code>,{" "}
-        <code>mukoko</code>, <code>shamwari</code> and <code>bundu</code>.
-        Package names, hostnames and code identifiers keep their literal
-        spelling. <em>Mzizi</em> is Swahili for root.
+        Every wordmark in this ecosystem takes an initial capital: Mzizi, Bundu,
+        Nyuchi, Mukoko and Shamwari. Package names, hostnames and code
+        identifiers keep their literal spelling. <em>Mzizi</em> is Swahili for
+        root.
       </p>
     </div>
   </section>

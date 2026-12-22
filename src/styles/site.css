@@ -849,6 +849,7 @@
     /* Text with nothing beside it: an opening paragraph and a notice run in
  * two columns, so neither leaves half the page empty nor runs its full width. */
     .page-body > p:not([class]),
+    .page-note > p,
     .page-body > .prose,
     .page-body > .status,
     .floor > .prose,
@@ -858,6 +859,33 @@
       max-width: none;
       columns: 2;
       column-gap: var(--page-gutter);
+    }
+
+    /* A repository's card: its name and role, then what it is. */
+    .repo-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      column-gap: var(--page-gutter);
+      align-items: start;
+    }
+
+    .repo-card > h2 {
+      grid-row: 1 / span 2;
+      margin-block: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-card > h2 .state {
+      display: block;
+    }
+
+    .repo-card > p {
+      grid-column: 2;
+      margin-block-end: 0;
+    }
+
+    .repo-card > h2 + p {
+      margin-block-start: 0;
     }
 
     .status > h2,
@@ -1483,7 +1511,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
       column-gap: var(--page-gutter);
-      align-items: center;
+      align-items: start;
     }
 
     .helix-figure .helix {

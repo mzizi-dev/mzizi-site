@@ -28,7 +28,8 @@ No issue: the owner asked (2026-12-22), "Why is content still half only". Text s
 
 - **Changed, every page:** one frame of 1281px, the registry's wide container, for the page head, the body and the footer. The `wide` switch is gone.
 - **Changed, inner pages:** from 1024px each section puts its heading in a narrow column that stays in view, with the text, tables, code and cards beside it in a column 2.5 times as wide. Lines stop at 833px. Opening paragraphs and notices run in two columns, and a page's title has its summary beside it.
-- **Not changed:** phones and tablets, and what the pages say.
+- **Changed, `/ecosystem`:** the naming note says every wordmark takes an initial capital, the owner's decision of 2026-11-23. It still said the others were lowercase.
+- **Not changed:** phones and tablets, and what the other pages say.
 
 ### Changed — the Bundu Order sizes, 42px buttons on a phone and Mzizi's own icons (2026-12-22)
 
