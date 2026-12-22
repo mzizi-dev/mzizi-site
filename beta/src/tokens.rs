@@ -17,6 +17,7 @@ pub fn e(value: &str) -> String {
         .replace('<', "&lt;")
         .replace('>', "&gt;")
         .replace('"', "&quot;")
+        .replace('\'', "&#39;")
 }
 
 fn s<'a>(v: &'a Value, key: &str) -> &'a str {
@@ -399,7 +400,7 @@ pub fn body(brand: &Value, layers: &[SizeLayer], built_at: &str) -> Option<Strin
         let families: String = arr(brand, id).iter().map(family).collect();
         b.push_str(&format!(
             "<section><h2 id=\"{id}\">{title}</h2>{}<ul class=\"families\">{families}</ul></section>",
-            prose(blurb)
+            prose(&e(blurb))
         ));
     }
 
