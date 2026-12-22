@@ -280,7 +280,7 @@ nothing has been measured against any of them. Describe all of this as
 direction.
 
 **The toolchain supports the language; it is not the language.** The `mz` compiler (`check`, `fix`,
-`contract`, `outline`, `build`, `run` and `harness`, plus `hash` and `ir` for the IR; built from a checkout, no published binary), `mz check --agent`
+`contract`, `outline`, `build`, `run` and `harness`, plus `hash` and `ir` for the IR; shipped in the `mz` binary: `npm i -g @nyuchi/mzizi-cli` or `cargo install mzizi-cli --locked`), `mz check --agent`
 (NDJSON diagnostics with spans and tagged fixes), the Phase 0 benchmark harness in
 `mzizi-dev/mzizi/benchmarks/`, the MCP server at `mcp.mzizi.dev`, the agent
 skills, and the CLI.

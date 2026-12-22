@@ -196,7 +196,7 @@ const isntList = [
   },
   {
     what: "Not yet a release",
-    note: "A service lowers, to a local Rust + axum package (mz build), and a program to a Rust package with no dependencies, which mz run builds and runs. No component lowers yet, and there is no Workers, Containers or WebAssembly target and no published compiler crate or binary. A release is a git tag, not a package: mz is built from a checkout.",
+    note: "A service lowers, to a local Rust + axum package (mz build), and a program to a Rust package with no dependencies, which mz run builds and runs. No component lowers yet, and there is no Workers, Containers or WebAssembly target. The compiler itself is published, in the mz binary (npm i -g @nyuchi/mzizi-cli), but the language has made no stable release.",
   },
 ];
 
@@ -305,7 +305,7 @@ const toolchain = [
     name: "mz",
     href: "https://github.com/mzizi-dev/mzizi/tree/main/compiler",
     kind: "Compiler",
-    note: "The compiler that implements the language: check, fix, contract, outline, build, run and harness, with hash and ir for reading its content-addressed IR. mz build lowers a service to a local Rust + axum package, or a program to a Rust package with no dependencies; mz run builds a program and runs it. mz harness prints the language harness's definition. Built from a checkout with stable Rust; there is no published binary.",
+    note: "The compiler that implements the language: check, fix, contract, outline, build, run and harness, with hash and ir for reading its content-addressed IR. mz build lowers a service to a local Rust + axum package, or a program to a Rust package with no dependencies; mz run builds a program and runs it. mz harness prints the language harness's definition. It ships in the mz binary: npm i -g @nyuchi/mzizi-cli, or cargo install mzizi-cli --locked.",
   },
   {
     name: "mz check --agent",

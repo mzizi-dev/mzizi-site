@@ -826,16 +826,12 @@ const arms = [
     <h2 id="trying-it">Trying it</h2>
     <div class="split-body">
       <p>
-        The toolchain's compiler, which implements the language, is the{" "}
-        <code>mz</code> binary in{" "}
-        <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a>.
-        Building it is one command against a checkout — no toolchain beyond
-        stable Rust:
+        The toolchain's compiler, which implements the language, is written in{" "}
+        <a href="https://github.com/mzizi-dev/mzizi">mzizi-dev/mzizi</a> and
+        ships in the <code>mz</code> binary. One command installs it:
       </p>
 
-      <code class="cmd lead">
-        cargo build --release --manifest-path compiler/Cargo.toml
-      </code>
+      <code class="cmd lead">npm i -g @nyuchi/mzizi-cli</code>
 
       <p>
         The surface an agent should use is <code>mz check --agent</code>:
