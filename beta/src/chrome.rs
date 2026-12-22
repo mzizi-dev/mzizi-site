@@ -435,7 +435,15 @@ pub mod alignment {
         while let Some(i) = rest.find(start) {
             out.push_str(&rest[..i]);
             let after = &rest[i + start.len()..];
-            if start.contains("=\"") {
+            if start.ends_with("-") {
+                // An attribute named by its prefix: drop the rest of the name and any value.
+                let name_end = after.find(['=', ' ', '>', '/']).unwrap_or(after.len());
+                let tail = &after[name_end..];
+                rest = match tail.strip_prefix("=\"") {
+                    Some(v) => v.find('"').map_or("", |j| &v[j + 1..]),
+                    None => tail,
+                };
+            } else if start.contains("=\"") {
                 rest = after.find('"').map_or("", |j| &after[j + 1..]);
             } else {
                 rest = after;
@@ -443,6 +451,49 @@ pub mod alignment {
         }
         out.push_str(rest);
         out
+    }
+
+    /// The page body region: what follows the page head inside `<main>`.
+    pub const BODY: (&str, &str) = ("<div class=\"frame flow page-body\"", "</main>");
+
+    /// A page body with what does not change the drawing taken out: Astro's scoping attributes
+    /// and comments, whitespace between tags and runs of it, and the time the API was read.
+    #[must_use]
+    pub fn normalise_body(html: &str) -> String {
+        let mut s = normalise(html);
+        // Astro's comments and scoping attributes.
+        while let Some(a) = s.find("<!--") {
+            let Some(b) = s[a..].find("-->") else { break };
+            s.replace_range(a..a + b + 3, "");
+        }
+        s = strip_attr(&s, " data-astro-cid-");
+        // Whitespace: runs collapse, and none between tags.
+        let mut out = String::with_capacity(s.len());
+        let mut space = false;
+        for c in s.chars() {
+            if c.is_whitespace() {
+                space = true;
+                continue;
+            }
+            if space && !(c == '<' && out.ends_with('>')) && !out.is_empty() {
+                out.push(' ');
+            }
+            space = false;
+            out.push(c);
+        }
+        let out = out.replace("> <", "><");
+        // The minute the API was read: `<time datetime="…">…</time>` and the bare form.
+        let mut s = String::with_capacity(out.len());
+        let mut rest = out.as_str();
+        while let Some(i) = rest.find("<time datetime=\"") {
+            s.push_str(&rest[..i]);
+            let after = &rest[i..];
+            let end = after.find("</time>").map_or(after.len(), |j| j + 7);
+            s.push_str("<time/>");
+            rest = &after[end..];
+        }
+        s.push_str(rest);
+        s
     }
 
     /// The region `open`..`close` of `html`, if it is there.

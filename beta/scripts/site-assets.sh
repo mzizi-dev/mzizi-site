@@ -58,6 +58,7 @@ if node -e '
   })().catch((e) => { console.error(`site-assets: ${e.message}`); process.exit(1); });
 ' "$api" "$out/api"; then
   keep=(src/pages/tokens.astro src/pages/components.astro src/pages/index.astro)
+  date -u +%Y-%m-%dT%H:%MZ >"$out/api/read-at.txt"
 else
   rm -rf "$out/api"
   echo "site-assets: $api did not answer; building without the API pages" >&2

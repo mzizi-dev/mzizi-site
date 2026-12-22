@@ -13,6 +13,7 @@ use crate::checks::{self, Check, MINERALS, Outcome};
 use crate::chrome;
 use crate::css;
 use crate::icons;
+use crate::tokens;
 use mzizi_roots::components::{
     alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator,
 };
@@ -222,10 +223,26 @@ pub struct SiteAssets {
     pub css: String,
     /// mzizi.dev's own render of some pages, as `(name, html)`, for the alignment check.
     pub reference: Vec<(String, String)>,
+    /// What mzizi.dev's API pages read from api.mzizi.dev when the beta was built, as
+    /// `(name, json)`, and when it was read. Empty where the build had no network.
+    pub api: Vec<(String, String)>,
+    pub api_read_at: String,
+}
+
+impl SiteAssets {
+    fn api(&self, name: &str) -> Option<serde_json::Value> {
+        self.api
+            .iter()
+            .find(|(n, _)| n == name)
+            .and_then(|(_, json)| serde_json::from_str(json).ok())
+    }
 }
 
 struct Site {
     build: Build,
+    /// `/v1/brand`, the registry's sizes by screen and when they were read, where the build
+    /// read them: the data mzizi.dev's `/tokens` draws from.
+    brand: Option<(serde_json::Value, Vec<tokens::SizeLayer>, String)>,
     css_loaded: String,
     tokens: &'static str,
     theme: &'static str,
@@ -234,11 +251,16 @@ struct Site {
 }
 
 /// A page: its path, its title, the paragraph under the title, its body.
+#[derive(Default)]
 struct Page {
     path: &'static str,
     title: String,
     lede: &'static str,
     body: String,
+    /// Set on a page that is mzizi.dev's own page drawn in Rust: its eyebrow and description
+    /// as mzizi.dev gives them. Empty on the beta's own pages, which say "Beta".
+    eyebrow: &'static str,
+    description: &'static str,
 }
 
 /// The paths the beta renders itself. Every other mzizi.dev link goes to mzizi.dev.
@@ -261,6 +283,10 @@ const STYLESHEETS: [&str; 5] = [
     "/assets/beta.css",
 ];
 
+/// The stylesheets of a page that is one of mzizi.dev's own: mzizi.dev's alone, as it loads it,
+/// and the beta's few rules for the popover menu and search.
+const MZIZI_STYLESHEETS: [&str; 2] = ["/assets/site.css", "/assets/beta.css"];
+
 fn chrome() -> chrome::Chrome<'static> {
     chrome::Chrome {
         served: &SERVED,
@@ -268,13 +294,22 @@ fn chrome() -> chrome::Chrome<'static> {
     }
 }
 
+fn mzizi_chrome() -> chrome::Chrome<'static> {
+    chrome::Chrome {
+        served: &SERVED,
+        stylesheets: &MZIZI_STYLESHEETS,
+    }
+}
+
 impl Site {
     fn shell(&self, page: &Page) -> String {
-        chrome().render(&chrome::Page {
+        let ours = page.eyebrow.is_empty();
+        let chrome = if ours { chrome() } else { mzizi_chrome() };
+        chrome.render(&chrome::Page {
             path: page.path.to_owned(),
             title: page.title.clone(),
-            description: page.lede.to_owned(),
-            eyebrow: Some("Beta".to_owned()),
+            description: if ours { page.lede } else { page.description }.to_owned(),
+            eyebrow: Some(if ours { "Beta" } else { page.eyebrow }.to_owned()),
             lede: Some(page.lede.to_owned()),
             wide: page.path != "/404",
             crumbs: Vec::new(),
@@ -349,6 +384,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
                 ),
                 section("about", "What is here", &about),
             ),
+            ..Page::default()
         }
     }
 
@@ -606,6 +642,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             title: "Components in Rust".to_owned(),
             lede: "The Mzizi Roots components, rendered in Rust in their states. Roots builds are unstyled by rule; the look comes from the registry's stylesheets.",
             body,
+            ..Page::default()
         }
     }
 
@@ -720,15 +757,45 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
                 wrap("div", &[("data-slot", "beta-icons")], &glyphs.concat())
             ),
         ));
+        if self.brand.is_some() {
+            // `/tokens` is mzizi.dev's page on this build; the registry's raw values move here.
+            body.push_str(&section(
+                "token-values",
+                "Token values on this build",
+                &self.token_values().body,
+            ));
+        }
         Page {
             path: "/identity",
             title: "Identity".to_owned(),
             lede: "The mark, the wordmark, the mineral strip and the icon set, as the registry ships them on this build.",
             body,
+            ..Page::default()
         }
     }
 
     fn tokens_page(&self) -> Page {
+        if let Some(body) = self
+            .brand
+            .as_ref()
+            .and_then(|(brand, layers, at)| tokens::body(brand, layers, at))
+        {
+            return Page {
+                path: "/tokens",
+                title: "Colour, type and space".to_owned(),
+                eyebrow: "Design tokens",
+                description: "The Mzizi design tokens: 21 colour families across minerals, heritage and experimental, plus the surface ladder, semantic roles, typography, spacing, radii and component specs.",
+                lede: "The fixed ground every Mzizi component is rendered and contract-tested against. Twenty-one colour families, each with a light value and a dark one, and most with a place they came from — plus the surfaces, type, spacing and dimensions this very page is built out of.",
+                body,
+            };
+        }
+        self.token_values()
+    }
+
+    /// The custom properties of the registry's tokens.css on this build: the beta's own page,
+    /// shown at `/tokens` where the build could not read mzizi.dev's API, and on `/identity`
+    /// where it could.
+    fn token_values(&self) -> Page {
         let mut body = self.build_line();
         let vars = css::block_vars(self.tokens, ":root");
         let mut colours = Vec::new();
@@ -818,6 +885,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             title: "Tokens".to_owned(),
             lede: "The custom properties in tokens.css on this build, light theme values.",
             body,
+            ..Page::default()
         }
     }
 
@@ -887,6 +955,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             title: "Checks".to_owned(),
             lede: "The Bundu floor, contrast, the pill rule and the identity, held to this build. Failing checks come first.",
             body,
+            ..Page::default()
         }
     }
 
@@ -905,6 +974,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             title: "Not found".to_owned(),
             lede: "There is no page at this address.",
             body,
+            ..Page::default()
         }
     }
 
@@ -1080,7 +1150,27 @@ const HTML: &str = "text/html; charset=utf-8";
 /// recorded, if any.
 #[must_use]
 pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered {
+    let brand = assets.api("brand").and_then(|brand| {
+        let globals = assets.api("mzizi-tokens-globals")?;
+        // The registry item carries its stylesheet as a file; mzizi.dev reads the one named
+        // globals.css.
+        let css = globals
+            .get("files")?
+            .as_array()?
+            .iter()
+            .find(|f| {
+                f.get("path")
+                    .and_then(|p| p.as_str())
+                    .is_some_and(|p| p.ends_with("globals.css"))
+            })?
+            .get("content")?
+            .as_str()?
+            .to_owned();
+        let layers = tokens::size_layers(&css)?;
+        Some((brand, layers, assets.api_read_at.clone()))
+    });
     let site = Site {
+        brand,
         build,
         css_loaded: SHEETS.iter().map(|(_, css)| *css).collect(),
         tokens: registry::TOKENS,
@@ -1133,7 +1223,9 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
     };
     let mut page_checks = Vec::new();
     for page in draft(&base_checks) {
-        page_checks.extend(checks::page_checks(page.path, &site.shell(&page)));
+        let shell = site.shell(&page);
+        page_checks.extend(body_alignment(&page, &shell, assets));
+        page_checks.extend(checks::page_checks(page.path, &shell));
     }
     let mut all = base_checks;
     all.extend(page_checks);
@@ -1226,6 +1318,68 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
         checks: all,
         index,
     }
+}
+
+/// A page that is one of mzizi.dev's, drawn in Rust, held against mzizi.dev's own render of it:
+/// the page head and the whole body.
+fn body_alignment(page: &Page, ours: &str, assets: &SiteAssets) -> Vec<Check> {
+    if page.eyebrow.is_empty() {
+        return Vec::new();
+    }
+    let name = match page.path {
+        "/" => "index",
+        p => &p[1..],
+    };
+    let Some((_, theirs)) = assets.reference.iter().find(|(n, _)| n == name) else {
+        return vec![Check {
+            group: "Same as mzizi.dev".to_owned(),
+            name: format!("Page body of {}", page.path),
+            outcome: Outcome::Fail,
+            detail: format!("No render of mzizi.dev's {} to hold it against", page.path),
+            log: None,
+        }];
+    };
+    let mut out = Vec::new();
+    for (region, (open, close), body) in [
+        (
+            "Page head",
+            ("<section class=\"section-tight", "</section>"),
+            false,
+        ),
+        ("Page body", chrome::alignment::BODY, true),
+    ] {
+        let norm = |html: &str| {
+            chrome::alignment::region(html, open, close).map(|r| {
+                if body {
+                    chrome::alignment::normalise_body(r)
+                } else {
+                    chrome::alignment::normalise(r)
+                }
+            })
+        };
+        let (outcome, detail) = match (norm(ours), norm(theirs)) {
+            (Some(a), Some(b)) => match chrome::alignment::first_difference(&a, &b) {
+                None => (
+                    Outcome::Pass,
+                    format!("Same markup as mzizi.dev's {}", page.path),
+                ),
+                Some(diff) => (Outcome::Fail, diff),
+            },
+            (None, _) => (Outcome::Fail, "Missing from the beta".to_owned()),
+            (_, None) => (
+                Outcome::Fail,
+                format!("Not found in mzizi.dev's {}", page.path),
+            ),
+        };
+        out.push(Check {
+            group: "Same as mzizi.dev".to_owned(),
+            name: format!("{region} of {}", page.path),
+            outcome,
+            detail,
+            log: None,
+        });
+    }
+    out
 }
 
 /// The text of some HTML: tags dropped, entities left as written, spaces collapsed.

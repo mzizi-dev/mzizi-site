@@ -21,6 +21,7 @@ mod icons;
 mod server;
 mod site;
 mod suites;
+mod tokens;
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -101,7 +102,28 @@ fn load_site_assets(dir: &str) -> site::SiteAssets {
         }
     }
     reference.sort();
-    site::SiteAssets { css, reference }
+    let mut api = Vec::new();
+    if let Ok(entries) = fs::read_dir(dir.join("api")) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if let (Some(stem), Ok(json)) =
+                (name.strip_suffix(".json"), fs::read_to_string(entry.path()))
+            {
+                api.push((stem.to_owned(), json));
+            }
+        }
+    }
+    api.sort();
+    let api_read_at = fs::read_to_string(dir.join("api").join("read-at.txt"))
+        .unwrap_or_default()
+        .trim()
+        .to_owned();
+    site::SiteAssets {
+        css,
+        reference,
+        api,
+        api_read_at,
+    }
 }
 
 fn render_all() -> (site::Rendered, BTreeMap<String, Vec<u8>>) {
