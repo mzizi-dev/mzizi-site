@@ -145,7 +145,7 @@ impl Chrome<'_> {
     }
 
     fn head(&self, page: &Page) -> String {
-        let title = if page.title == "Mzizi" {
+        let title = if page.title == "Mzizi" || page.title == "Mzizi beta" {
             "Mzizi beta".to_owned()
         } else {
             format!("{} · Mzizi beta", page.title)

@@ -327,12 +327,12 @@ impl Site {
             ],
         )]);
         let about = markdown(
-            "This is where new Mzizi work is tried before it ships. Every page is drawn by Mzizi's own Rust render path (Mzizi Roots), inside the Rust docs shell, with the registry's own stylesheets.\n\n\
-- **Components** shows each Roots component in its states, and says which ones have the Mzizi look in Rust yet.\n\
+            "This is where new Mzizi work is tried before it ships. It wears mzizi.dev's own header, menu and footer on mzizi.dev's own stylesheet, and every page is drawn in Rust: the chrome by this server, the specimens by Mzizi Roots.\n\n\
+- **Components in Rust** shows each Roots component in its states, and says which ones have the Mzizi look in Rust yet.\n\
 - **Identity** shows the mark, the wordmark, the mineral strip and the icon set.\n\
 - **Tokens** shows the colours, spacing, type and radii the registry ships.\n\
-- **Checks** holds the Bundu floor, contrast, the pill rule and the identity against every page, plus the test suites the image build ran.\n\n\
-This is a native Rust server in a container. It renders every page with Mzizi Roots when it starts and serves them itself; no JavaScript runs on the server or in the page.",
+- **Checks** holds the Bundu floor, contrast, the pill rule and the identity against every page, holds the header, menu and footer against mzizi.dev's own, and lists the test suites the build ran.\n\n\
+The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No JavaScript runs in the page: the menu and search open without a script.",
             2,
         );
         Page {
