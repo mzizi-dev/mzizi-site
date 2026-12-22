@@ -138,6 +138,8 @@ pub fn body(
         list.sort_by(|a, b| by_name(s(a, "name"), s(b, "name")));
         list.sort_by_key(|i| !has_rust(s(i, "name")));
     }
+    // `/v1/architecture` answers `{ data: { nodes, rungs, strands } }`.
+    let architecture = architecture.get("data").unwrap_or(architecture);
     let helix: Vec<&Value> = ["nodes", "rungs"]
         .iter()
         .filter_map(|k| architecture.get(*k).and_then(Value::as_array))

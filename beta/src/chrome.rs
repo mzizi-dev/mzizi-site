@@ -493,7 +493,29 @@ pub mod alignment {
             rest = &after[end..];
         }
         s.push_str(rest);
-        s
+        // And the same minute written out in text: `2026-12-22T06:13Z`.
+        let b = s.as_bytes();
+        let mut out = String::with_capacity(s.len());
+        let mut i = 0;
+        while i < s.len() {
+            let stamp = i + 17 <= b.len()
+                && b[i..i + 17].iter().enumerate().all(|(k, c)| match k {
+                    4 | 7 => *c == b'-',
+                    10 => *c == b'T',
+                    13 => *c == b':',
+                    16 => *c == b'Z',
+                    _ => c.is_ascii_digit(),
+                });
+            if stamp {
+                out.push_str("<time/>");
+                i += 17;
+            } else {
+                let ch = s[i..].chars().next().unwrap_or(' ');
+                out.push(ch);
+                i += ch.len_utf8();
+            }
+        }
+        out
     }
 
     /// The region `open`..`close` of `html`, if it is there.
