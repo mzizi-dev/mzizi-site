@@ -59,6 +59,16 @@ The build context is the repository root, because the page uses
 docker build -f beta/Dockerfile --build-arg GIT_SHA="$(git rev-parse HEAD)" .
 ```
 
+## Deploy on Vercel
+
+Vercel runs the same image as a container. `Dockerfile.vercel` and
+`Dockerfile.vercel.dockerignore` at the repository root are links to
+`beta/Dockerfile` and its ignore file, so Vercel builds the image from the
+repository root, the same build context as above. The Vercel project needs:
+
+- **Root directory:** the repository root
+- **Environment variable:** `PORT` set to `8080`, the port the server listens on
+
 ## Deploy on Coolify
 
 Create an application from this repository with these settings:
