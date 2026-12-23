@@ -24,9 +24,21 @@ pub const MZIZI_DEV: &str = "https://mzizi.dev";
 /// The beta's own origin, for canonical links and the breadcrumb's structured data.
 pub const BETA_ORIGIN: &str = "https://beta.mzizi.dev";
 
-/// The class Astro scopes `@bundu/ui`'s `MineralStrip` styles with. The alignment check fails if
-/// mzizi.dev's pages carry another one, which happens when the package moves the component.
-pub const STRIP_CID: &str = "data-astro-cid-2wmpbuwg";
+/// The attribute Astro scopes `@bundu/ui`'s `MineralStrip` styles with, read from one of
+/// mzizi.dev's own pages: it changes with every version of the package. `None` where the page
+/// has no strip, or an unscoped one.
+#[must_use]
+pub fn strip_scope(html: &str) -> Option<String> {
+    let slot = html.find("data-slot=\"mineral-strip\"")?;
+    let open = html[..slot].rfind('<')?;
+    let tag = &html[open..slot + html[slot..].find('>')?];
+    let start = tag.find("data-astro-cid-")?;
+    let scope: String = tag[start..]
+        .chars()
+        .take_while(|c| c.is_ascii_alphanumeric() || *c == '-')
+        .collect();
+    Some(scope)
+}
 
 /// mzizi.dev's navigation, in its order (`nav` in `Site.astro`).
 pub const NAV: [(&str, &str); 12] = [
@@ -105,6 +117,8 @@ pub struct Chrome<'a> {
     pub served: &'a [&'a str],
     /// The stylesheets every page loads, in order, by path.
     pub stylesheets: &'a [&'a str],
+    /// The attribute the mineral strip's styles are scoped with (`strip_scope`), or empty.
+    pub strip: &'a str,
 }
 
 impl Chrome<'_> {
@@ -343,12 +357,13 @@ impl Chrome<'_> {
     /// The whole document for `page`.
     #[must_use]
     pub fn render(&self, page: &Page) -> String {
+        let scope = self.strip;
         let strip: String = MINERALS
             .iter()
-            .map(|m| format!("<span data-mineral=\"{m}\" {STRIP_CID}></span>"))
+            .map(|m| format!("<span data-mineral=\"{m}\" {scope}></span>"))
             .collect();
         format!(
-            "{}<body><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"mineral-strip\" aria-hidden=\"true\" data-slot=\"mineral-strip\" {STRIP_CID}>{strip}</div>{}{}{}<main id=\"main\">{}</main>{}</body></html>\n",
+            "{}<body><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"mineral-strip\" aria-hidden=\"true\" data-slot=\"mineral-strip\" {scope}>{strip}</div>{}{}{}<main id=\"main\">{}</main>{}</body></html>\n",
             self.head(page),
             self.header(&page.path),
             Self::search_panel(),
@@ -558,5 +573,21 @@ pub mod alignment {
             cut(ours),
             cut(theirs)
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::strip_scope;
+
+    #[test]
+    fn the_strip_scope_is_read_from_the_page() {
+        let page = "<body data-astro-cid-other><div class=\"mineral-strip\" data-slot=\"mineral-strip\" data-astro-cid-ab12cd34><span data-astro-cid-ab12cd34></span></div></body>";
+        assert_eq!(
+            strip_scope(page).as_deref(),
+            Some("data-astro-cid-ab12cd34")
+        );
+        assert_eq!(strip_scope("<div data-slot=\"mineral-strip\"></div>"), None);
+        assert_eq!(strip_scope("<p data-astro-cid-ab12cd34></p>"), None);
     }
 }
