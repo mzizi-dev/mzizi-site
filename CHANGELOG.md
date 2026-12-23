@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Added — beta.mzizi.dev can run on Vercel (2026-12-23)
+
+`Dockerfile.vercel` at the root points Vercel at the beta's own Dockerfile, so Vercel can run the beta as a container while the Coolify app waits. The main site at mzizi.dev does not change.
+
 ### Added — beta.mzizi.dev as a Rust server (2026-12-23)
 
 A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. It builds on registry 4.54.0 and the Mzizi Roots crates 0.14.0, the latest releases. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.
