@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Added — beta.mzizi.dev as a Rust server (2026-12-23)
+
+A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. It builds on registry 4.54.0 and the Mzizi Roots crates 0.14.0, the latest releases. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.
+
 ### Fixed — links in a page's text look like links (2026-12-22)
 
 - **Fixed, every page:** a link inside a paragraph, a list, a table or a notice was drawn in the text's own colour with no underline, so nothing showed it was a link. It is cobalt and underlined now; on the grey bands the words keep the text colour, for contrast, and the underline is cobalt. Tailwind's reset had outranked the site's link rule. Refs mzizi-dev/mzizi-registry#838.
@@ -75,10 +79,6 @@ The site follows registry 4.53.0 (mzizi-dev/mzizi-registry#837, #840, #842) and 
 - **Changed, `/bundu-floor`:** says what a button is drawn at (42px) as distinct from what a finger can hit (45px), and that 49px is for hero buttons and calls to action.
 - **Changed, `/tokens`:** the button sentence reads its height from the API's component spec, not from the touch target.
 - **Changed, `llms.txt`:** the same sizes, the ladder and the name of the number rule, the Bundu Order. It also said the gap between controls has a 7px dense step; it has none.
-
-### Added — beta.mzizi.dev as a Rust server (2026-12-22)
-
-A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.
 
 ### Changed — the plugins install from mzizi-dev/mzizi-plugin (2026-12-22)
 
