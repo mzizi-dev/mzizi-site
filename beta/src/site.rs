@@ -240,6 +240,15 @@ impl SiteAssets {
             .find(|(n, _)| n == name)
             .and_then(|(_, json)| serde_json::from_str(json).ok())
     }
+
+    /// The attribute mzizi.dev's pages scope the mineral strip's styles with, or empty where no
+    /// reference page was built.
+    fn strip(&self) -> String {
+        self.reference
+            .iter()
+            .find_map(|(_, html)| chrome::strip_scope(html))
+            .unwrap_or_default()
+    }
 }
 
 struct Site {
@@ -256,6 +265,8 @@ struct Site {
     theme: &'static str,
     icons: Vec<(String, String)>,
     suites: Vec<Check>,
+    /// The attribute mzizi.dev scopes the mineral strip's styles with (`SiteAssets::strip`).
+    strip: String,
 }
 
 /// A page: its path, its title, the paragraph under the title, its body.
@@ -298,24 +309,30 @@ const STYLESHEETS: [&str; 5] = [
 /// and the beta's few rules for the popover menu and search.
 const MZIZI_STYLESHEETS: [&str; 3] = ["/assets/site.css", "/assets/pages.css", "/assets/beta.css"];
 
-fn chrome() -> chrome::Chrome<'static> {
+fn chrome(strip: &str) -> chrome::Chrome<'_> {
     chrome::Chrome {
         served: &SERVED,
         stylesheets: &STYLESHEETS,
+        strip,
     }
 }
 
-fn mzizi_chrome() -> chrome::Chrome<'static> {
+fn mzizi_chrome(strip: &str) -> chrome::Chrome<'_> {
     chrome::Chrome {
         served: &SERVED,
         stylesheets: &MZIZI_STYLESHEETS,
+        strip,
     }
 }
 
 impl Site {
     fn shell(&self, page: &Page) -> String {
         let ours = page.eyebrow.is_empty();
-        let chrome = if ours { chrome() } else { mzizi_chrome() };
+        let chrome = if ours {
+            chrome(&self.strip)
+        } else {
+            mzizi_chrome(&self.strip)
+        };
         chrome.render(&chrome::Page {
             path: page.path.to_owned(),
             title: page.title.clone(),
@@ -1017,7 +1034,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
     }
 
     fn not_found(&self) -> Page {
-        let c = chrome();
+        let c = chrome(&self.strip);
         let body = format!(
             "<p>The address may have been typed with a mistake, or the page may have moved. You can look for it with the search button at the top of the page, or go to one of these:</p><ul><li><a href=\"/beta\">About this beta</a></li><li><a href=\"{}\">mzizi.dev's front page</a></li><li><a href=\"/components\">The components in Rust</a></li><li><a href=\"{}\">The language</a></li><li><a href=\"{}\">The command line tools</a></li><li><a href=\"{}\">Agent skills</a></li></ul><p>If you are an agent, <a href=\"{}\"><code>/llms.txt</code></a> lists everything mzizi.dev holds.</p>",
             chrome::MZIZI_DEV,
@@ -1122,6 +1139,8 @@ pub struct Rendered {
     pub checks: Vec<Check>,
     /// Each page's path, title and text, for `/search`.
     pub index: Vec<(String, String, String)>,
+    /// The attribute the mineral strip's styles are scoped with, for the search page.
+    strip: String,
 }
 
 impl Rendered {
@@ -1189,7 +1208,7 @@ impl Rendered {
         let body = format!(
             "<form action=\"/search\" method=\"get\" role=\"search\" data-slot=\"beta-search\"><label for=\"q\">Search the beta</label><input id=\"q\" name=\"q\" type=\"search\" value=\"{shown}\"><button type=\"submit\" data-slot=\"button\" data-variant=\"default\" data-size=\"default\">Search</button></form><p>{lead}</p><ul data-slot=\"beta-results\">{items}</ul>"
         );
-        chrome().render(&chrome::Page {
+        chrome(&self.strip).render(&chrome::Page {
             path: "/search".to_owned(),
             title: "Search".to_owned(),
             description: "Search the beta.".to_owned(),
@@ -1263,6 +1282,7 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
         theme: registry::THEME,
         icons: icons::parse(registry::SITE_ICONS),
         suites,
+        strip: assets.strip(),
     };
 
     let mut base_checks = Vec::new();
@@ -1411,6 +1431,7 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
         }),
         checks: all,
         index,
+        strip: assets.strip(),
     }
 }
 
@@ -1522,10 +1543,11 @@ fn alignment_checks(assets: &SiteAssets) -> Vec<Check> {
             log: None,
         }];
     }
+    let strip = assets.strip();
     let mut out = Vec::new();
     for (name, theirs) in &assets.reference {
         // The same page in the Rust chrome, with the props mzizi.dev gives it.
-        let ours = chrome().render(&chrome::Page {
+        let ours = chrome(&strip).render(&chrome::Page {
             path: format!("/{name}"),
             title: "Not found".to_owned(),
             lede: Some("There is no page at this address.".to_owned()),
@@ -1562,19 +1584,20 @@ fn alignment_checks(assets: &SiteAssets) -> Vec<Check> {
             });
         }
     }
-    let theirs_cid = assets
-        .reference
-        .iter()
-        .all(|(_, html)| html.contains(chrome::STRIP_CID));
+    let same = !strip.is_empty()
+        && assets
+            .reference
+            .iter()
+            .all(|(_, html)| chrome::strip_scope(html).as_deref() == Some(strip.as_str()));
     out.push(Check {
         group: group.to_owned(),
         name: "Mineral strip styling hook".to_owned(),
-        outcome: if theirs_cid {
-            Outcome::Pass
+        outcome: if same { Outcome::Pass } else { Outcome::Fail },
+        detail: if same {
+            format!("The strip carries mzizi.dev's {strip}")
         } else {
-            Outcome::Fail
+            "mzizi.dev's pages do not all scope the mineral strip's styles the same way".to_owned()
         },
-        detail: format!("mzizi.dev's strip carries {}", chrome::STRIP_CID),
         log: None,
     });
     out

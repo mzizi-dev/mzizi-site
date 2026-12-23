@@ -22,6 +22,13 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — bigger headings, and the versions of registry 4.55 (2026-12-23)
+
+- **Changed, every page:** headings take Mzizi's website sizes (`data-mzizi-headings="site"`, `@bundu/ui` 0.23.0), which read better outdoors. On a phone the hero title is 39px, a page title 35px and a section heading 30px; from 768px up they are 57, 48 and 36px. Body text and controls keep their sizes, and so does the name beside the logo. Refs mzizi-dev/mzizi-registry#838.
+- **Changed, `llms.txt`, `/.well-known/mcp.json` and the README:** registry 4.55.0, `mzizi-mcp` 0.31.0, `@nyuchi/mzizi-skills` 0.31.0 and the Mzizi Roots crates 0.15.0, checked on 23 December.
+- **Changed, beta.mzizi.dev:** the same headings, from the same stylesheet. The beta now reads the mineral strip's styling hook from mzizi.dev's own pages, so a new `@bundu/ui` no longer breaks it.
+- **Fixed, `/cli`:** text after an install command no longer sits against the box.
+
 ### Added — beta.mzizi.dev can run on Vercel (2026-12-23)
 
 `Dockerfile.vercel` at the root points Vercel at the beta's own Dockerfile, so Vercel can run the beta as a container while the Coolify app waits. The main site at mzizi.dev does not change.
