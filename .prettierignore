@@ -28,3 +28,8 @@ profile/governance/
 *-lock.yaml
 package-lock.json
 pnpm-lock.yaml
+
+# The beta's copy of mzizi.dev's overview body and its bench's first paint. The beta's check
+# compares them with mzizi.dev's built page, so they keep mzizi.dev's markup byte for byte.
+beta/src/overview.html
+beta/tests/bench-src.html

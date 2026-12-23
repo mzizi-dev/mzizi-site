@@ -1,0 +1,34 @@
+[package]
+name = "mzizi-beta"
+description = "beta.mzizi.dev: a native Rust server that renders the Mzizi Roots components, the docs shell and the visual identity, and the checks held to them, and serves them itself."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/mzizi-dev/mzizi-site"
+publish = false
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[dependencies]
+# Mzizi's own render path: the element tree, the unstyled components and the docs shell. No
+# Dioxus. `registry/` is mzizi-registry at the commit in `registry.rev`, fetched before a build
+# (the Dockerfile does it; locally, see README.md).
+mzizi-roots = { path = "registry/mzizi-rs/crates/mzizi-roots", default-features = false }
+# The HTTP server: axum on tokio, the adapter Mzizi's Roots RFC names for containers and bare metal.
+axum = { version = "0.8", default-features = false, features = [
+  "http1",
+  "tokio",
+] }
+tokio = { version = "1", features = [
+  "rt-multi-thread",
+  "macros",
+  "net",
+  "signal",
+] }
+serde_json = { version = "1", features = ["preserve_order"] }

@@ -1,0 +1,283 @@
+/* ════════════════════════════════════════════════════════════════════════════
+ * beta.css: the layout of beta.mzizi.dev's own pages (specimen grids, tables,
+ * swatches), and the few rules that let mzizi.dev's chrome work without a
+ * script. Loaded last, after the registry's sheets and mzizi.dev's site.css.
+ *
+ * It reads only custom properties from tokens.css and keys only on data-slot,
+ * like every Mzizi Roots stylesheet. Spacing stays on the Bundu floor: card
+ * padding --space-card (21px), gaps between items --space-card-gap (14px),
+ * gaps between controls --space-control-between (9px), body leading 1.5+.
+ * The rules for the mineral and token swatches are appended by mzizi-beta.
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── mzizi.dev's chrome without its script ─────────────────────────────────
+ * The menu and the search panel open with the popover attribute instead of
+ * mzizi.dev's script. site.css gives both `display: flex`, which beats the
+ * browser's own hiding of a closed popover, so a closed one is hidden here, and
+ * the browser's popover box (centred, bordered, painted Canvas) is undone so
+ * site.css's own placement draws. */
+.mobile-drawer[popover]:not(:popover-open),
+.search-dialog[popover]:not(:popover-open) {
+  display: none;
+}
+
+.mobile-drawer[popover] {
+  inset-inline-start: auto;
+  block-size: auto;
+  margin: 0;
+  border-block: 0;
+  border-inline-end: 0;
+  color: var(--foreground);
+}
+
+.search-dialog[popover] {
+  inset-block-end: auto;
+  block-size: auto;
+  color: var(--foreground);
+}
+
+.mobile-drawer[popover]::backdrop,
+.search-dialog[popover]::backdrop {
+  background: var(--surface-scrim);
+}
+
+/* The header's tooltips show on hover and keyboard focus, with no script. */
+[data-slot="tooltip-content"] {
+  display: none;
+}
+
+[data-slot="tooltip"]:is(:hover, :focus-within) [data-slot="tooltip-content"] {
+  display: block;
+}
+
+/* The search page's form. */
+[data-slot="beta-search"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-between);
+
+  & label {
+    flex-basis: 100%;
+  }
+
+  & input {
+    flex: 1 1 14rem;
+    min-block-size: var(--target-floor);
+    padding-inline: var(--inset-floor);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+  }
+}
+
+[data-slot="beta-results"] p {
+  margin: 0;
+}
+
+[data-slot="beta-caption"] {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+[data-slot="beta-grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-card-gap);
+}
+
+[data-slot="beta-specimen"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-stack);
+  padding: var(--space-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--card-foreground);
+  min-width: 0;
+}
+
+[data-slot="beta-frame"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-between);
+  min-height: var(--target-floor);
+  min-width: 0;
+
+  & > * {
+    max-width: 100%;
+  }
+}
+
+[data-slot="beta-look"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control-between);
+  margin-block-end: var(--space-card-gap);
+}
+
+[data-slot="beta-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control-between);
+  margin-block-start: var(--space-card-gap);
+}
+
+[data-slot="beta-stat"] {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+}
+
+[data-slot="beta-specimen"][data-outcome="fail"] [data-slot="beta-stat"] {
+  color: var(--destructive);
+}
+
+/* Unstyled Roots badges get a readable pill here so results can be scanned.
+   This is the beta's status chip, not the badge's Mzizi look. */
+[data-slot="beta-status"] [data-slot="badge"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  padding-inline: var(--inset-floor);
+  border: 1px solid var(--border);
+  border-radius: var(--r-badge);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-slot="beta-status"][data-outcome="pass"] [data-slot="badge"] {
+  border-color: var(--success);
+}
+
+[data-slot="beta-status"][data-outcome="fail"] [data-slot="badge"] {
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+
+[data-slot="beta-surface"] {
+  display: grid;
+  place-items: center;
+  padding: var(--space-card);
+  border-radius: var(--r-card);
+
+  &[data-surface="light"] {
+    background: var(--surface-qr);
+  }
+
+  &[data-surface="dark"] {
+    background: var(--text-primary);
+  }
+
+  & img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+[data-slot="beta-wordmark"] {
+  margin: 0;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+}
+
+[data-slot="beta-swatch"] {
+  inline-size: 100%;
+  block-size: 3.5rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+}
+
+[data-slot="beta-tokens"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-card-gap);
+}
+
+[data-slot="beta-token"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-stack);
+  min-width: 0;
+}
+
+[data-slot="beta-icons"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-card-gap);
+}
+
+[data-slot="beta-icon"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-card-stack);
+  padding: var(--inset-floor);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  text-align: center;
+}
+
+[data-slot="beta-table"] {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+  }
+
+  & th,
+  & td {
+    padding: var(--space-control-between) var(--inset-floor);
+    text-align: start;
+    vertical-align: top;
+    border-block-end: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+
+  & tr:last-child td {
+    border-block-end: 0;
+  }
+}
+
+[data-slot="beta-mark"] {
+  display: block;
+}
+
+/* Roots builds that have no Mzizi look yet still need to be legible here. */
+[data-slot="progress"] {
+  inline-size: 100%;
+}
+
+[data-slot="separator"][data-orientation="vertical"] {
+  min-block-size: var(--target-floor);
+}
+
+/* mzizi.dev's contract bench steps and resets through its script. The beta's server does it with
+ * a form instead, and the reset button sends that form. Where no form is there (the static files),
+ * the button would do nothing, so it is hidden. */
+#bench-reset:not([form]) {
+  display: none;
+}
+
+/* mzizi.dev's tab sets switch with its script. The beta's server answers a tab press instead
+ * (each tab sends the overview's form). Where no form is there (the static files), do what
+ * mzizi.dev does with scripts off: every panel shows (the export takes `hidden` off them) and
+ * the tab list goes. */
+[data-slot="tabs"]:not(:has([form])) [data-slot="tabs-list"] {
+  display: none;
+}
