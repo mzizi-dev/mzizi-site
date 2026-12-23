@@ -22,6 +22,13 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — bigger headings, and the versions of registry 4.55 (2026-12-23)
+
+- **Changed, every page:** headings take Mzizi's website sizes (`data-mzizi-headings="site"`, `@bundu/ui` 0.23.0), which read better outdoors. On a phone the hero title is 39px, a page title 35px and a section heading 30px; from 768px up they are 57, 48 and 36px. Body text and controls keep their sizes, and so does the name beside the logo. Refs mzizi-dev/mzizi-registry#838.
+- **Changed, `llms.txt`, `/.well-known/mcp.json` and the README:** registry 4.55.0, `mzizi-mcp` 0.31.0, `@nyuchi/mzizi-skills` 0.31.0 and the Mzizi Roots crates 0.15.0, checked on 23 December.
+- **Changed, beta.mzizi.dev:** the same headings, from the same stylesheet.
+- **Fixed, `/cli`:** text after an install command no longer sits against the box.
+
 ### Added — beta.mzizi.dev as a Rust server (2026-12-23)
 
 A new `beta/` folder holds the beta site: mzizi.dev's header, menu, page head and footer drawn by a native Rust server on mzizi.dev's own stylesheet, with new components and the identity inside them, and a Dockerfile for a Coolify container. It builds on registry 4.54.0 and the Mzizi Roots crates 0.14.0, the latest releases. A check fails the beta's build when its chrome stops matching mzizi.dev's. The main site at mzizi.dev does not change.

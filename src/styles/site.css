@@ -290,7 +290,13 @@
   /* The header's mark is the site's primary identity — bigger than the
  * secondary marks in the mobile drawer and footer brand column. */
   .wordmark-lg {
-    font-size: var(--text-h3);
+    font-size: var(--text-h4);
+  }
+
+  @media (min-width: 48rem) {
+    .wordmark-lg {
+      font-size: var(--text-h3);
+    }
   }
 
   /* The Mzizi mark (public/favicon.svg: white roots on the hematite disc) ahead of the
@@ -845,7 +851,7 @@
   /* A command never touches the command or the text after it. */
   .cmd + .cmd,
   .flow > .cmd + p,
-  .split-body .cmd + p {
+  .split-body .cmd + :is(p, .prose) {
     margin-block-start: var(--space-card-gap, 0.875rem);
   }
 
