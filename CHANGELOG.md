@@ -22,6 +22,16 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the Architecture page has five rungs (2026-12-24)
+
+- **Changed, `/architecture`:** N13 Identity, the rung for a person's own pages, joined the registry in 4.57.0. The page's text and drawing now say five rungs, not four. The counts follow the live registry (4.62.0): 706 components, 414 of them primitives and 94 of them pages.
+
+### Fixed — which parts of the MCP server need a sign-in, and where reports go (2026-12-24)
+
+- **Fixed, `/` (twice), `/cli` and `/skills`:** they said that only the Fundi tools need a sign-in. The docs file search and docs reports need a free account too.
+- **Fixed, beta.mzizi.dev:** its copy of the home page says the same.
+- **Fixed, `/legal/privacy`:** a report about a docs page goes to the docs site, not into our database and GitHub.
+
 ### Fixed — the privacy page's list of what needs a sign-in (2026-12-24)
 
 - **Fixed, `/legal/privacy`:** the list left out the MCP server's docs file search (`docs_query_docs_filesystem_mzizi`). It now says that the search needs a sign-in, reads only public docs pages, and sends docs.mzizi.dev the search command but not who you are.

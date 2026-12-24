@@ -399,11 +399,12 @@ const mzCommands = [
           the coding agent that ran it instead of calling a model itself.
         </p>
         <p>
-          The CLI is free, with no gate, and so is the MCP server it reads:
-          nothing needs a sign-in except the Fundi tools (the <code>fundi</code>{" "}
-          operation of <code>mzizi_execute</code>, and issue reports through{" "}
-          <code>mzizi_feedback</code>), which act as your console user.{" "}
-          <code>mz login</code> exists for those alone.
+          The CLI is free, with no gate, and so is reading from the MCP server.
+          Three things on that server need a free account: the{" "}
+          <code>fundi</code> operation of <code>mzizi_execute</code>, reports
+          through <code>mzizi_feedback</code>, and the docs file search,{" "}
+          <code>docs_query_docs_filesystem_mzizi</code>. <code>mz login</code>{" "}
+          exists for those alone.
         </p>
       </div>
 
