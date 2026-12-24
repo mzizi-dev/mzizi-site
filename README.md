@@ -66,8 +66,8 @@ address anywhere else.
 
 The API and the MCP server survived, because they had already moved to their own
 hostnames before the apex changed hands: `api.mzizi.dev` answers, and
-`mcp.mzizi.dev/mcp` answers without a token: every tool is free except the two
-Fundi tools, which need a console sign-in.
+`mcp.mzizi.dev/mcp` answers without a token: reading is free, and only feedback, the
+Fundi tools and two docs operations need a sign-in.
 
 ### How it happened, as far as this repository can tell
 
@@ -307,9 +307,9 @@ names `https://mcp.mzizi.dev/mcp`. The owner's decision of 2026-09-29 is that th
 MCP server and the CLI are free with no gate: auth is required only for the Fundi
 tools (anything that files into the Fundi issue desk or needs a console user), and
 the card says so. That change is live (`mzizi-mcp` 0.31.0, listed in the MCP
-Registry as `io.github.mzizi-dev/mzizi-mcp`, checked 2026-12-23):
-`initialize` and `tools/list` answer with no token, and only the `fundi` operation (through `mzizi_execute`) and issue reports (through
-`mzizi_feedback`) ask for sign-in. The load-bearing agent
+Registry as `io.github.mzizi-dev/mzizi-mcp`, checked 2026-12-24):
+`initialize` and `tools/list` answer with no token, and only `mzizi_feedback` and three operations of
+`mzizi_execute` (`fundi`, `docs_query_docs_filesystem_mzizi`, `docs_submit_feedback`) ask for sign-in. The load-bearing agent
 surface on this site is `/llms.txt`; the authority on what that server exposes is
 the server, over a standard `tools/list` request.
 

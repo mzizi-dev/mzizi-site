@@ -277,19 +277,19 @@ direction.
 (NDJSON diagnostics with spans and tagged fixes), the Phase 0 benchmark harness in
 `mzizi-dev/mzizi/benchmarks/`, the MCP server at `mcp.mzizi.dev`, the agent
 skills, and the CLI.
-**The MCP server and the CLI are free, with no sign-in, except the Fundi tools**
-(anything that files into the Fundi issue desk or needs a console user). That is
-the owner's decision of 2026-09-29, and it is live: `mzizi-mcp` serves every
-tool without a token, except the `fundi` operation of `mzizi_execute` and filing an
-issue through `mzizi_feedback`, which act as your console user and need sign-in.
+**The MCP server and the CLI are free, with no sign-in to read.** That is
+the owner's decision of 2026-09-29, and it is live. What acts as you, writes or runs a
+command on the MCP server needs a free account: `mzizi_feedback`, and the `fundi`,
+`docs_query_docs_filesystem_mzizi` and `docs_submit_feedback` operations of
+`mzizi_execute`.
 
 The MCP server exposes three tools. `mzizi_search` finds components, conventions,
 releases, toolchain, crates, skills and docs, and lists the operations a caller may
 run, with their arguments and permissions. `mzizi_execute` runs one operation by name:
 `get_component`, `list_components`, `get_tokens`, `get_architecture`, `get_doctrine`,
-`get_skills`, `check_accessibility`, `list_crates`, `describe`, the `docs_*` operations,
-and `fundi` (with sign-in). `mzizi_feedback` files an issue (sign-in) or sends docs
-feedback (free). The 17 earlier tool names still work, called directly or as operation
+`get_skills`, `check_accessibility`, `list_crates`, `describe` and `docs_search_mzizi`,
+and, with sign-in, `fundi` and the other `docs_*` operations. `mzizi_feedback` files an
+issue or sends docs feedback, both with sign-in. The 17 earlier tool names still work, called directly or as operation
 names, until 1.0.0.
 
 Rust first: where a component has a Mzizi Roots implementation, `get_component` returns
@@ -300,7 +300,7 @@ to list only the components with that build, and its rows and `mzizi_search`'s h
 `rustCrate` and `astroFile`. `get_skills` takes `category` (`dev`, `design`, `language` or
 `build`) and returns every skill in it in full.
 
-Versions on 2026-12-23 (read the registries before repeating one):
+Versions on 2026-12-24 (read the registries before repeating one):
 
 - `mzizi-mcp` **0.31.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
   `io.github.mzizi-dev/mzizi-mcp`). It serves the three tools above.
@@ -320,7 +320,7 @@ Versions on 2026-12-23 (read the registries before repeating one):
   hooks. A client that installs nothing gets the skills from `get_skills`. How to connect each AI client (Claude, ChatGPT, Codex, the Claude
   and OpenAI APIs, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf):
   <https://docs.mzizi.dev/toolchain/connect>
-- `@nyuchi/mzizi-cli` **0.15.0**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
+- `@nyuchi/mzizi-cli` **0.16.0**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
   for React (writes the TSX), Rust (records the crate the component's
   `/v1/rs/<name>` document names) or Astro (`--target astro`, inferred in an
   Astro project: writes the pure `.astro` from `/v1/astro/<name>` into
@@ -328,8 +328,9 @@ Versions on 2026-12-23 (read the registries before repeating one):
   which fails on padding, gaps and line heights under the spacing floor.
   `npx @nyuchi/mzizi-cli add <name>` works; `mzizi` and `fundi` are deprecated names of `mz`.
 - Mzizi Roots on crates.io, all **0.15.0**: `mzizi-tokens`, `mzizi-ui`, `mzizi-brand`,
-  `mzizi-shell`, `mzizi-assurance`, `mzizi-fundi`, `mzizi-docs`, `mzizi-discovery`, and the
-  umbrellas `mzizi-roots` (UI) and `mzizi-roots-server` (server). `cargo add mzizi-roots`
+  `mzizi-shell`, `mzizi-assurance`, `mzizi-resilience`, `mzizi-chaos-engine`, `mzizi-fundi`,
+  `mzizi-docs`, `mzizi-discovery`, `mzizi-harness`, `mzizi-data`, `mzizi-mongodb`,
+  `mzizi-activitypub`, and the umbrellas `mzizi-roots` (UI) and `mzizi-roots-server` (server). `cargo add mzizi-roots`
   works, and install lines use `"0.15"`. `mzizi-tokens` exports the full per-family colour
   record (21 families). `mzizi-discovery`'s `SeoConfig` takes any site's own identity.
   The `mzizi-roots` core no longer depends on Dioxus. Ten components render unstyled from
@@ -489,7 +490,7 @@ Seven engineering constraints:
 - [mzizi.dev](https://mzizi.dev): this site — the language first, then the toolchain, the components, brand and tokens
 - [api.mzizi.dev/v1](https://api.mzizi.dev/v1): the registry API discovery document (`mzizi.dev/api/v1/*` redirects there). Every route is served from the registry's files, with no database: components (`/v1/ui`, `/v1/ui/<name>`, `/v1/ui/<name>/docs`), Rust implementations (`/v1/rs/<name>`, 404 where there is none), pure Astro builds (`/v1/astro`, `/v1/astro/<name>`, 404 where there is none), search (`/v1/search?q=`, filtered by `node=` and `category=`; `layer=` is a deprecated alias of `node=`), AI instruction sets (`/v1/ai/instructions`), skills (`/v1/skills`), architecture, brand and stats. `/v1/docs` answers 410 Gone with a map to `docs.mzizi.dev`, where the long-form docs live
 - [api.mzizi.dev/openapi](https://api.mzizi.dev/openapi): the registry API's OpenAPI 3.1 document (YAML). It says what the routes do: every one answers from the registry's files, with no database
-- [mcp.mzizi.dev/mcp](https://mcp.mzizi.dev/mcp): the MCP server, Streamable HTTP. Free, no sign-in, except the Fundi tools, which need OAuth (protected-resource metadata at [/.well-known/oauth-protected-resource](https://mcp.mzizi.dev/.well-known/oauth-protected-resource)).
+- [mcp.mzizi.dev/mcp](https://mcp.mzizi.dev/mcp): the MCP server, Streamable HTTP. Free, no sign-in to read; feedback, the Fundi tools and two docs operations need a free account through OAuth (protected-resource metadata at [/.well-known/oauth-protected-resource](https://mcp.mzizi.dev/.well-known/oauth-protected-resource)).
 - [/.well-known/mcp.json](/.well-known/mcp.json): this site's pointer to that server
 - [docs.mzizi.dev](https://docs.mzizi.dev): Mzizi's documentation (Mintlify, from `mzizi-dev/mzizi-docs`) — the one home of the docs
 

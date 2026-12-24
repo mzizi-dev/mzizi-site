@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the CLI's 0.16.0, and who has to sign in to the MCP server (2026-12-24)
+
+- **Changed, `llms.txt`:** `@nyuchi/mzizi-cli` is 0.16.0, and the Mzizi Roots list names all sixteen crates; `mzizi-resilience`, `mzizi-chaos-engine` and the four supporting crates were missing.
+- **Fixed, `/ecosystem`, `llms.txt`, `/.well-known/mcp.json` and the README:** docs feedback and two docs operations of the MCP server need a free account, as the server's own `describe` says. These pages said only Fundi and issue reports did.
+
 ### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
 
 - The Workers' logs, traces and issues are on. A trace covers one request in

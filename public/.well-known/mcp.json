@@ -2,7 +2,7 @@
   "comment": [
     "A pointer to the MCP servers this ecosystem operates.",
     "There is no ratified well-known discovery format for 'which MCP servers does this domain run', so this file does not claim conformance to one and deliberately carries no $schema. It is a convenience. The load-bearing agent-facing surface on this site is /llms.txt, and the authority on what a server exposes is the server itself, over the standard tools/list request.",
-    "Authorization: the owner's decision (2026-09-29) is that the server is free with no sign-in, and auth is required only for the Fundi tools. That is live (mzizi-mcp 0.31.0, checked 2026-12-23): the server exposes three tools, mzizi_search, mzizi_execute and mzizi_feedback; initialize and tools/list answer without a token, and only the fundi operation of mzizi_execute and filing an issue through mzizi_feedback need sign-in."
+    "Authorization: the owner's decision (2026-09-29) is that the server is free with no sign-in, and auth is required only for what acts as you, writes or runs a command. That is live (mzizi-mcp 0.31.0, checked 2026-12-24): the server exposes three tools, mzizi_search, mzizi_execute and mzizi_feedback; initialize and tools/list answer without a token, and only mzizi_feedback and the fundi, docs_query_docs_filesystem_mzizi and docs_submit_feedback operations of mzizi_execute need sign-in, with a free account."
   ],
   "servers": [
     {
@@ -14,11 +14,11 @@
       "authorization": {
         "required": false,
         "requiredFor": [
-          "mzizi_execute (operation fundi)",
-          "mzizi_feedback (filing an issue)"
+          "mzizi_execute (operations fundi, docs_query_docs_filesystem_mzizi and docs_submit_feedback)",
+          "mzizi_feedback"
         ],
         "scheme": "oauth2",
-        "note": "Free, no sign-in, except the Fundi tools: anything that files into the Fundi issue desk or needs a console user requires OAuth.",
+        "note": "Free, no sign-in to read. What acts as you, writes or runs a command needs a free account, through OAuth.",
         "protectedResourceMetadata": "https://mcp.mzizi.dev/.well-known/oauth-protected-resource"
       }
     }
