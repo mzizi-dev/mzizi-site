@@ -64,12 +64,17 @@ const UPDATED = "24 December 2026";
         <li>
           <strong>mcp.mzizi.dev.</strong> The Mzizi MCP server. The free tools
           need no sign-in. It limits requests per IP address, so it reads your
-          address to do that. Two things, the <code>fundi</code> operation
-          (through <code>mzizi_execute</code>) and issue reports (through{" "}
-          <code>mzizi_feedback</code>), need you to sign in and act as your
-          Mzizi console user. A report you send with <code>mzizi_feedback</code>{" "}
-          is recorded in our database and filed as a GitHub issue, so do not put
-          a secret or anyone's personal data in one.
+          address to do that. Three things need you to sign in. The{" "}
+          <code>fundi</code> operation (through <code>mzizi_execute</code>) and
+          issue reports (through <code>mzizi_feedback</code>) act as your Mzizi
+          console user. The docs file search,{" "}
+          <code>docs_query_docs_filesystem_mzizi</code> (also through{" "}
+          <code>mzizi_execute</code>), reads only the public pages of
+          docs.mzizi.dev, and sends that site your search command but not who
+          you are. The ordinary docs search needs no sign-in. A report you send
+          with <code>mzizi_feedback</code> is recorded in our database and filed
+          as a GitHub issue, so do not put a secret or anyone's personal data in
+          one.
         </li>
         <li>
           <strong>docs.mzizi.dev.</strong> Hosted by Mintlify, which processes
