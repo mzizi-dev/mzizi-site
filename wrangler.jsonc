@@ -22,7 +22,14 @@
     "not_found_handling": "404-page",
   },
 
-  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    // Addresses can carry sign-in codes, so records keep none of their query.
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
+  },
 
   // ---------------------------------------------------------------------
   // NO ROUTES HERE — BUT THIS WORKER SERVES `mzizi.dev` ANYWAY.
