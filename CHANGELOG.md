@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the Architecture page has five rungs (2026-12-24)
+
+- **Changed, `/architecture`:** N13 Identity, the rung for a person's own pages, joined the registry in 4.57.0. The page's text and drawing now say five rungs, not four. The counts follow the live registry (4.62.0): 706 components, 414 of them primitives and 94 of them pages.
+
 ### Fixed — which parts of the MCP server need a sign-in, and where reports go (2026-12-24)
 
 - **Fixed, `/` (twice), `/cli` and `/skills`:** they said that only the Fundi tools need a sign-in. The docs file search and docs reports need a free account too.

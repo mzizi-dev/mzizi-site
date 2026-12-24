@@ -100,7 +100,7 @@ interface RegistryResponse {
   meta: { total: number; count: number; registryTotal: number };
 }
 
-/** A node (N1–N8) or a rung (N9–N12) of the double helix. */
+/** A node (N1–N8) or a rung (N9–N13) of the double helix. */
 export interface HelixEntry {
   node_number: number;
   sub_label: string;
