@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — `/llms.txt` follows registry 4.62 (2026-12-25)
+
+- **Changed, `/llms.txt`:** the registry is 4.62.0, the MCP server and the skills are 0.32.0, and the Roots crates are 0.19.0. It now tells agents to use the one header, phone menu, and Profile and Settings page, and links the docs pages that show how.
+- **Changed, `/ecosystem`:** the link to the doctrine files opens them at registry 4.62.0. Their text did not change.
+
 ### Changed — the Architecture page has five rungs (2026-12-24)
 
 - **Changed, `/architecture`:** N13 Identity, the rung for a person's own pages, joined the registry in 4.57.0. The page's text and drawing now say five rungs, not four. The counts follow the live registry (4.62.0): 706 components, 414 of them primitives and 94 of them pages.
