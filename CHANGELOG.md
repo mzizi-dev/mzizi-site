@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — the privacy page's line on the Bundu Foundation (2026-12-24)
+
+- **Fixed, `/legal/privacy`:** the page called the Bundu Foundation a registered company. It now says what bundu.org says: incorporation is pending, and until it is set up independently it operates as a research arm under Nyuchi Africa (Pvt) Ltd.
+
 ### Fixed — the Ecosystem page lists the command line and the plugins (2026-12-24)
 
 - **Added, `/ecosystem` and `llms.txt`:** `mzizi-cli` and `mzizi-plugin`, as on docs.mzizi.dev.
