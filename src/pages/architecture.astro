@@ -340,9 +340,7 @@ const backbones = [...new Set(strands.map((strand) => strand.backbone))];
             <h3>
               N{rung.node_number} · {rung.title}
             </h3>
-            <Badge variant="outline" size="sm">
-              rung
-            </Badge>
+            <Badge variant="outline" size="sm">rung</Badge>
             <span class="count-link">
               {rung.component_count > 0 ? (
                 <a href={`/components#node-${rung.node_number}`}>
