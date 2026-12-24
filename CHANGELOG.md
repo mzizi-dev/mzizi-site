@@ -22,6 +22,12 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
+
+- The Workers' logs, traces and issues are on. A trace covers one request in
+  ten, and stored addresses keep no query, because one can carry a sign-in
+  code or an email.
+
 ### Changed — bigger headings, and the versions of registry 4.55 (2026-12-23)
 
 - **Changed, every page:** headings take Mzizi's website sizes (`data-mzizi-headings="site"`, `@bundu/ui` 0.23.0), which read better outdoors. On a phone the hero title is 39px, a page title 35px and a section heading 30px; from 768px up they are 57, 48 and 36px. Body text and controls keep their sizes, and so does the name beside the logo. Refs mzizi-dev/mzizi-registry#838.
