@@ -14,14 +14,14 @@ const [mcp, roots] = await Promise.all([
 const rootsAt = roots.state === "published" ? ` at ${roots.version}` : "";
 
 /**
- * The map. One row per public repository in `mzizi-dev`, with what it holds and
+ * The map. One row per main public repository in `mzizi-dev`, with what it holds and
  * what it serves. Private repositories are not listed, including the one that
  * operates the MCP server — the endpoint is public and is named, the source is
  * not.
  *
  * `state` is deliberately not a marketing word. "shipping code" means the
  * repository holds a working implementation; "serving" additionally means a
- * hostname resolves to it; "placeholder" means a README and nothing else.
+ * hostname resolves to it; "archived" means read-only and no longer worked on.
  * `site`, when set, is the live hostname a repository serves.
  * These were checked with `dig` and the GitHub API, not assumed.
  */
@@ -38,7 +38,7 @@ const repos = [
     name: "mzizi-registry",
     role: "The components: design system and registry",
     state: "shipping code; its files are what api.mzizi.dev serves",
-    body: `The components built to support the language, as its UI layer: the canonical component registry for the Mzizi ecosystem, shadcn-compatible and installable with the shadcn CLI. Also the brand system, the design tokens, the DNA double helix the frontend architecture is organised around, and Mzizi Roots, the Rust components: ten crates on crates.io${rootsAt}, with mzizi-roots (UI) and mzizi-roots-server (server) as the umbrellas. It also holds the component contracts (contracts/): a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 35 app components in @bundu/ui. Its files are what api.mzizi.dev serves (through mzizi-api), and it holds no database. Roots are moving to Mzizi's own render(): seven components have it so far (registry #506 and #510 are merged), and Dioxus is still a dependency of some of the crates until that migration finishes. TypeScript and Rust.`,
+    body: `The components built to support the language, as its UI layer: the canonical component registry for the Mzizi ecosystem, shadcn-compatible and installable with the shadcn CLI. Also the brand system, the design tokens, the DNA double helix the frontend architecture is organised around, and Mzizi Roots, the Rust components: sixteen crates on crates.io${rootsAt}, with mzizi-roots (UI) and mzizi-roots-server (server) as the umbrellas. It also holds the component contracts (contracts/): a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 35 app components in @bundu/ui, and for the Discover, site and shared components, 79 in all. Its files are what api.mzizi.dev serves (through mzizi-api), and it holds no database. Roots are moving to Mzizi's own render(): ten components have it so far, and Dioxus is still a dependency of some of the crates until that migration finishes. TypeScript and Rust.`,
   },
   {
     name: "mzizi-api",
@@ -69,18 +69,34 @@ const repos = [
     site: "https://docs.mzizi.dev",
   },
   {
+    name: "mzizi-cli",
+    role: "The command line",
+    state: "published to npm, crates.io and Homebrew",
+    body: "mz, the one Mzizi command line. It installs components, checks the spacing floor and carries the language's own commands. Rust.",
+    href: "/cli",
+    internal: true,
+  },
+  {
+    name: "mzizi-plugin",
+    role: "The agent plugins",
+    state: "installable in Claude Code and Codex",
+    body: "The public mzizi plugin, with seven skills and the MCP server, and the mzizi-dev plugin for work on Mzizi's own repositories.",
+    href: "/skills",
+    internal: true,
+  },
+  {
     name: "mzizi-roadmap",
     role: "Roadmap",
-    state: "placeholder",
-    body: "The Mzizi roadmap. An empty repository with a one-line README at the time of writing; the real plan of record is CHARTER.md in the language repository.",
+    state: "archived",
+    body: "Archived. The plans live in design/ROADMAP.md in the language repository, and the plan of record is CHARTER.md there.",
   },
 ];
 ---
 
 <Site
   title="Ecosystem"
-  description="Every public repository in the Mzizi ecosystem: the language, then the components, the API gateway, the console, the docs and this site that support it — with what each one actually holds today."
-  lede="Seven public repositories. Four serve a live hostname; the rest are code that is built but not routed, or a placeholder. This page says which is which."
+  description="The main public repositories of the Mzizi ecosystem: the language, then the components, the API, the console, the docs, the command line, the plugins and this site that support it — with what each one actually holds today."
+  lede="The main public repositories. Four serve a live hostname, two are tools you install, and the rest are code that is not routed, or archived. This page says which is which."
 >
   <p>
     Mzizi is a programming language and a project of the{" "}
