@@ -483,7 +483,9 @@ Seven engineering constraints:
 - [mzizi-dev/mzizi-console](https://github.com/mzizi-dev/mzizi-console): the console — Astro chrome; live data loads in the browser today, and it keeps no database of its own. Decided, not built (mzizi-console#34): one Rust Worker serves Astro's output on the server, and any state it keeps goes in Cloudflare D1. Live at [app.mzizi.dev](https://app.mzizi.dev), behind AuthKit sign-in.
 - [mzizi-dev/mzizi-site](https://github.com/mzizi-dev/mzizi-site): this site, serving [mzizi.dev](https://mzizi.dev).
 - [mzizi-dev/mzizi-docs](https://github.com/mzizi-dev/mzizi-docs): the Mintlify documentation site, live at [docs.mzizi.dev](https://docs.mzizi.dev). The one home of Mzizi's documentation.
-- [mzizi-dev/mzizi-roadmap](https://github.com/mzizi-dev/mzizi-roadmap): the roadmap. A placeholder; `CHARTER.md` is the real plan of record.
+- [mzizi-dev/mzizi-cli](https://github.com/mzizi-dev/mzizi-cli): `mz`, the one Mzizi command line, in Rust. Published to npm, crates.io and Homebrew.
+- [mzizi-dev/mzizi-plugin](https://github.com/mzizi-dev/mzizi-plugin): the public `mzizi` plugin (seven skills and the MCP server) for Claude Code and Codex, and the `mzizi-dev` plugin for work on Mzizi's own repositories.
+- [mzizi-dev/mzizi-roadmap](https://github.com/mzizi-dev/mzizi-roadmap): archived. The plans live in `design/ROADMAP.md` in the language repository, and `CHARTER.md` is the plan of record.
 
 ## Live endpoints
 

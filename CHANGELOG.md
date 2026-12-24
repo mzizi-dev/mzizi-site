@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — the Ecosystem page lists the command line and the plugins (2026-12-24)
+
+- **Added, `/ecosystem` and `llms.txt`:** `mzizi-cli` and `mzizi-plugin`, as on docs.mzizi.dev.
+- **Fixed, `/ecosystem`:** sixteen Rust crates, not ten; ten components on Mzizi's own render, not seven; 79 component contracts; and `mzizi-roadmap` is archived.
+
 ### Changed — the CLI's 0.16.0, and who has to sign in to the MCP server (2026-12-24)
 
 - **Changed, `llms.txt`:** `@nyuchi/mzizi-cli` is 0.16.0, and the Mzizi Roots list names all sixteen crates; `mzizi-resilience`, `mzizi-chaos-engine` and the four supporting crates were missing.
