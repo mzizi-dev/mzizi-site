@@ -22,6 +22,10 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — the privacy page's list of what needs a sign-in (2026-12-24)
+
+- **Fixed, `/legal/privacy`:** the list left out the MCP server's docs file search (`docs_query_docs_filesystem_mzizi`). It now says that the search needs a sign-in, reads only public docs pages, and sends docs.mzizi.dev the search command but not who you are.
+
 ### Fixed — the privacy page's line on the Bundu Foundation (2026-12-24)
 
 - **Fixed, `/legal/privacy`:** the page called the Bundu Foundation a registered company. It now says what bundu.org says: incorporation is pending, and until it is set up independently it operates as a research arm under Nyuchi Africa (Pvt) Ltd.
