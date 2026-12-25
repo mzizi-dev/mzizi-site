@@ -21,7 +21,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends git cmake ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 # `mz floor`, the Mzizi CLI's spacing-floor check, built from crates.io.
-RUN cargo install mzizi-cli --version 0.15.0 --locked
+RUN cargo install mzizi-cli --version 0.16.0 --locked
 WORKDIR /src
 COPY public/ public/
 COPY beta/ beta/

@@ -22,6 +22,14 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the site and its beta follow Mzizi 4.65, on `@bundu/ui` 1.3.0 (2026-12-25)
+
+- **Changed, every page:** the site moves from `@bundu/ui` 0.23.0 to 1.3.0. Secondary text is darker (`#504f4e`, and `#ccccca` in dark), so it is easier to read outdoors. Nothing moves.
+- **Changed, `/components` and `/architecture`:** 710 components, from 706. New: an account panel, link tabs, and the settings groups and rows. The phone menu's page shows four places with a fifth beside them.
+- **Changed, `/llms.txt`:** the registry is 4.65.0, the MCP server and the skills are 0.33.0, the CLI is 0.17.0 and the Roots crates are 0.20.0. It says that an Astro app takes the shared header and menus from `@bundu/ui`.
+- **Changed, `/ecosystem`:** the link to the doctrine files opens them at registry 4.65.0. Their text did not change.
+- **Changed, beta.mzizi.dev:** it is drawn from Mzizi Roots 0.20.0 (registry 4.65.0), from 0.14.0, and its floor check runs `mz` 0.16.0.
+
 ### Changed — `/llms.txt` follows registry 4.62 (2026-12-25)
 
 - **Changed, `/llms.txt`:** the registry is 4.62.0, the MCP server and the skills are 0.32.0, and the Roots crates are 0.19.0. It now tells agents to use the one header, phone menu, and Profile and Settings page, and links the docs pages that show how.
