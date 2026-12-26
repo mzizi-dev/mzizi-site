@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@bundu/ui/styles/theme.css";
+@import "./globals.css";
+@import "@bundu/ui/styles/color-scheme.css";
+@import "@bundu/ui/styles/brand-mzizi.css";
+@source "../../node_modules/@bundu/ui/src";
+html { scrollbar-width: none; }

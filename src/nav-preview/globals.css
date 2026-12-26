@@ -1,0 +1,335 @@
+/* Design tokens — the seven-mineral palette + semantic tokens live in the
+   framework-agnostic tokens.css so any site (Tailwind or plain-CSS docs)
+   consumes them from one central source. This file adds the Tailwind base,
+   component and utility layers on top. */
+@import "@bundu/ui/styles/tokens.css";
+/* The Bundu floor and density: body 17px, captions 14px, a 45px hit region on
+   touch (24px on a desktop), and the size roles (`h-control`, `h-field`, ...).
+   Generated from the registry; see density.css. The `.btn-*` classes are also
+   used on links, which the `hit-area` overlay does not cover, so they are drawn
+   at the control height (`h-control`: 49px on touch, 36px on a desktop), which
+   is never under the hit region. Not `h-touch-min`: that is the hit-region
+   floor, which the desktop layer lowers to 24px, so a pill drawn at it
+   collapsed on a desktop (mzizi-registry#829). */
+@import "@bundu/ui/styles/density.css";
+/* The Mzizi button (mzizi-registry#708): Button.astro carries data attributes
+   only, and these two draw it. floor.css is the hit region, focus and reduced
+   motion; mzizi-theme.css is the look. Both are synced from the registry and
+   read tokens only. They sit in the components layer so a utility class
+   passed to the button still wins. */
+@import "@bundu/ui/styles/pattern/floor.css" layer(components);
+@import "@bundu/ui/styles/pattern/mzizi-theme.css" layer(components);
+
+/* The header, the phone menu and AppShell's sidebar beside them. In no layer, so
+   that it wins over the utility classes AppShell carries. */
+
+
+/* The pill radius the button theme reads. The registry defines it in its own
+   tokens.css, which this package does not load (its values would override
+   the brand overlays). */
+:root {
+  --r-full: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Noto Sans", system-ui, sans-serif;
+    @apply antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Noto Serif", Georgia, serif;
+    color: var(--foreground);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-cobalt-container);
+    color: var(--color-cobalt-on-container);
+  }
+}
+
+@layer components {
+  /* Containers — Anthropic-style narrow editorial column + wide grid */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-10;
+  }
+
+  .container-narrow {
+    @apply max-w-narrow mx-auto px-6 sm:px-8;
+  }
+
+  .container-prose {
+    @apply max-w-3xl mx-auto px-6 sm:px-8;
+  }
+
+  /* Inline text links: underlined at rest, so a link in running text is
+     never told apart by colour alone (WCAG 1.4.1). Upstreamed from
+     circles.mukoko.com. */
+  .link {
+    @apply text-foreground underline underline-offset-4 decoration-border
+           transition-colors hover:decoration-foreground;
+  }
+
+  /* Pill buttons — design system mandate. Height, inset and icon gap are the
+     control layer tokens, the same as Button.astro's default size. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
+           bg-primary text-primary-foreground font-medium rounded-full
+           transition-all duration-200 ease-soft
+           hover:opacity-90
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
+           bg-foreground text-background font-medium rounded-full
+           transition-all duration-200 ease-soft
+           hover:opacity-90
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
+           border border-foreground text-foreground font-medium rounded-full
+           transition-all duration-200 ease-soft
+           hover:bg-foreground hover:text-background
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
+           text-foreground font-medium rounded-full
+           transition-colors duration-200 ease-soft
+           hover:bg-muted
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-card text-card-foreground rounded-lg
+           border border-border;
+  }
+
+  .card-hover {
+    @apply bg-card text-card-foreground rounded-lg border border-border hover:shadow-sm transition-all duration-200 ease-soft;
+  }
+
+  /* Sections */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-tight {
+    @apply py-12 md:py-16;
+  }
+
+  .section-loose {
+    @apply py-20 md:py-32;
+  }
+
+  .section-title {
+    @apply font-serif text-h1 text-foreground mb-4 text-balance;
+  }
+
+  .section-subtitle {
+    @apply text-body-lg text-muted-foreground max-w-2xl text-pretty;
+  }
+
+  .eyebrow {
+    @apply inline-block text-caption font-semibold uppercase tracking-wider text-muted-foreground mb-4;
+  }
+
+  /* Badges — pill */
+  .badge {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium;
+  }
+
+  .badge-primary {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium bg-cobalt-container text-cobalt-on-container;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium bg-malachite-container text-malachite-on-container;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium bg-gold-container text-gold-on-container;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium bg-cobalt-container text-cobalt-on-container;
+  }
+
+  .badge-accent {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium bg-terracotta-container text-terracotta-on-container;
+  }
+
+  .badge-premium {
+    @apply inline-flex items-center px-inset-floor py-1 rounded-full text-caption font-medium bg-tanzanite-container text-tanzanite-on-container;
+  }
+
+  /* Ubuntu pull-quote */
+  .ubuntu-quote {
+    @apply relative py-8 px-6
+           bg-malachite-container text-malachite-on-container
+           border-l-4 border-malachite rounded-r-lg;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full h-field px-4 rounded-full
+           bg-input text-foreground border border-border
+           placeholder:text-muted-foreground
+           transition-colors duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50;
+  }
+
+  /* Editorial divider */
+  .rule {
+    @apply h-px w-full bg-border my-12;
+  }
+}
+
+/* `text-base` is the 17px body size role. Tailwind v4 resolves `text-<name>`
+   against BOTH the font-size (`--text-*`) and colour (`--color-*`) namespaces,
+   and this package's `--color-base` (the surface ladder) is a colour of that
+   name, which took the utility. A static utility wins over the functional
+   resolution, so `text-base` is declared here by name; `bg-base`,
+   `border-base` and the rest of the `base` colour utilities are untouched. */
+@utility text-base {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+
+  /* The colour utility of the same name (`color: var(--base)`) is still
+     generated beside this one and would paint text in the page-background
+     colour. A doubled class is more specific than it, so text-base is a size
+     only; a colour class written with it must be more specific to win. */
+  &.text-base {
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Anthropic-style soft hero gradient — cream → muted */
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      var(--canvas) 0%,
+      var(--secondary) 100%
+    );
+  }
+
+  /* Showcase hero — the brand primary and cobalt as soft washes over the
+     page background. Tokens only: it follows the brand overlay and the
+     theme, with no hex and no image. */
+  .gradient-showcase {
+    background:
+      radial-gradient(
+        ellipse 70% 60% at 100% 0%,
+        color-mix(in oklab, var(--primary) 16%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 0% 100%,
+        color-mix(in oklab, var(--color-cobalt) 10%, transparent) 0%,
+        transparent 70%
+      ),
+      var(--background);
+  }
+
+  /* Subtle mineral wash — for brand accent sections */
+  .wash-gold {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--color-gold-container) 100%
+    );
+  }
+  .wash-cobalt {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--color-cobalt-container) 100%
+    );
+  }
+  .wash-malachite {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--color-malachite-container) 100%
+    );
+  }
+}
+
+/* Hand-written, not from the registry. The add link in AddressSelector is an <a>
+   with min-h-11 (44px). Links are not in the `hit-area` selector list and it is
+   a standalone control, so its hit region would sit under the Bundu floor. Lift it
+   to the floor here. Remove when the registry's Kweli address link is 45px. */
+a[data-slot="address-selector-add"] {
+  min-height: var(--target-floor);
+}
+
+/* The .btn-* pills are drawn at the control height, 42px on touch (owner 2026-12-22,
+   mzizi-registry#842), under the 45px floor on purpose. They are usually links, which the
+   registry's hit-area rule (button, [data-slot="button"], .hit-area) does not reach, so the
+   same transparent pseudo-element grows their hit region to --target-floor here. */
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost) {
+  position: relative;
+}
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--target-floor));
+  height: max(100%, var(--target-floor));
+  transform: translate(-50%, -50%);
+}
+
+/* Hand-written, not from the registry. DiscoverBreadcrumb's links and current-page
+   item draw min-h-6 (24px) on a fine pointer and min-h-11 (44px) on touch. They
+   are standalone controls, not links in running text, so the Bundu floor applies:
+   at least 45px on touch and never drawn under 28px on a desktop. Remove when the
+   registry's breadcrumb meets the floor. */
+[data-slot="discover-breadcrumb"] a {
+  min-height: max(var(--target-floor), 1.75rem);
+}
+[data-slot="discover-breadcrumb"] [aria-current="page"] {
+  min-height: max(var(--target-floor), 1.75rem);
+}
