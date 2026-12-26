@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — the beta's spacing check passes, on Mzizi 4.68 (2026-12-26)
+
+- **Fixed, beta.mzizi.dev:** `/checks` shows the floor check (`mz floor`) passing. It failed on 34 lines in the registry's profile, reading page, shell and television settings styles. Registry 4.68.0 gives the tight ones more room and says why the others stay.
+- **Changed, `/llms.txt`, `/components` and `/ecosystem`:** the registry is 4.68.0. The doctrine and the count of twelve components are the same as in 4.67.0.
+
 ### Changed — the CLI is at 0.17.0 (2026-12-26)
 
 - **Changed, `/llms.txt`:** the Mzizi CLI is 0.17.0 on npm and crates.io, from 0.16.0. `mz plan` and `mz chat` plan with skills 0.33.0.
