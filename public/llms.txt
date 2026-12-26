@@ -313,7 +313,7 @@ Versions on 2026-12-25 (read the registries before repeating one):
 
 - `mzizi-mcp` **0.33.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
   `io.github.mzizi-dev/mzizi-mcp`). It serves the three tools above.
-- Registry **4.68.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
+- Registry **4.69.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
   since 2026-11-17, with the same routes and responses; strict parity was 1669 of 1669
   against the previous TypeScript Worker.
 - Every signed-in product uses one header, sidebar, floating phone menu, and Profile and
@@ -465,7 +465,7 @@ the current roadmap.
 
 Ubuntu is not a marketing claim; it is the specification. Its five pillars are the spheres of
 belonging and its five principles the values practised in them; seven engineering constraints
-make them testable. Copied from mzizi-dev/mzizi-registry content/doctrine at tag v4.68.0, in the
+make them testable. Copied from mzizi-dev/mzizi-registry content/doctrine at tag v4.69.0, in the
 registry's sort order; served by Mzizi through `get_doctrine`; its topic `engineering-constraints` (MCP 0.24.0 and later) returns the seven engineering constraints. The HTTP API has no constraints route yet; only `/api/v1/ubuntu/pillars` and `/principles` exist.
 
 Five pillars:

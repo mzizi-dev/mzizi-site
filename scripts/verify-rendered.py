@@ -28,7 +28,7 @@ DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 # The registry's own numbers. Kept here deliberately rather than read from the
 # API: if the corpus really grows, that is a change someone should make on
 # purpose, in a commit, with the number in the diff.
-EXPECTED_COMPONENTS = 710
+EXPECTED_COMPONENTS = 711
 EXPECTED_NODES = 8
 EXPECTED_RUNGS = 5
 EXPECTED_STRANDS = 6
@@ -176,7 +176,7 @@ body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("playground.ht
 check("playground.html", "says plainly it is not interactive", "Not interactive." in body)
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("observability.html")))
 check("observability.html", "links the console", "app.mzizi.dev" in body)
-check("observability.html", "shows the file-backed N2 count", "N2" in body and "414" in body)
+check("observability.html", "shows the file-backed N2 count", "N2" in body and "415" in body)
 
 # --- /architecture -------------------------------------------------------
 print("\narchitecture.html")
@@ -202,8 +202,8 @@ for strand in ("Core guarantee", "Shipped", "Swappable", "Spine",
                "Genetic code", "Transcription"):
     check("architecture.html", f"strand “{strand}” rendered", strand in plain)
 
-# Real component counts, not placeholders: N2 holds 414, N6 holds 94.
-check("architecture.html", "N2 shows its live count of 414", "414 components" in plain)
+# Real component counts, not placeholders: N2 holds 415, N6 holds 94.
+check("architecture.html", "N2 shows its live count of 415", "415 components" in plain)
 check("architecture.html", "N6 shows its live count of 94", "94 components" in plain)
 check("architecture.html", f"the {EXPECTED_COMPONENTS} total is printed", str(EXPECTED_COMPONENTS) in plain)
 
