@@ -1,0 +1,17 @@
+---
+/** Temporary: the React and Rust builds' own markup. Never merged. */
+import "../../../nav-preview/build.css";
+import b from "../../../nav-preview/builds.json";
+export function getStaticPaths() {
+  const out = [];
+  for (const [kind, set] of Object.entries(b)) for (const [k, html] of Object.entries(set)) for (const mode of ["light", "dark"]) for (const text of [100, 200])
+    out.push({ params: { id: `${kind}-${k.replace(" ", "")}-${mode}-${text}` }, props: { html, mode, text } });
+  return out;
+}
+const { html, mode, text } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme={mode} class={mode} style={`font-size:${text}%`}>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" /><title>build</title></head>
+  <body style="margin:0;min-height:100vh;background:var(--background);color:var(--foreground)"><Fragment set:html={html} /></body>
+</html>
