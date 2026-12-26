@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the language is at v0.28.0, and its module design has the owner's first decisions (2026-12-26)
+
+- **Changed, `/`, `/language` and `/llms.txt`:** the language's newest release is v0.28.0, of 25 December. One line of the compiler changed since v0.24.0, so the measured figures stay at v0.24.0 and the pages say so. The owner decided 7 of the 19 questions in RFC-0014, the design of modules and Rust crates, and a draft pull request (mzizi-dev/mzizi#203) starts on modules. None of it is on the language's main branch.
+- **Fixed, `/ecosystem` and `/llms.txt`:** `mzizi-roadmap` is superseded. Both said that it is archived, and GitHub says that it is not.
+
 ### Changed — the site and its beta follow Mzizi 4.67, on `@bundu/ui` 1.4.0 (2026-12-26)
 
 - **Changed, every page:** the site moves from `@bundu/ui` 0.23.0 to 1.4.0. Secondary text is darker (`#504f4e`, and `#ccccca` in dark), so it is easier to read outdoors. Nothing moves.

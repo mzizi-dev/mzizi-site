@@ -23,10 +23,14 @@
  *   `mz contract primitives` ran 67 clauses over 12 primitives, none failed.
  * - Open pull requests: on 2026-12-22 none refers to #110 or #69 (M2 and M1). When
  *   one opens toward M2, list it here and in llms.txt; when one merges, move it.
+ * - On 2026-12-26 `main` is v0.28.0 (bcd2afa). Since 52cc7c0 one line of
+ *   `compiler/src` changed (#201), and RFC-0014's owner decisions were recorded
+ *   (#202). #203, a draft, is the first open pull request toward M2. The
+ *   figures were not measured again, so MAIN_COMMIT stays.
  */
 
 export const LANG = "https://github.com/mzizi-dev/mzizi";
-export const PROGRESS_DATE = "2026-12-22";
+export const PROGRESS_DATE = "2026-12-26";
 export const MAIN_COMMIT = "52cc7c0";
 // The release tag MAIN_COMMIT carries, where the figures were measured.
 export const RELEASE_TAG = "v0.24.0";
@@ -43,9 +47,11 @@ export const RELEASE_PR: Link = pr(109);
 
 export const onMain: Item[] = [
   {
-    text: "v0.24.0, tagged 52cc7c0 on 21 December, is main today. Since v0.14.0 the releases carry repository, packaging and dependency work and no new language construct: the contracts state the Bundu floor, 45px on touch (v0.16.0); the compiler can be published to crates.io as mzizi-lang-compiler (v0.18.0); the mz binary moved to mzizi-dev/mzizi-cli, which installs from npm and crates.io (v0.20.0); the repository dropped its staging branch (v0.22.0); and serde_json moved to 1.0.157 for three advisories (v0.23.0).",
+    text: "v0.28.0, tagged bcd2afa on 25 December, is main today. Its compiler differs from v0.24.0, where this page's figures were measured, by one fix: the smallest int may be written with leading zeros (v0.25.0). Before that, from v0.14.0 to v0.24.0, the releases carry repository, packaging and dependency work and no new language construct: the contracts state the Bundu floor, 45px on touch (v0.16.0); the compiler can be published to crates.io as mzizi-lang-compiler (v0.18.0); the mz binary moved to mzizi-dev/mzizi-cli, which installs from npm and crates.io (v0.20.0); the repository dropped its staging branch (v0.22.0); and serde_json moved to 1.0.157 for three advisories (v0.23.0).",
     links: [
+      { href: `${LANG}/releases/tag/v0.28.0`, label: "v0.28.0" },
       { href: RELEASE_TAG_HREF, label: RELEASE_TAG },
+      pr(201),
       pr(185),
       pr(187),
       pr(190),
@@ -223,7 +229,14 @@ export const inProgress: Item[] = [
     links: [M2_ISSUE],
   },
   {
-    text: "Still to build for M2, with no pull request toward it open on 22 December: modules and imports across files (P1), and the standard library (P2), which the public suites wait on. The tracker has both as ❌. RFC-0014 is their draft design, on main; nothing in it is implemented. Rust crate interop (P6) and errors mapped back to .mz (P5) are also M2 rows.",
+    text: "Still to build for M2: modules and imports across files (P1), and the standard library (P2), which the public suites wait on. The tracker has both as ❌. RFC-0014 is their design, on main. On 25 December the owner decided 7 of its 19 questions, on modules and on Rust crates, and a draft pull request opened that day starts on modules in files next to each other. Nothing in it is on main. Rust crate interop (P6) and errors mapped back to .mz (P5) are also M2 rows.",
+    links: [
+      {
+        href: `${LANG}/blob/main/design/RFC-0014-tier2.md`,
+        label: "RFC-0014",
+      },
+      pr(203),
+    ],
   },
 ];
 

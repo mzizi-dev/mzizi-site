@@ -21,7 +21,7 @@ const rootsAt = roots.state === "published" ? ` at ${roots.version}` : "";
  *
  * `state` is deliberately not a marketing word. "shipping code" means the
  * repository holds a working implementation; "serving" additionally means a
- * hostname resolves to it; "archived" means read-only and no longer worked on.
+ * hostname resolves to it; "superseded" means another repository has its content.
  * `site`, when set, is the live hostname a repository serves.
  * These were checked with `dig` and the GitHub API, not assumed.
  */
@@ -87,8 +87,8 @@ const repos = [
   {
     name: "mzizi-roadmap",
     role: "Roadmap",
-    state: "archived",
-    body: "Archived. The plans live in design/ROADMAP.md in the language repository, and the plan of record is CHARTER.md there.",
+    state: "superseded",
+    body: "Superseded, and kept for its release issues. The plans live in design/ROADMAP.md in the language repository, and the plan of record is CHARTER.md there.",
   },
 ];
 ---
@@ -96,7 +96,7 @@ const repos = [
 <Site
   title="Ecosystem"
   description="The main public repositories of the Mzizi ecosystem: the language, then the components, the API, the console, the docs, the command line, the plugins and this site that support it — with what each one actually holds today."
-  lede="The main public repositories. Four serve a live hostname, two are tools you install, and the rest are code that is not routed, or archived. This page says which is which."
+  lede="The main public repositories. Four serve a live hostname, two are tools you install, and the rest are code that is not routed, or superseded. This page says which is which."
 >
   <p>
     Mzizi is a programming language and a project of the{" "}

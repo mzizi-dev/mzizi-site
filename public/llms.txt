@@ -139,9 +139,10 @@ still waits on: held-out tasks in a private repository (not yet created);
 the `PLAN.md`; the Leptos arm run end to end; and, for the backend family, every arm
 run end to end.
 
-**Where it stands, 2026-12-22: shipped, and in progress.** Read from `mzizi-dev/mzizi`'s
-`main` (`52cc7c0`, tagged `v0.24.0` on 21 December). The repository is trunk-based since
-v0.22.0: there is no `staging` branch.
+**Where it stands, 2026-12-26: shipped, and in progress.** Read from `mzizi-dev/mzizi`'s
+`main` (`bcd2afa`, tagged `v0.28.0` on 25 December). The figures below were measured at
+`v0.24.0` (`52cc7c0`, 21 December); one line of the compiler has changed since. The
+repository is trunk-based since v0.22.0: there is no `staging` branch.
 
 - **On `main` today** (what Mzizi can do; LANGUAGE-TRACKER.md):
   - Measured at `v0.24.0` (`52cc7c0`; Linux, 22 December 2026): 742 tests in 32 suites in the
@@ -149,6 +150,10 @@ v0.22.0: there is no `staging` branch.
     `mz harness definition` gives 199 entries, 81 of them diagnostic codes, and 49 pending
     codes; `mz contract primitives` runs 67 clauses over 12 primitives, none failed; and all 12
     example programs with an `.expected` file printed exactly that file.
+  - v0.25.0 to v0.28.0 (all on 25 December) carry one compiler fix: the smallest `int` may be
+    written with leading zeros under a unary minus ([#201](https://github.com/mzizi-dev/mzizi/pull/201)).
+    The rest is design notes ([#200](https://github.com/mzizi-dev/mzizi/pull/200),
+    [#202](https://github.com/mzizi-dev/mzizi/pull/202)) and one dependency.
   - v0.15.0 to v0.24.0 (17 November to 21 December) carry repository, packaging and dependency
     work and no new language construct: the contracts state the Bundu floor, 45px on touch
     ([#185](https://github.com/mzizi-dev/mzizi/pull/185)); the compiler can be published to
@@ -223,13 +228,17 @@ v0.22.0: there is no `staging` branch.
     contracts, a `service` that `mz build` lowers to a local Rust + axum package, the
     nesting cap (MZ0411), robustness tests, no `unsafe` in the compiler, and `match` in
     a view as MZ0410.
-- **In progress toward M2, not available:** no pull request toward M2 is open on 22 December.
+- **In progress toward M2, not available:** nothing in this list is on `main`.
   Never describe any of this as something Mzizi has.
   - [#110](https://github.com/mzizi-dev/mzizi/issues/110), M2's tracking issue
     (opened 9 October): M2 is Tier 1 plus P1–P6 ✅. M1
     ([#69](https://github.com/mzizi-dev/mzizi/issues/69)) is met.
   - Still to build: modules and imports (P1) and the standard library (P2), which the public
-    suites wait on. RFC-0014 is their draft design, on `main`; nothing in it is implemented.
+    suites wait on. RFC-0014 is their design, on `main`; the language has none of it yet. On
+    25 December the owner decided 7 of its 19 questions: flat modules next to each other,
+    reached as `module.name`; exports marked `public`; Rust crates at an exact version through a
+    typed companion file with no unsafe code; and no C ABI in M2. A draft pull request,
+    [#203](https://github.com/mzizi-dev/mzizi/pull/203), starts on flat modules.
 - **Owner decisions, 2026-10-07** ([#69](https://github.com/mzizi-dev/mzizi/issues/69)):
   one RFC per tier; `mz run` is to compile a program to Rust and run it; methods on records now,
   generics after M1; integer overflow checks stay in every build, removed only
@@ -492,7 +501,7 @@ Seven engineering constraints:
 - [mzizi-dev/mzizi-docs](https://github.com/mzizi-dev/mzizi-docs): the Mintlify documentation site, live at [docs.mzizi.dev](https://docs.mzizi.dev). The one home of Mzizi's documentation.
 - [mzizi-dev/mzizi-cli](https://github.com/mzizi-dev/mzizi-cli): `mz`, the one Mzizi command line, in Rust. Published to npm, crates.io and Homebrew.
 - [mzizi-dev/mzizi-plugin](https://github.com/mzizi-dev/mzizi-plugin): the public `mzizi` plugin (seven skills and the MCP server) for Claude Code and Codex, and the `mzizi-dev` plugin for work on Mzizi's own repositories.
-- [mzizi-dev/mzizi-roadmap](https://github.com/mzizi-dev/mzizi-roadmap): archived. The plans live in `design/ROADMAP.md` in the language repository, and `CHARTER.md` is the plan of record.
+- [mzizi-dev/mzizi-roadmap](https://github.com/mzizi-dev/mzizi-roadmap): superseded, not archived. The plans live in `design/ROADMAP.md` in the language repository, and `CHARTER.md` is the plan of record.
 
 ## Live endpoints
 
