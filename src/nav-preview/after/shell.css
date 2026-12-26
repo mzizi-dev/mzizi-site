@@ -63,9 +63,9 @@
 [data-slot="header-row"] {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: min(0.75rem, 12px);
   min-height: 3.9375rem; /* taller where larger text puts the name on two lines */
-  padding-inline: 1.0625rem;
+  padding-inline: min(1.0625rem, 17px); /* larger text must not take the screen's edge from the parts */
 }
 
 [data-slot="header-start"] {
@@ -81,15 +81,15 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2.8125rem;
-  height: 2.8125rem;
+  width: min(2.8125rem, 51px); /* with larger text it grows a little, and the row still fits a phone */
+  height: min(2.8125rem, 51px);
   margin-inline-start: -0.5rem; /* mzizi-spacing-exempt: an icon-only button; its icon stands near the page's edge */
   border: 0;
   border-radius: 9999px;
   background-color: transparent;
   color: var(--muted-foreground);
   &:hover { background-color: var(--muted); color: var(--foreground); }
-  & > svg { width: 1.5rem; height: 1.5rem; }
+  & > svg { width: min(1.5rem, 28px); height: min(1.5rem, 28px); }
 }
 [data-slot="header-collapse-label"] { display: none; }
 
@@ -110,7 +110,7 @@
 [data-slot="header-home"] {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: min(0.75rem, 12px);
   min-width: 0;
   min-height: 2.8125rem;
   border-radius: 9999px;
@@ -121,7 +121,7 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  & > :is(img, svg) { width: auto; height: 2.0625rem; }
+  & > :is(img, svg) { width: auto; height: min(2.0625rem, 42px); }
 }
 
 /* A long name takes a second line before it is cut. */
@@ -183,8 +183,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.8125rem;
-  height: 2.8125rem;
+  width: min(2.8125rem, 51px);
+  height: min(2.8125rem, 51px);
   padding: 0; /* mzizi-spacing-exempt: an icon alone, centred in its 45px target */
   border: 0;
   border-radius: 9999px;
@@ -192,10 +192,10 @@
   color: var(--background);
   &:hover { background-color: color-mix(in oklab, var(--background) 20%, transparent); }
   &[aria-current="page"] { background-color: color-mix(in oklab, var(--background) 25%, transparent); }
-  & > svg { width: 1.4375rem; height: 1.4375rem; }
+  & > svg { width: min(1.4375rem, 27px); height: min(1.4375rem, 27px); }
 }
 
-[data-slot="header-avatar"] { width: 2.1875rem; height: 2.1875rem; border-radius: 9999px; object-fit: cover; }
+[data-slot="header-avatar"] { width: min(2.1875rem, 42px); height: min(2.1875rem, 42px); border-radius: 9999px; object-fit: cover; }
 
 [data-slot="header-unread"] {
   position: absolute;
@@ -390,11 +390,11 @@
 [data-slot="bottom-nav-group"]:has(> :nth-child(3)) > [data-slot="bottom-nav-item"]::before { width: 33.33cqi; }
 [data-slot="bottom-nav-group"]:has(> :nth-child(4)) > [data-slot="bottom-nav-item"]::before { width: 25cqi; }
 [data-slot="bottom-nav-group"]:has(> :nth-child(5)) > [data-slot="bottom-nav-item"]::before { width: 20cqi; }
-/* 5px of room on each side of a name; a name is cut only when the whole pill is full. */
+/* 7px of room on each side of a name, less when the pill is crowded; a name is cut only when the whole pill is full. */
 [data-slot="bottom-nav-label"] {
   width: max-content;
   max-width: 100%;
-  margin: 3px min(0.3125rem, 5px) 0; /* mzizi-spacing-exempt: an icon over its own name, and the room round a name in its share */
+  margin: 3px min(0.4375rem, 7px) 0; /* mzizi-spacing-exempt: an icon over its own name, and the room round a name in its share */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
