@@ -2,12 +2,12 @@
 /** Temporary. Never merged. */
 const f: [string, string, number][] = [];
 for (const k of ["2", "3", "4", "5", "setapart", "centrebutton", "docked"]) for (const w of [390, 320]) f.push([k, "light-100", w]);
-f.push(["5", "dark-100", 390], ["5", "light-200", 390], ["4", "light-200", 390]);
+f.push(["5", "dark-100", 390], ["5", "light-200", 390], ["4", "light-200", 390], ["none", "light-200", 390]);
 const h: [string, number][] = [["header-light-100", 390], ["header-dark-100", 390], ["header-light-200", 390], ["header-light-100", 340], ["headerguest-light-100", 360], ["header-light-100", 800]];
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Builds</title></head>
 <body style="margin:8px;font:13px sans-serif;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start">
-{f.map(([k, m, w]) => <div>{k} {m} at {w}: React, Rust<div style="display:flex;gap:4px">{["react", "rust"].map((v) => <iframe src={`/nav-preview/build/${v}-${k}-${m}?b=1`} style={`box-sizing:content-box;width:${w}px;height:98px;border:1px solid #bbb`} />)}</div></div>)}
-{h.map(([k, w]) => <div>React {k} at {w}<br /><iframe src={`/nav-preview/build/react-${k}?b=1`} style={`box-sizing:content-box;width:${w}px;height:98px;border:1px solid #bbb`} /></div>)}
+{f.map(([k, m, w]) => <div>{k} {m} at {w}: React, Rust<div style="display:flex;gap:4px">{["react", "rust"].map((v) => <iframe src={`/nav-preview/build/${v}-${k}-${m}?b=3`} style={`box-sizing:content-box;width:${w}px;height:${m?.includes("200") ? 120 : 98}px;border:1px solid #bbb`} />)}</div></div>)}
+{h.map(([k, w]) => <div>React {k} at {w}<br /><iframe src={`/nav-preview/build/react-${k}?b=3`} style={`box-sizing:content-box;width:${w}px;height:${k.includes("200") ? 120 : 98}px;border:1px solid #bbb`} /></div>)}
 </body></html>
