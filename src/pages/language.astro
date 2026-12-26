@@ -238,7 +238,7 @@ const rfcs = [
   {
     id: "RFC-0014",
     file: "RFC-0014-tier2.md",
-    what: "Tier 2, the design of modules and imports across files (P1), the standard library as a closed list (P2), lowering and runnable builds (P3, P4), errors mapped back to .mz (P5) and Rust crates through an exact pin (P6). A draft (#111), on main since 20 October 2026. Designed, not built: mz check does not accept import, module, public or extern today, and no test reads the draft.",
+    what: "Tier 2, the design of modules and imports across files (P1), the standard library as a closed list (P2), lowering and runnable builds (P3, P4), errors mapped back to .mz (P5) and Rust crates through an exact pin (P6). A draft (#111), on main since 20 October 2026; the owner decided 7 of its 19 questions on 25 December (#202). Designed, not built: mz check does not accept import, module, public or extern today, and no test reads the draft.",
   },
   {
     id: "RFC-0017",
@@ -508,9 +508,11 @@ const arms = [
         Next is M2, a working programming language: modules and imports across
         files (P1) and the standard library (P2) first, which the public suites
         wait on, then lowering, errors mapped back to <code>.mz</code> and Rust
-        crate interop (P3–P6). No pull request toward M2 is open on 22 December,
-        and the tracker marks P1 and P2 ❌. Nothing in the second column below
-        is in Mzizi today.
+        crate interop (P3–P6). In{" "}
+        <a href="https://github.com/mzizi-dev/mzizi/pull/202">#202</a>, on 25
+        December, the owner decided how modules and Rust crates will work.
+        Neither is built, and the tracker marks P1 and P2 ❌. Nothing in the
+        second column below is in Mzizi today.
       </p>
 
       <Progress />
