@@ -8,6 +8,6 @@ const h: [string, number][] = [["header-light-100", 390], ["header-dark-100", 39
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Builds</title></head>
 <body style="margin:8px;font:13px sans-serif;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start">
-{f.map(([k, m, w]) => <div>{k} {m} at {w}: React, Rust<div style="display:flex;gap:4px">{["react", "rust"].map((v) => <iframe src={`/nav-preview/build/${v}-${k}-${m}?b=4`} style={`box-sizing:content-box;width:${w}px;height:${m?.includes("200") ? 120 : 98}px;border:1px solid #bbb`} />)}</div></div>)}
-{h.map(([k, w]) => <div>React {k} at {w}<br /><iframe src={`/nav-preview/build/react-${k}?b=4`} style={`box-sizing:content-box;width:${w}px;height:${k.includes("200") ? 120 : 98}px;border:1px solid #bbb`} /></div>)}
+{f.map(([k, m, w]) => <div>{k} {m} at {w}: React, Rust<div style="display:flex;gap:4px">{["react", "rust"].map((v) => <iframe src={`/nav-preview/build/${v}-${k}-${m}?b=5`} style={`box-sizing:content-box;width:${w}px;height:${m?.includes("200") ? 120 : 98}px;border:1px solid #bbb`} />)}</div></div>)}
+{h.map(([k, w]) => <div>React {k} at {w}<br /><iframe src={`/nav-preview/build/react-${k}?b=5`} style={`box-sizing:content-box;width:${w}px;height:${k.includes("200") ? 120 : 98}px;border:1px solid #bbb`} /></div>)}
 </body></html>
