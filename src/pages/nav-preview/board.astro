@@ -7,11 +7,11 @@ const rows = [["five", "light", "Five places, light"], ["five", "dark", "Five pl
 <html lang="en" data-theme="light">
   <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" /><title>Before and after</title></head>
   <body style="margin:0;background:#fff;color:#111">
-    <div style="display:grid;grid-template-columns:390px 390px;gap:14px 28px;padding:21px;width:max-content">
+    <div style="display:grid;grid-template-columns:392px 392px;gap:14px 26px;padding:21px;width:max-content">
       <b style="font-size:24px">Before</b><b style="font-size:24px">After (not released yet)</b>
       {rows.map(([set, mode, title]) => <Fragment>
         <span style="grid-column:1/-1;font-size:17px;font-weight:600">{title}</span>
-        {["before", "after"].map((v) => <iframe src={`/nav-preview/frame/${v}-${set}-${mode}-100?b=6`} style="width:390px;height:350px;border:1px solid #bbb;border-radius:21px" />)}
+        {["before", "after"].map((v) => <iframe src={`/nav-preview/frame/${v}-${set}-${mode}-100?b=7`} style="box-sizing:content-box;width:390px;height:350px;border:1px solid #bbb;border-radius:21px" />)}
       </Fragment>)}
     </div>
   </body>

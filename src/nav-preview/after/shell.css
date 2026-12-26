@@ -110,7 +110,7 @@
 [data-slot="header-home"] {
   display: flex;
   align-items: center;
-  gap: min(0.75rem, 12px);
+  gap: min(0.5625rem, 9px);
   min-width: 0;
   min-height: 2.8125rem;
   border-radius: 9999px;
@@ -124,7 +124,7 @@
   & > :is(img, svg) { width: auto; height: min(2.0625rem, 42px); }
 }
 
-/* A long name takes a second line before it is cut. */
+/* A long name takes a second line before it is cut, and grows with larger text up to what a phone holds. */
 [data-slot="header-name"] {
   display: -webkit-box;
   min-width: 0;
@@ -132,8 +132,9 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   font-family: "Noto Serif", Georgia, serif;
-  font-size: 1.125rem;
+  font-size: min(1.0625rem, 21px);
   font-weight: 600;
+  overflow-wrap: anywhere;
   line-height: 1.2; /* mzizi-spacing-exempt: a name set as a heading, not body text */
 }
 
@@ -221,7 +222,7 @@
   outline-offset: -4px;
 }
 
-@media (min-width: 26.25rem) { [data-slot="header-name"] { font-size: 1.25rem; } }
+@media (min-width: 26.25rem) { [data-slot="header-name"] { font-size: min(1.25rem, 27px); } }
 @media (min-width: 48rem) {
   [data-slot="header-row"] { min-height: 4.375rem; padding-inline: 1.75rem; }
   [data-slot="header-sections"] { display: flex; }
