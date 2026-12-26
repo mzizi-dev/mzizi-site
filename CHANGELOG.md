@@ -22,6 +22,12 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the CLI is at 0.17.0 (2026-12-26)
+
+- **Changed, `/llms.txt`:** the Mzizi CLI is 0.17.0 on npm and crates.io, from 0.16.0. `mz plan` and `mz chat` plan with skills 0.33.0.
+- **Changed, beta.mzizi.dev:** its floor check runs `mz` 0.17.0. The numbers it checks are the same.
+- **Fixed, `/components` and `/ecosystem`:** 12 Roots components have Mzizi's own `render()`, counted in registry 4.67.0. The pages said seven and ten.
+
 ### Changed — the language is at v0.28.0, and its module design has the owner's first decisions (2026-12-26)
 
 - **Changed, `/`, `/language` and `/llms.txt`:** the language's newest release is v0.28.0, of 25 December. One line of the compiler changed since v0.24.0, so the measured figures stay at v0.24.0 and the pages say so. The owner decided 7 of the 19 questions in RFC-0014, the design of modules and Rust crates, and a draft pull request (mzizi-dev/mzizi#203) starts on modules. None of it is on the language's main branch.

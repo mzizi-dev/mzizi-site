@@ -336,7 +336,7 @@ Versions on 2026-12-25 (read the registries before repeating one):
   hooks. A client that installs nothing gets the skills from `get_skills`. How to connect each AI client (Claude, ChatGPT, Codex, the Claude
   and OpenAI APIs, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf):
   <https://docs.mzizi.dev/toolchain/connect>
-- `@nyuchi/mzizi-cli` **0.16.0**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
+- `@nyuchi/mzizi-cli` **0.17.0**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
   for React (writes the TSX), Rust (records the crate the component's
   `/v1/rs/<name>` document names) or Astro (`--target astro`, inferred in an
   Astro project: writes the pure `.astro` from `/v1/astro/<name>` into
