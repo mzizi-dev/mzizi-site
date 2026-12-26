@@ -124,7 +124,7 @@
   & > :is(img, svg) { width: auto; height: 2.0625rem; }
 }
 
-/* The name at one size on every screen. A long one takes a second line before it is cut. */
+/* A long name takes a second line before it is cut. */
 [data-slot="header-name"] {
   display: -webkit-box;
   min-width: 0;
@@ -132,7 +132,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   font-family: "Noto Serif", Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.2; /* mzizi-spacing-exempt: a name set as a heading, not body text */
 }
@@ -221,6 +221,7 @@
   outline-offset: -4px;
 }
 
+@media (min-width: 26.25rem) { [data-slot="header-name"] { font-size: 1.25rem; } }
 @media (min-width: 48rem) {
   [data-slot="header-row"] { min-height: 4.375rem; padding-inline: 1.75rem; }
   [data-slot="header-sections"] { display: flex; }
