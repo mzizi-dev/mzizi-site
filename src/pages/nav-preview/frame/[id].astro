@@ -1,0 +1,58 @@
+---
+/** Temporary: one phone screen with Mzizi's header and bar, today's or the next. Never merged. */
+import "../../../styles/site.css";
+import HeaderA from "../../../nav-preview/before/mzizi-header.astro";
+import NavA from "../../../nav-preview/before/mzizi-bottom-nav.astro";
+import cssA from "../../../nav-preview/before/shell.css?inline";
+import HeaderB from "../../../nav-preview/after/mzizi-header.astro";
+import NavB from "../../../nav-preview/after/mzizi-bottom-nav.astro";
+import cssB from "../../../nav-preview/after/shell.css?inline";
+
+const P = {
+  home: { href: "/home", label: "Home", icon: "home" },
+  events: { href: "/events", label: "Events", icon: "calendar" },
+  groups: { href: "/groups", label: "Groups", icon: "users" },
+  photos: { href: "/photos", label: "Photos", icon: "image" },
+  profile: { href: "/profile", label: "Profile", icon: "user" },
+  wish: { href: "/wish", label: "Wishlists", icon: "heart" },
+  down: { href: "/down", label: "Downloads", icon: "download" },
+  mine: { href: "/mine", label: "My events", icon: "calendar" },
+  long: { href: "/long", label: "Zvakachengetwa", icon: "star" },
+} as const;
+export function getStaticPaths() {
+  const sets = {
+    five: ["home", "events", "groups", "photos", "profile"],
+    four: ["home", "events", "groups", "profile"],
+    three: ["home", "events", "profile"],
+    names: ["home", "wish", "down", "mine", "profile"],
+    toolong: ["mine", "wish", "down", "long", "mine"],
+    aside: ["home", "events", "groups", "photos", "profile"],
+    last: ["home", "wish", "down", "photos", "profile"],
+  };
+  const out = [];
+  for (const v of ["before", "after"]) for (const [set, keys] of Object.entries(sets)) for (const mode of ["light", "dark"]) for (const text of [100, 150, 200])
+    out.push({ params: { id: `${v}-${set}-${mode}-${text}` }, props: { v, set, keys, mode, text } });
+  return out;
+}
+const { v, set, keys, mode, text } = Astro.props;
+const items = keys.map((k: keyof typeof P, i: number) => ({ ...P[k], ...(set === "aside" && i === 4 ? { aside: true } : {}) })) as any;
+const [Header, Nav, css] = v === "before" ? [HeaderA, NavA, cssA] : [HeaderB, NavB, cssB];
+const icons = set === "three" && v === "after"
+  ? { search: { href: "/s" }, action: { icon: "map", label: "Map", href: "/m" } }
+  : { search: { href: "/s" }, action: { icon: "plus", label: "Create", href: "/n" }, profile: { href: "/p", unread: set === "four" ? 2 : 0 } };
+const current = set === "names" ? "/down" : set === "last" ? "/profile" : set === "aside" ? "/profile" : items[0].href;
+---
+<!doctype html>
+<html lang="en" data-theme={mode} class={mode} style={`font-size:${text}%`}>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" /><title>{v}</title><style is:inline set:html={css} /></head>
+  <body style="margin:0;min-height:100vh;background:var(--background);color:var(--foreground)">
+    {set === "three" && v === "after"
+      ? <Header appName="Garden Club" homeHref="/home" icons={icons as any}><svg slot="logo" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.75"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2-5-7-5 0 4 3 5 7 5z" /></svg></Header>
+      : <Header appName={set === "names" ? "Harare Garden Club" : "Garden Club"} brand="mukoko" homeHref="/home" icons={icons as any} />}
+    <main style="padding:14px 17px 120px;display:grid;gap:14px">
+      <h1 style="font-family:'Noto Serif',serif;font-size:1.6rem;margin:0">This week</h1>
+      {["Seed swap at the library", "Watering rota", "Tomato tasting", "Compost day", "Open garden"].map((t) => <div style="border:1px solid var(--border);border-radius:14px;padding:21px;background:var(--card)">{t}</div>)}
+    </main>
+    <Nav items={items} current={current} />
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+/** Temporary: the next bar at other widths, names and text sizes. Never merged. */
+const f = [["names-light-100", 390], ["names-light-100", 360], ["names-dark-100", 320], ["five-light-100", 320], ["aside-light-100", 390], ["aside-dark-100", 320], ["last-light-100", 430], ["toolong-light-100", 360], ["three-light-100", 390], ["four-light-150", 390], ["five-light-150", 390], ["five-light-200", 390], ["names-light-200", 320], ["aside-light-200", 360], ["four-dark-100", 700]];
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Checks</title></head>
+<body style="margin:0;background:#fff"><div style="display:flex;flex-wrap:wrap;gap:14px;padding:14px;width:1890px;box-sizing:border-box">
+{f.map(([id, w]) => <div><div style="font:14px sans-serif">{id} at {w}</div><iframe src={`/nav-preview/frame/after-${id}`} style={`width:${w}px;height:260px;border:1px solid #bbb`} /></div>)}
+</div></body></html>

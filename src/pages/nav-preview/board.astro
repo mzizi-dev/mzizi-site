@@ -1,0 +1,18 @@
+---
+/** Temporary: today's bar beside the next one. Never merged. */
+import "../../styles/site.css";
+const rows = [["five", "light", "Five places, light"], ["five", "dark", "Five places, dark"], ["four", "light", "Four places, light"], ["four", "dark", "Four places, dark"]];
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" /><title>Before and after</title></head>
+  <body style="margin:0;background:#fff;color:#111">
+    <div style="display:grid;grid-template-columns:390px 390px;gap:14px 28px;padding:21px;width:max-content">
+      <b style="font-size:24px">Before</b><b style="font-size:24px">After (not released yet)</b>
+      {rows.map(([set, mode, title]) => <Fragment>
+        <span style="grid-column:1/-1;font-size:17px;font-weight:600">{title}</span>
+        {["before", "after"].map((v) => <iframe src={`/nav-preview/frame/${v}-${set}-${mode}-100`} style="width:390px;height:350px;border:1px solid #bbb;border-radius:21px" />)}
+      </Fragment>)}
+    </div>
+  </body>
+</html>

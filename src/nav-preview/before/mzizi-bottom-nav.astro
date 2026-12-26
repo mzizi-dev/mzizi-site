@@ -1,0 +1,71 @@
+---
+/**
+ * MziziBottomNav (Astro) — a product's main menu on a phone: up to four
+ * places in equal slots of a pill, and an optional fifth as its own round
+ * button to the pill's right, showing its icon only. They sit on a solid
+ * strip in the page's own colour, so no row shows through or beside them.
+ * The current place carries aria-current="page" and fills its slot in the
+ * muted colour, so it is never told by colour alone. With larger text the
+ * other places in the pill show only their icon; every name stays in its
+ * link for a screen reader.
+ *
+ * Put it in AppShell's `overlay` slot: the shell's main column then keeps
+ * its last row clear of the bar. Outside AppShell, leave room at the foot
+ * of the page.
+ *
+ * It carries no class and no script: the look is in
+ * `styles/pattern/mzizi-shell.css`, which an app loads once.
+ */
+import Icon from "@bundu/ui/Icon.astro";
+import { containsHref, currentHref, type NavItem } from "@bundu/ui/app/nav";
+
+/**
+ * A place in the menu. `current` marks it as DiscoverShell's links do: true
+ * (or "page") sets aria-current="page", false leaves it off, and any other
+ * string is written as it is, for a page built once as a shell whose server
+ * fills in each item's value. Without it, the current place comes from
+ * `current` on the menu, or the page's address.
+ */
+export type BottomNavItem = NavItem & { current?: boolean | string };
+
+interface Props {
+  /** Up to five places: the first four in the pill, a fifth as the round button to its right. */
+  items: BottomNavItem[];
+  /** The menu's accessible name. */
+  label?: string;
+  /** The current place, by its href. Read from the page's address when left out. */
+  current?: string;
+  /** The width from which it is hidden, because the sidebar takes over: 48rem or 64rem. */
+  hideFrom?: "md" | "lg" | "never";
+}
+const { items, label = "Main menu", current: currentProp, hideFrom = "lg" } = Astro.props;
+const current = currentProp ?? currentHref(Astro.url.pathname, [{ items }]);
+// Four in the pill; a fifth stands outside it, to its right.
+const mark = (item: BottomNavItem) =>
+  item.current === undefined
+    ? containsHref(item, current) ? "page" : undefined
+    : item.current === true ? "page" : item.current === false ? undefined : item.current;
+const group = items.slice(0, 4);
+const aside = items[4];
+---
+
+<nav aria-label={label} data-slot="mzizi-bottom-nav" data-look="shell" data-hide-from={hideFrom}>
+  <div data-slot="bottom-nav-group">
+    {
+      group.map((item) => (
+        <a href={item.href} aria-current={mark(item)} data-slot="bottom-nav-item">
+          {item.icon && <Icon name={item.icon} />}
+          <span data-slot="bottom-nav-label">{item.label}</span>
+        </a>
+      ))
+    }
+  </div>
+  {
+    aside && (
+      <a href={aside.href} aria-current={mark(aside)} data-slot="bottom-nav-item" data-aside>
+        {aside.icon && <Icon name={aside.icon} />}
+        <span data-slot="bottom-nav-label">{aside.label}</span>
+      </a>
+    )
+  }
+</nav>
