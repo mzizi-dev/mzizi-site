@@ -25,7 +25,7 @@ When a dated section is cut, the Unreleased entries move under it.
 ### Changed — the site shows registry 4.69.0, with 711 components (2026-12-26)
 
 - **Added, `/components`:** a page for `card-deck`, a stack of cards to swipe through, which makes 711 components, 415 of them in N2. The Discover card's page shows the parts for a city or a place.
-- **Changed, `/llms.txt`, `/components` and `/ecosystem`:** the registry is 4.69.0. The doctrine and the count of twelve components with Mzizi's own `render()` are the same as in 4.68.0.
+- **Changed, `/llms.txt`, `/components`, `/ecosystem` and beta.mzizi.dev:** the registry is 4.69.0. The doctrine and the count of twelve components with Mzizi's own `render()` are the same as in 4.68.0.
 
 ### Fixed — the beta's spacing check passes, on Mzizi 4.68 (2026-12-26)
 
