@@ -368,7 +368,7 @@ Every ecosystem hostname resolves (checked 2026-09-29). Each is a Cloudflare
 Worker, except the docs, which Mintlify hosts:
 
 - `mzizi.dev` — this site (`mzizi-dev/mzizi-site`)
-- `api.mzizi.dev` — the registry API, served by `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`) from the registry's files at a pinned registry commit. A bot moves the pin to registry `main`, so do not repeat a pin: every response's `x-mzizi-source` header names the commit being served
+- `api.mzizi.dev` — the registry API, served by `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`) from the registry's files at a pinned registry commit. The pin moves by pull request after a registry release, so do not repeat it: every response's `x-mzizi-source` header names the commit being served
 - `app.mzizi.dev` — the console (`mzizi-dev/mzizi-console`), a standalone repository, behind AuthKit sign-in. It keeps no database of its own today; decided, not built: one Rust Worker serving Astro's output, and Cloudflare D1 for any state it keeps
 - `mcp.mzizi.dev` — the MCP server (`mzizi-mcp`), serving bundled files and federating the docs MCP
 - `docs.mzizi.dev` — the documentation (`mzizi-dev/mzizi-docs`)

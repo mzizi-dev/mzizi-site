@@ -28,6 +28,7 @@ When a dated section is cut, the Unreleased entries move under it.
 - **Changed, `/components` and `/architecture`:** 710 components, from 706. New: an account panel, link tabs, and the settings groups and rows. The phone menu's page shows four places with a fifth beside them.
 - **Changed, `/llms.txt`:** the registry is 4.67.0, the MCP server and the skills are 0.33.0 and the Roots crates are 0.20.0. It says that an Astro app takes the shared header and menus from `@bundu/ui`.
 - **Changed, `/ecosystem`:** the link to the doctrine files opens them at registry 4.67.0. Their text did not change. The registry has 89 component contracts, 45 of them for the Dashboard Standard; the page said 79 and 35.
+- **Fixed, `/ecosystem` and `/llms.txt`:** the API's registry pin moves by pull request after a release. Both said that a bot moves it every hour.
 - **Changed, beta.mzizi.dev:** it is drawn from Mzizi Roots 0.20.0 (registry 4.67.0), from 0.14.0, and its floor check runs `mz` 0.16.0.
 
 ### Changed — `/llms.txt` follows registry 4.62 (2026-12-25)
