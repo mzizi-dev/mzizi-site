@@ -33,8 +33,8 @@ and a gitleaks scan.
 
 ### The rendered-content gate
 
-Strips every `<script>` from the built HTML and asserts the content is still there: 706
-component cards and 706 component pages (each with its source and install command, Rust
+Strips every `<script>` from the built HTML and asserts the content is still there: 710
+component cards and 710 component pages (each with its source and install command, Rust
 before React where there is Rust), the Roots list, the eight node titles, the five rung
 titles, the six strands, N2's count of 414, all 21 colour families by CSS variable,
 specific hex values, the landing page's Hero (with the contract bench as its media and

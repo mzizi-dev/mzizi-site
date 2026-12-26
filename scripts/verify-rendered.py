@@ -28,7 +28,7 @@ DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 # The registry's own numbers. Kept here deliberately rather than read from the
 # API: if the corpus really grows, that is a change someone should make on
 # purpose, in a commit, with the number in the diff.
-EXPECTED_COMPONENTS = 706
+EXPECTED_COMPONENTS = 710
 EXPECTED_NODES = 8
 EXPECTED_RUNGS = 5
 EXPECTED_STRANDS = 6

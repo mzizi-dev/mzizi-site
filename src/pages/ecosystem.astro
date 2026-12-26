@@ -38,14 +38,14 @@ const repos = [
     name: "mzizi-registry",
     role: "The components: design system and registry",
     state: "shipping code; its files are what api.mzizi.dev serves",
-    body: `The components built to support the language, as its UI layer: the canonical component registry for the Mzizi ecosystem, shadcn-compatible and installable with the shadcn CLI. Also the brand system, the design tokens, the DNA double helix the frontend architecture is organised around, and Mzizi Roots, the Rust components: sixteen crates on crates.io${rootsAt}, with mzizi-roots (UI) and mzizi-roots-server (server) as the umbrellas. It also holds the component contracts (contracts/): a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 35 app components in @bundu/ui, and for the Discover, site and shared components, 79 in all. Its files are what api.mzizi.dev serves (through mzizi-api), and it holds no database. Roots are moving to Mzizi's own render(): ten components have it so far, and Dioxus is still a dependency of some of the crates until that migration finishes. TypeScript and Rust.`,
+    body: `The components built to support the language, as its UI layer: the canonical component registry for the Mzizi ecosystem, shadcn-compatible and installable with the shadcn CLI. Also the brand system, the design tokens, the DNA double helix the frontend architecture is organised around, and Mzizi Roots, the Rust components: sixteen crates on crates.io${rootsAt}, with mzizi-roots (UI) and mzizi-roots-server (server) as the umbrellas. It also holds the component contracts (contracts/): a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 45 app components in @bundu/ui, and for the Discover, site and shared components, 89 in all. Its files are what api.mzizi.dev serves (through mzizi-api), and it holds no database. Roots are moving to Mzizi's own render(): ten components have it so far, and Dioxus is still a dependency of some of the crates until that migration finishes. TypeScript and Rust.`,
   },
   {
     name: "mzizi-api",
     role: "The registry API (formerly mzizi-api-gateway)",
     state: "serving api.mzizi.dev today",
     site: "https://api.mzizi.dev/v1",
-    body: "Serves api.mzizi.dev, in mzizi-dev/mzizi-api (formerly mzizi-api-gateway): the registry API as a Rust (workers-rs) Cloudflare Worker, served since 2026-11-17 with the same routes and responses. Every route answers from the registry's repository files, generated at a pinned registry commit and bundled into the Worker. A bot moves that pin to registry main (checked hourly, merged only when CI and strict parity against production pass; mzizi-api#16), so the commit changes without an edit here: every response's x-mzizi-source header names the one being served. There's no origin, no database and no Supabase. The original gateway replaced the registry's own Worker on 2026-09-29 with zero unexplained differences in a 1,359-request parity check. The Rust Worker, served since 2026-11-17, passed strict parity against the previous TypeScript Worker: 1669 of 1669 identical. The repository was mzizi-dev/mzizi-api-gateway until its rename to mzizi-api.",
+    body: "Serves api.mzizi.dev, in mzizi-dev/mzizi-api (formerly mzizi-api-gateway): the registry API as a Rust (workers-rs) Cloudflare Worker, served since 2026-11-17 with the same routes and responses. Every route answers from the registry's repository files, generated at a pinned registry commit and bundled into the Worker. A pull request moves that pin after a registry release, and merges only when CI and a comparison with production pass. Every response's x-mzizi-source header names the commit being served. There's no origin, no database and no Supabase. The original gateway replaced the registry's own Worker on 2026-09-29 with zero unexplained differences in a 1,359-request parity check. The Rust Worker, served since 2026-11-17, passed strict parity against the previous TypeScript Worker: 1669 of 1669 identical. The repository was mzizi-dev/mzizi-api-gateway until its rename to mzizi-api.",
   },
   {
     name: "mzizi-console",
@@ -205,7 +205,7 @@ const repos = [
         pillars are the spheres of belonging and its five principles the values
         practised in them; seven engineering constraints make them testable. The
         text below is copied from the doctrine files in{" "}
-        <a href="https://github.com/mzizi-dev/mzizi-registry/tree/v4.62.0/content/doctrine">
+        <a href="https://github.com/mzizi-dev/mzizi-registry/tree/v4.67.0/content/doctrine">
           mzizi-registry
         </a>
         , in the registry's sort order, and is served by Mzizi through{" "}
