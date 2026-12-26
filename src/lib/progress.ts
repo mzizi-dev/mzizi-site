@@ -25,11 +25,12 @@
  *   one opens toward M2, list it here and in llms.txt; when one merges, move it.
  * - On 2026-12-26 `main` is v0.28.0 (bcd2afa). Since 52cc7c0 one line of
  *   `compiler/src` changed (#201), and RFC-0014's owner decisions were recorded
- *   (#202). The figures were not measured again, so MAIN_COMMIT stays.
+ *   (#202). #203, a draft, is the first open pull request toward M2. The
+ *   figures were not measured again, so MAIN_COMMIT stays.
  */
 
 export const LANG = "https://github.com/mzizi-dev/mzizi";
-export const PROGRESS_DATE = "2026-12-22";
+export const PROGRESS_DATE = "2026-12-26";
 export const MAIN_COMMIT = "52cc7c0";
 // The release tag MAIN_COMMIT carries, where the figures were measured.
 export const RELEASE_TAG = "v0.24.0";
@@ -228,12 +229,13 @@ export const inProgress: Item[] = [
     links: [M2_ISSUE],
   },
   {
-    text: "Still to build for M2: modules and imports across files (P1), and the standard library (P2), which the public suites wait on. The tracker has both as ❌. RFC-0014 is their design, on main. On 25 December the owner decided 7 of its 19 questions, on modules and on Rust crates, so work on modules may start; nothing in it is implemented. Rust crate interop (P6) and errors mapped back to .mz (P5) are also M2 rows.",
+    text: "Still to build for M2: modules and imports across files (P1), and the standard library (P2), which the public suites wait on. The tracker has both as ❌. RFC-0014 is their design, on main. On 25 December the owner decided 7 of its 19 questions, on modules and on Rust crates, and a draft pull request opened that day starts on modules in files next to each other. Nothing in it is on main. Rust crate interop (P6) and errors mapped back to .mz (P5) are also M2 rows.",
     links: [
       {
         href: `${LANG}/blob/main/design/RFC-0014-tier2.md`,
         label: "RFC-0014",
       },
+      pr(203),
     ],
   },
 ];
