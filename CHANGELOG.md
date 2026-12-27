@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the site shows registry 4.71.0 (2026-12-27)
+
+- **Changed, `/components`:** the pages for `discover-card` and `card-deck` show the fixed builds: facts beside a square picture, and buttons on the picture on a phone. The pages for `mzizi-bottom-nav` and `mzizi-header` show the phone menu with five places and the plainer header, from 4.70.0.
+- **Changed, `/llms.txt`, `/components`, `/ecosystem` and beta.mzizi.dev:** the registry is 4.71.0. There are still 711 components, and the doctrine is the same as in 4.69.0.
+
 ### Changed — the site shows registry 4.69.0, with 711 components (2026-12-26)
 
 - **Added, `/components`:** a page for `card-deck`, a stack of cards to swipe through, which makes 711 components, 415 of them in N2. The Discover card's page shows the parts for a city or a place.
