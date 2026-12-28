@@ -22,6 +22,11 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — `/llms.txt` says the phone menu holds five places (2026-12-28)
+
+- **Fixed, `/llms.txt`:** the phone menu holds up to five places evenly, and one stands outside it only with `aside`, as in the registry since 4.70. It said four and a fifth beside them.
+- **Fixed, `/llms.txt`:** the agent skills are at 0.36.0 on npm and in the MCP server. It said 0.33.0.
+
 ### Changed — the site shows registry 4.71.0 (2026-12-28)
 
 - **Changed, `/components`:** the pages for `discover-card` and `card-deck` show the fixed builds: facts beside a square picture, and buttons on the picture on a phone. The pages for `mzizi-bottom-nav` and `mzizi-header` show the phone menu with five places and the plainer header, from 4.70.0.
