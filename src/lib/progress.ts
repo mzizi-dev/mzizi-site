@@ -160,7 +160,7 @@ export const onMain: Item[] = [
     links: [pr(98), pr(106)],
   },
   {
-    text: 'M1, a language that computes, is met: every Tier 1 row of the tracker (C1–C10) is ✅ on main, and the tracker says so in its milestones. Modules (P1), the standard library (P2) and concurrency (P9) are ❌; generics and interfaces (P12) come after M1. A row is ✅ only when its "Done when" test is on main and green.',
+    text: 'M1, a language that computes, is met: every Tier 1 row of the tracker (C1–C10) is ✅ on main, and the tracker says so in its milestones. Modules (P1) are 🟡 since v0.35.0, and the standard library (P2) and concurrency (P9) are ❌; generics and interfaces (P12) come after M1. A row is ✅ only when its "Done when" test is on main and green.',
     links: [M1_ISSUE, pr(92), pr(95), pr(97), pr(103)],
   },
   {

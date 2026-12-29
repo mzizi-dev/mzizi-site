@@ -22,6 +22,12 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Fixed — one more line says modules are partly built (2026-12-29)
+
+Refs mzizi-dev/mzizi#110.
+
+- **Fixed, the overview, `/language` and beta.mzizi.dev:** the account of the 8 October release still marked modules ❌. They are 🟡 since the language's v0.35.0.
+
 ### Changed — the site shows registry 4.82.0, and says a program can span files (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#935, mzizi-dev/mzizi#110.
