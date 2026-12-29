@@ -1,13 +1,13 @@
 /**
  * Real Mzizi programs and their real output, mirrored verbatim from
- * `mzizi-dev/mzizi` at v0.24.0 (52cc7c0, `main`). On 2026-12-22 each one was
+ * `mzizi-dev/mzizi` at v0.35.0 (293761d, `main`). On 2026-12-29 each one was
  * run from a clone of that tag and printed exactly its `.expected` file, with
  * exit 0; the output here is byte for byte that file. Update them together,
  * from a run, never by hand.
  */
 
-export const PROGRAMS_COMMIT = "52cc7c0";
-export const PROGRAMS_RELEASE = "v0.24.0";
+export const PROGRAMS_COMMIT = "293761d";
+export const PROGRAMS_RELEASE = "v0.35.0";
 
 export type Program = { path: string; source: string; output: string };
 

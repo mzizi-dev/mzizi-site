@@ -22,6 +22,23 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the site and the beta show registry 4.83.0 (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#940.
+
+- **Changed, `/components`, `/ecosystem`, `/llms.txt` and beta.mzizi.dev:** the registry is 4.83.0 and the Roots crates are 0.27.0. There are still 732 components and 103 component contracts. `mzizi-header`, `mzizi-sidebar` and `mzizi-bottom-nav` take an app's own link component.
+- **Fixed, beta.mzizi.dev:** its spacing check finds nothing again. The styles it draws from the registry say why nine lines need no padding.
+
+### Fixed — the pages match the language's v0.35.0, and the daily freshness check can read them again (2026-12-29)
+
+Refs #109.
+
+- **Changed, the overview, `/language`, `/cli`, `/llms.txt` and beta.mzizi.dev:** the language's figures were measured again at v0.35.0 (`293761d`) and not at v0.24.0: 783 tests in 33 suites (was 742 in 32), 38,160 lines in the compiler (was 35,315), and 212 entries in the language harness, 90 of them diagnostic codes (was 199 and 81). All tests passed, the twelve primitives still pass their 67 contract clauses, and the 13 example programs with a stated output print it.
+- **Fixed, `/language`:** the table of what still has to be built gave modules and imports ❌. They are 🟡: the files of a program can import each other, and a component is still one per file.
+- **Added, `/language` and `/llms.txt`:** RFC-0015 (performance teardown) and RFC-0016 (three deployment targets), on the language's `main` since 26 December. Both are drafts with nothing implemented. `/ecosystem` no longer says they are not merged.
+- **Changed, `/llms.txt` and `/.well-known/mcp.json`:** the MCP server is 0.35.0 and the agent skills are 0.38.0. `/.well-known/mcp.json` still named 0.31.0.
+- **Fixed, `scripts/check-facts.py`:** it could not find a component page's Rust section, because the section has had one more class since 22 December, and it looked for ten Roots crates where `/ecosystem` says sixteen. Those were 70 of the 74 differences it listed. It now also checks all sixteen crates, the RFC list in `/llms.txt`, the RFC range on `/ecosystem` and the marks in `/language`'s table. Its new `--self-test` runs in CI, so a page change that the check cannot read fails the pull request.
+
 ### Fixed — one more line says modules are partly built (2026-12-29)
 
 Refs mzizi-dev/mzizi#110.

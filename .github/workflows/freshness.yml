@@ -39,6 +39,9 @@ jobs:
 
       - run: pnpm run build
 
+      - name: The check's own readers still work
+        run: python3 scripts/check-facts.py --self-test
+
       - name: The built site agrees with upstream
         env:
           GITHUB_TOKEN: ${{ github.token }}

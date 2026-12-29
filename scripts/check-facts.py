@@ -15,6 +15,11 @@ It needs the network, so it is not in the required CI path. It runs from the
 
 A failure means the site has drifted. Fix the site from the upstream source,
 not this script, unless the source moved (then fix both, in one commit).
+
+The checks read the built pages' markup and wording, so a page that is reworded
+can blind one. `python3 scripts/check-facts.py --self-test` needs no network and
+no build: it runs those readers on right and wrong samples, and on the page
+sources, and CI runs it on every pull request.
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ import tempfile
 import urllib.error
 import urllib.request
 
+SELF_TEST = "--self-test" in sys.argv[1:]
 DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 UA = "mzizi-site check-facts (https://github.com/mzizi-dev/mzizi-site)"
 
@@ -47,12 +53,21 @@ CRATES = (
     "mzizi-brand",
     "mzizi-shell",
     "mzizi-assurance",
+    "mzizi-resilience",
+    "mzizi-chaos-engine",
     "mzizi-fundi",
     "mzizi-docs",
     "mzizi-discovery",
+    "mzizi-harness",
+    "mzizi-data",
+    "mzizi-mongodb",
+    "mzizi-activitypub",
     "mzizi-roots",
     "mzizi-roots-server",
 )
+COUNT_WORDS = {n: word for n, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty".split(), start=1)}
 API = os.environ.get("MZIZI_API_ORIGIN", "https://api.mzizi.dev").rstrip("/") + "/v1"
 MCP_REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers?search=mzizi-mcp"
 MCP_NAME = "io.github.mzizi-dev/mzizi-mcp"
@@ -124,6 +139,90 @@ def upstream(label: str, get):
         return None
 
 
+def section_at(raw: str, name: str) -> int:
+    """Where the first <section> carrying the class `name` starts, or -1. The class is one of
+    several ("impl impl-rust split"), in any order, so it is matched as a whole token."""
+    for tag in re.finditer(r'<section\b[^>]*\bclass="([^"]*)"', raw):
+        if name in tag.group(1).split():
+            return tag.start()
+    return -1
+
+
+def leads_with_rust(raw: str) -> bool:
+    """A component page has its Rust section, and it comes before the React one."""
+    return 0 <= section_at(raw, "impl-rust") < section_at(raw, "impl-react")
+
+
+def names_crate(text: str, crate: str) -> bool:
+    """The page's text names this crate, and not one whose name only starts the same."""
+    return re.search(rf"The API names the crate {re.escape(crate)}(?![\w-])", text) is not None
+
+
+def roots_claims(text: str) -> set[tuple[str, str]]:
+    """Every "<count> crates on crates.io at <version>" on a page: how many, and which version."""
+    return set(re.findall(r"\b(\w+) crates on crates\.io at ([0-9]+\.[0-9]+\.[0-9]+)", text))
+
+
+def tracker_marks(raw: str) -> dict[str, str]:
+    """/language's condensed tracker: each area with its mark."""
+    return {html.unescape(area).strip(): mark.strip() for area, mark in
+            re.findall(r'<th scope="row"[^>]*>([^<]+)</th>\s*<td[^>]*>\s*((?:[✅🟡📝❌]\s*)+)', raw)}
+
+
+def wrong_marks(marks: dict[str, str], rows: dict[str, str]) -> list[str]:
+    """The areas that stand for one tracker row and do not carry its mark."""
+    return [f"{area} {marks.get(area, 'missing')}, the tracker has {row} {rows.get(row, 'missing')}"
+            for area, row in AREA_ROWS.items() if marks.get(area) != rows.get(row)]
+
+
+# The areas of /language's condensed tracker that stand for one row of LANGUAGE-TRACKER.md.
+AREA_ROWS = {"Modules and imports": "P1", "Standard library": "P2", "Numbers": "C5", "Text operations": "C6",
+             "Collections": "C7", "User types": "C8", "Error handling": "C9", "Build targets": "P11"}
+
+
+def self_test() -> None:
+    """The readers above, on right and wrong samples and on the page sources. No network, no build."""
+    rust, react = '<section class="impl impl-rust split" id="rust">', '<section class="impl impl-react split" id="react">'
+    none = '<section class="impl impl-none split" id="rust">'
+    check("Rust before React passes", leads_with_rust(rust + react))
+    check("extra attributes and another class order pass",
+          leads_with_rust('<section data-x class="split impl-rust impl">' + react))
+    check("React before Rust fails", not leads_with_rust(react + rust))
+    check("a page with no Rust section fails", not leads_with_rust(none + react))
+    check("a page with no React section fails", not leads_with_rust(rust))
+    check("a class that only starts the same fails",
+          not leads_with_rust('<section class="impl impl-rust-old">' + react))
+    check("the crate a page names passes", names_crate("The API names the crate mzizi-roots on crates.io", "mzizi-roots"))
+    check("another crate fails", not names_crate("The API names the crate mzizi-ui on crates.io", "mzizi-roots"))
+    check("a crate whose name only starts the same fails",
+          not names_crate("The API names the crate mzizi-roots-server on crates.io", "mzizi-roots"))
+    check("the Roots claim is read with its count and version",
+          roots_claims("the Rust components: sixteen crates on crates.io at 0.26.0, with") == {("sixteen", "0.26.0")})
+    check("a claim with no version is not a claim", roots_claims("sixteen crates on crates.io, with") == set())
+    sample = "".join(f'<tr><th scope="row" data-astro-cid-x>{area}</th><td data-astro-cid-x>✅ in a program</td></tr>'
+                     for area in AREA_ROWS)
+    built = {row: "✅" for row in AREA_ROWS.values()}
+    check("marks that match the tracker pass", wrong_marks(tracker_marks(sample), built) == [])
+    check("one mark that lags the tracker fails",
+          len(wrong_marks(tracker_marks(sample), {**built, "P1": "🟡"})) == 1)
+    check("a table that cannot be read fails", len(wrong_marks(tracker_marks("<table></table>"), built)) == len(AREA_ROWS))
+    # The page sources still say what the readers look for, so a rename fails here first.
+    src = pathlib.Path(__file__).resolve().parent.parent / "src" / "pages"
+    component = (src / "components" / "[name].astro").read_text(encoding="utf-8")
+    check("components/[name].astro has the sections the check reads, Rust first", leads_with_rust(component))
+    ecosystem = (src / "ecosystem.astro").read_text(encoding="utf-8").replace("${rootsAt}", " at 0.0.0")
+    check("ecosystem.astro states the Roots crates once, with a build-time version, and counts this script's list",
+          roots_claims(ecosystem) == {(COUNT_WORDS[len(CRATES)], "0.0.0")}, str(sorted(roots_claims(ecosystem))))
+    language = (src / "language.astro").read_text(encoding="utf-8")
+    check("language.astro has every area the tracker check reads",
+          all(f'area: "{area}"' in language for area in AREA_ROWS))
+
+
+if SELF_TEST:
+    print("check-facts.py's own readers")
+    self_test()
+    sys.exit(1 if failures else 0)
+
 pages = {
     name: reader_text(DIST / name)
     for name in ("index.html", "language.html", "ecosystem.html", "cli.html", "components.html", "llms.txt",
@@ -138,7 +237,7 @@ if readme:
     # site's figures are measured (src/lib/progress.ts says how) and held here. They count the
     # compiler and the benchmark harness; the README counts the whole workspace. A README count that
     # moves means the figures need re-measuring (a failure).
-    MEASURED_TESTS, MEASURED_SUITES = 742, 32
+    MEASURED_TESTS, MEASURED_SUITES = 783, 33
     README_TESTS = 765
     tests = re.search(r"\b([\d,]+) tests in (\d+) suites\b", readme)
     if tests:
@@ -173,8 +272,16 @@ if design:
     rfcs = sorted(entry["name"] for entry in design if re.match(r"RFC-\d{4}-.*\.md$", entry["name"]))
     raw_language = (DIST / "language.html").read_text(encoding="utf-8")
     for rfc in rfcs:
-        check(f"language.html links {rfc}",
-              f"https://github.com/mzizi-dev/mzizi/blob/main/design/{rfc}" in raw_language)
+        link = f"https://github.com/mzizi-dev/mzizi/blob/main/design/{rfc}"
+        check(f"language.html links {rfc}", link in raw_language)
+        check(f"llms.txt links {rfc}", link in pages["llms.txt"])
+    # /ecosystem gives the RFCs as a range. A new one moves its end, and one it calls unmerged that is on main is stale.
+    if rfcs:
+        check(f"ecosystem.html's RFC range ends at {rfcs[-1][:8]}", f"RFC-0001 to {rfcs[-1][:8]}" in pages["ecosystem.html"])
+        unmerged = re.findall(r"([^,(;]*\bnot merged)", pages["ecosystem.html"])
+        merged = sorted({n for claim in unmerged for n in re.findall(r"\b0\d{3}\b", claim)}
+                        & {rfc[4:8] for rfc in rfcs})
+        check("ecosystem.html calls no RFC on main unmerged", not merged, ", ".join(merged))
 
 # The charter's version. Every page that names a charter version names this one.
 charter = upstream("the language's CHARTER.md", lambda: fetch(LANGUAGE_CHARTER))
@@ -217,6 +324,10 @@ if tracker:
           ", ".join(r for r in (*present, *absent_rows, "C6") if r not in rows))
     # The sentence says a row is missing: it must not be ✅ (or 🟡 for P-rows).
     turned = [f"{absent_rows[r]} ({r} {rows.get(r)})" for r in absent_rows if rows.get(r) != "❌"]
+    # /language's condensed table carries the tracker's own mark for each area that is one row.
+    marks = tracker_marks((DIST / "language.html").read_text(encoding="utf-8"))
+    check("language.html's table carries the tracker's marks", not wrong_marks(marks, rows),
+          "; ".join(wrong_marks(marks, rows)))
     # Every Tier 1 row is ✅ (M1 is met): C1–C10 on main.
     m1_met = all(rows.get(f"C{i}") == "✅" for i in range(1, 11))
     # What a program has: each named row must be ✅ or 🟡 on main.
@@ -352,7 +463,7 @@ if lagging:
 # The language's release tag. The pages name TAG (main-release.yml tags main
 # after CI passes); the tag must exist and point at the commit the figures cite.
 print("\nthe language's release tag")
-TAG = "v0.24.0"
+TAG = "v0.35.0"
 tag_commit = upstream(f"tag {TAG}", lambda: fetch_json(f"https://api.github.com/repos/mzizi-dev/mzizi/commits/{TAG}")["sha"])
 if tag_commit:
     cited_tag = re.search(r"mzizi-dev/mzizi/commit/([0-9a-f]{7,40})", (DIST / "index.html").read_text(encoding="utf-8"))
@@ -408,9 +519,10 @@ for crate in CRATES:
           f"llms.txt says {sorted(crate_versions) or 'no version'}")
     published[crate] = version
     if crate == "mzizi-roots":
-        # /ecosystem's registry card gives the ten crates one version, read at build time.
-        stated_eco = set(re.findall(r"ten crates on crates\.io at ([0-9]+\.[0-9]+\.[0-9]+)", pages["ecosystem.html"]))
-        check(f"ecosystem.html names the Roots crates at {version}", stated_eco == {version},
+        # /ecosystem's registry card counts the crates and gives them one version, read at build time.
+        stated_eco = roots_claims(pages["ecosystem.html"])
+        count = COUNT_WORDS[len(CRATES)]
+        check(f"ecosystem.html names the {count} Roots crates at {version}", stated_eco == {(count, version)},
               f"ecosystem.html says {sorted(stated_eco) or 'no version'}")
     if crate in ("mzizi-ui", "mzizi-brand", "mzizi-roots"):
         check(f"components.html shows {crate} at {version}", f"{version}" in pages["components.html"]
@@ -436,9 +548,9 @@ for name in roots:
     crate = document["crate"]["name"]
     named.setdefault(crate, []).append(name)
     raw_page = (DIST / "components" / f"{name}.html").read_text(encoding="utf-8")
-    rust_at, react_at = raw_page.find('class="impl impl-rust"'), raw_page.find('class="impl impl-react"')
-    check(f"components/{name}.html leads with Rust and names {crate}",
-          0 <= rust_at < react_at and f"The API names the crate {crate}" in reader_text(DIST / "components" / f"{name}.html"))
+    leads, names = leads_with_rust(raw_page), names_crate(reader_text(DIST / "components" / f"{name}.html"), crate)
+    check(f"components/{name}.html leads with Rust and names {crate}", leads and names,
+          "" if leads and names else "it names another crate, or none" if leads else "its Rust section is missing or not first")
 for crate, components in sorted(named.items()):
     print(f"  [note] {crate}: {len(components)} components")
     if crate not in published:

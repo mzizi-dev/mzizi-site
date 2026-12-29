@@ -2859,10 +2859,12 @@
 
 /* Unlayered on purpose: `Section`'s description and the page lede are body text
  * (17px and up), so they are held to 7:1, and `@bundu/ui` sets them in
- * `text-muted-foreground` (a utility, which beats every layer here), which is
- * 5.3 to 6.0:1 on the page surface. A step from the muted ink toward the
- * foreground, still a token expression, takes them over the floor.
- * TODO(mzizi): move upstream (the package's section header) and delete this. */
+ * `text-muted-foreground` (a utility, which beats every layer here). Since 1.0
+ * that ink is 7.4:1 on the light page and 8.2:1 on a card, but still 6.4:1 on a
+ * `bg="secondary"` band (measured in 1.4.0), where the landing page puts a
+ * description and a lede. A step from the muted ink toward the foreground, still
+ * a token expression, takes them to 9.5:1 there.
+ * TODO(mzizi): delete this once the package's ink clears 7:1 on `--secondary`. */
 p.text-body.text-muted-foreground,
 p.lede {
   color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));

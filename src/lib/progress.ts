@@ -3,7 +3,7 @@
  * M2. Rendered by src/components/Progress.astro on the landing page and on
  * /language; public/llms.txt says the same by hand.
  *
- * Updated 2026-12-22 from `mzizi-dev/mzizi` at v0.24.0 (52cc7c0, `main`):
+ * Updated 2026-12-29 from `mzizi-dev/mzizi` at v0.35.0 (293761d, `main`):
  *
  * - The repository is trunk-based since v0.22.0 (28 November): `staging` is
  *   gone, so the "Landing on staging" column went with it. What it listed was
@@ -11,31 +11,28 @@
  * - Capabilities come from LANGUAGE-TRACKER.md at that commit. C1 to C10 are ✅.
  *   New since v0.13.0: Tier U (U1, U7, U9, U10 and U11 are 🟡, none is ✅) and the
  *   gaps K1 to K7 (K5 is 🟡, the rest ❌).
- * - The figures were measured on Linux on 2026-12-22 from a clone of the tag:
+ * - The figures were measured on Linux on 2026-12-29 from a clone of the tag:
  *   `cargo test --features driver` in the compiler, and the benchmark harness's
- *   tests. 742 tests in 32 suites (cargo's result blocks, 29 of them holding
+ *   tests. 783 tests in 33 suites (cargo's result blocks, 30 of them holding
  *   tests), none failed or ignored. The benchmark runner and probe crates were
  *   not run: they need three crates from crates.io, the other two need none. So
- *   742 is not comparable with the 771 this site gave for the whole workspace at
- *   v0.13.0. `compiler/src` is 35,315 lines. `mz harness definition` gives 199
- *   entries, 81 of them diagnostic codes (54 `MZ09xx`, 27 shared), and 49 pending.
- *   Every example with an `.expected` file (12) printed exactly that file.
+ *   783 is not comparable with the 771 this site gave for the whole workspace at
+ *   v0.13.0. `compiler/src` is 38,160 lines. `mz harness definition` gives 212
+ *   entries, 90 of them diagnostic codes (54 `MZ09xx`, 9 `MZ10xx`, 27 shared), and 49 pending.
+ *   Every example with an `.expected` file (13) printed exactly that file.
  *   `mz contract primitives` ran 67 clauses over 12 primitives, none failed.
  * - Open pull requests: on 2026-12-22 none refers to #110 or #69 (M2 and M1). When
  *   one opens toward M2, list it here and in llms.txt; when one merges, move it.
  * - On 2026-12-29 `main` is v0.35.0 (293761d): #203, #207 and #208 merged on 28 December,
- *   the first slice of modules, and P1 and P5 are 🟡. No open pull request refers to #110.
- * - On 2026-12-26 `main` was v0.28.0 (bcd2afa). Since 52cc7c0 one line of
- *   `compiler/src` changed (#201), and RFC-0014's owner decisions were recorded
- *   (#202). #203, a draft, is the first open pull request toward M2. The
- *   figures were not measured again, so MAIN_COMMIT stays.
+ *   the first slice of modules, and P1 and P5 are 🟡. RFC-0015 (#118) and RFC-0016 (#123),
+ *   both design only, reached `main` on 26 December. No open pull request refers to #110.
  */
 
 export const LANG = "https://github.com/mzizi-dev/mzizi";
-export const PROGRESS_DATE = "2026-12-26";
-export const MAIN_COMMIT = "52cc7c0";
+export const PROGRESS_DATE = "2026-12-29";
+export const MAIN_COMMIT = "293761d";
 // The release tag MAIN_COMMIT carries, where the figures were measured.
-export const RELEASE_TAG = "v0.24.0";
+export const RELEASE_TAG = "v0.35.0";
 export const RELEASE_TAG_HREF = `${LANG}/releases/tag/${RELEASE_TAG}`;
 
 export type Link = { href: string; label: string };
@@ -51,17 +48,17 @@ export const onMain: Item[] = [
   {
     text: "v0.35.0, on 28 December, is main today. A program can span files (P1, in part): files next to each other import what is marked public and use it by its module's name, mz check, mz build and mz run work on the whole program, and MZ1001 to MZ1009 report what is wrong. An error from rustc is mapped back to the line of the module it came from (P5, in part). Components are still one per file, and mz fix and mz contract work on single files. The Mzizi CLI has it from 0.18.0.",
     links: [
-      { href: `${LANG}/releases/tag/v0.35.0`, label: "v0.35.0" },
+      { href: RELEASE_TAG_HREF, label: RELEASE_TAG },
       pr(203),
       pr(207),
       pr(208),
     ],
   },
   {
-    text: "v0.28.0, tagged bcd2afa on 25 December: its compiler differs from v0.24.0, where this page's figures were measured, by one fix: the smallest int may be written with leading zeros (v0.25.0). Before that, from v0.14.0 to v0.24.0, the releases carry repository, packaging and dependency work and no new language construct: the contracts state the Bundu floor, 45px on touch (v0.16.0); the compiler can be published to crates.io as mzizi-lang-compiler (v0.18.0); the mz binary moved to mzizi-dev/mzizi-cli, which installs from npm and crates.io (v0.20.0); the repository dropped its staging branch (v0.22.0); and serde_json moved to 1.0.157 for three advisories (v0.23.0).",
+    text: "v0.28.0, tagged bcd2afa on 25 December: its compiler differs from v0.24.0 by one fix: the smallest int may be written with leading zeros (v0.25.0). Before that, from v0.14.0 to v0.24.0, the releases carry repository, packaging and dependency work and no new language construct: the contracts state the Bundu floor, 45px on touch (v0.16.0); the compiler can be published to crates.io as mzizi-lang-compiler (v0.18.0); the mz binary moved to mzizi-dev/mzizi-cli, which installs from npm and crates.io (v0.20.0); the repository dropped its staging branch (v0.22.0); and serde_json moved to 1.0.157 for three advisories (v0.23.0).",
     links: [
       { href: `${LANG}/releases/tag/v0.28.0`, label: "v0.28.0" },
-      { href: RELEASE_TAG_HREF, label: RELEASE_TAG },
+      { href: `${LANG}/releases/tag/v0.24.0`, label: "v0.24.0" },
       pr(201),
       pr(185),
       pr(187),
@@ -176,7 +173,7 @@ export const onMain: Item[] = [
     links: [pr(80), pr(83), pr(89), pr(87), pr(91)],
   },
   {
-    text: "The language harness, the spine of the language: every built feature of a program registers an entry in compiler/src/harness.rs, and mz harness version, definition and entry print the definition as JSON (199 entries, 81 of them diagnostic codes, 54 MZ09xx and 27 shared, measured at v0.24.0; 49 codes pending). `not` sits at its own precedence level (#100). Enforced by tests: every code the compiler can emit has an entry or is on the pending list, every trigger still raises its code with a declared fix kind, every example still checks, and every program example still prints its stated output. Written by hand and not compared with the checker: each code's say text and each feature's teaching text. component and service are registered at kind level only. The plugin host and the generated skills are not built; tracker row H1 is 🟡.",
+    text: "The language harness, the spine of the language: every built feature of a program registers an entry in compiler/src/harness.rs, and mz harness version, definition and entry print the definition as JSON (212 entries, 90 of them diagnostic codes, 54 MZ09xx, 9 MZ10xx and 27 shared, measured at v0.35.0; 49 codes pending). `not` sits at its own precedence level (#100). Enforced by tests: every code the compiler can emit has an entry or is on the pending list, every trigger still raises its code with a declared fix kind, every example still checks, and every program example still prints its stated output. Written by hand and not compared with the checker: each code's say text and each feature's teaching text. component and service are registered at kind level only. The plugin host and the generated skills are not built; tracker row H1 is 🟡.",
     links: [
       pr(88),
       pr(93),
@@ -210,7 +207,7 @@ export const onMain: Item[] = [
     text: "One kind of backend program: a service with HTTP routes and handlers. mz contract runs it in process; mz build lowers it to a local Rust + axum package, which CI compiles, tests and serves.",
   },
   {
-    text: "The toolchain: mz check (with --agent, NDJSON diagnostics), mz fix, mz contract, mz outline, mz ir and mz hash, mz build (a service or a program), mz run and mz harness. 742 tests in 32 suites in the compiler and the benchmark harness, measured at main (52cc7c0, v0.24.0) on Linux on 22 December 2026, and all passed. The benchmark runner's and probe's tests were not run, so the count is not comparable with the 771 this site gave for the whole workspace at v0.13.0. compiler/src is 35,315 lines.",
+    text: "The toolchain: mz check (with --agent, NDJSON diagnostics), mz fix, mz contract, mz outline, mz ir and mz hash, mz build (a service or a program), mz run and mz harness. 783 tests in 33 suites in the compiler and the benchmark harness, measured at main (293761d, v0.35.0) on Linux on 29 December 2026, and all passed. The benchmark runner's and probe's tests were not run, so the count is not comparable with the 771 this site gave for the whole workspace at v0.13.0. compiler/src is 38,160 lines.",
   },
   {
     text: "A performance suite against hand-written Rust (benchmarks/perf): four programs, each with a Rust reference built with and without overflow checks. CI checks only that all three print the same output; no timing is gated or committed, and no overflow check is removed yet.",
