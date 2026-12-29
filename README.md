@@ -146,7 +146,7 @@ reconstruct it:
 The registry pages are rendered from the public API **at build time**:
 
 ```
-https://api.mzizi.dev/v1/ui            731 components, 11 fields each
+https://api.mzizi.dev/v1/ui            732 components, 11 fields each
 https://api.mzizi.dev/v1/ui/<name>     one component, with its React source
 https://api.mzizi.dev/v1/rs/<name>     its Rust implementation, or a 404 saying there is none
 https://api.mzizi.dev/v1/architecture  8 nodes, 5 rungs, 6 strands, live counts
@@ -235,7 +235,7 @@ mzizi-site/
 | `/`                  | The language first: the thesis, the status panel, the `mz contract` bench, what it is and isn't, then the toolchain and components  |
 | `/language`          | The five machine-authorship design goals, the Phase 0 benchmark and kill criterion, the phases (0 to 5), the non-goals and the RFCs |
 | `/cli`               | `mz`'s commands, the real install paths (React with shadcn, Rust from `/v1/rs`), and the agent CLI. Free, no gate                   |
-| `/components`        | Mzizi Roots (the Rust components) first, then all 731 grouped by DNA node, with a Rust filter                                       |
+| `/components`        | Mzizi Roots (the Rust components) first, then all 732 grouped by DNA node, with a Rust filter                                       |
 | `/components/<name>` | One component: its Rust source first where there is one, then the React build, install command, deps, node, owner                   |
 | `/playground`        | Static, dated screenshots of React builds, each linked to its source. Says plainly that none of it is interactive                   |
 | `/architecture`      | The helix drawn — 8 nodes, 5 rungs, 6 strands, every covenant, live component counts                                                |

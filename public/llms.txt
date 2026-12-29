@@ -321,7 +321,7 @@ Versions on 2026-12-29 (read the registries before repeating one):
 
 - `mzizi-mcp` **0.33.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
   `io.github.mzizi-dev/mzizi-mcp`). It serves the three tools above.
-- Registry **4.81.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
+- Registry **4.82.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
   since 2026-11-17, with the same routes and responses; strict parity was 1669 of 1669
   against the previous TypeScript Worker.
 - Every signed-in product uses one header, sidebar, floating phone menu, and Profile and
