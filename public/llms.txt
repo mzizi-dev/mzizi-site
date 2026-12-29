@@ -319,7 +319,7 @@ Versions on 2026-12-29 (read the registries before repeating one):
 
 - `mzizi-mcp` **0.35.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
   `io.github.mzizi-dev/mzizi-mcp`). It serves the three tools above.
-- Registry **4.83.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
+- Registry **4.84.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
   since 2026-11-17, with the same routes and responses; strict parity was 1669 of 1669
   against the previous TypeScript Worker.
 - Every signed-in product uses one header, sidebar, floating phone menu, and Profile and
@@ -504,7 +504,7 @@ Seven engineering constraints:
 ## Public repositories
 
 - [mzizi-dev/mzizi](https://github.com/mzizi-dev/mzizi): the language, and Mzizi's main goal: the charter, the RFCs and LANGUAGE-TRACKER.md, the `mz` compiler front end that implements it, twelve primitives and an example service written in it, the benchmark harness and the pilot results. Rust. Public.
-- [mzizi-dev/mzizi-registry](https://github.com/mzizi-dev/mzizi-registry): the components built to support the language: the design system and component registry, including the Mzizi Roots Rust components (`mzizi-rs/`) and the component contracts (`contracts/`: a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 35 `@bundu/ui` app components; [docs](https://docs.mzizi.dev/patterns/dashboard-standard)). Its files are the source of the registry API; it holds no database.
+- [mzizi-dev/mzizi-registry](https://github.com/mzizi-dev/mzizi-registry): the components built to support the language: the design system and component registry, including the Mzizi Roots Rust components (`mzizi-rs/`) and the component contracts (`contracts/`: a versioned, machine-readable contract for each of the Mzizi Dashboard Standard's 57 `@bundu/ui` app components; [docs](https://docs.mzizi.dev/patterns/dashboard-standard)). Its files are the source of the registry API; it holds no database.
 - [mzizi-dev/mzizi-api](https://github.com/mzizi-dev/mzizi-api) (formerly `mzizi-api-gateway`): the registry API as a Rust (workers-rs) Cloudflare Worker, served since 2026-11-17, serving [api.mzizi.dev](https://api.mzizi.dev/v1) from the registry's files bundled at a pinned commit.
 - [mzizi-dev/mzizi-console](https://github.com/mzizi-dev/mzizi-console): the console — Astro chrome; live data loads in the browser today, and it keeps no database of its own. Decided, not built (mzizi-console#34): one Rust Worker serves Astro's output on the server, and any state it keeps goes in Cloudflare D1. Live at [app.mzizi.dev](https://app.mzizi.dev), behind AuthKit sign-in.
 - [mzizi-dev/mzizi-site](https://github.com/mzizi-dev/mzizi-site): this site, serving [mzizi.dev](https://mzizi.dev).
