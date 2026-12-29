@@ -202,9 +202,9 @@ for strand in ("Core guarantee", "Shipped", "Swappable", "Spine",
                "Genetic code", "Transcription"):
     check("architecture.html", f"strand “{strand}” rendered", strand in plain)
 
-# Real component counts, not placeholders: N2 holds 420, N6 holds 107.
+# Real component counts, not placeholders: N2 holds 420, N6 holds 109.
 check("architecture.html", "N2 shows its live count of 420", "420 components" in plain)
-check("architecture.html", "N6 shows its live count of 107", "107 components" in plain)
+check("architecture.html", "N6 shows its live count of 109", "109 components" in plain)
 check("architecture.html", f"the {EXPECTED_COMPONENTS} total is printed", str(EXPECTED_COMPONENTS) in plain)
 
 # The diagram is in the HTML, not drawn by a script.
