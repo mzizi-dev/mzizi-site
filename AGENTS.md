@@ -23,6 +23,7 @@ pnpm build            # emits dist/
 pnpm preview          # serve dist/ locally
 python3 scripts/verify-rendered.py dist    # what CI runs; see "The rendered-content gate" below
 python3 scripts/check-facts.py dist        # live upstream facts vs dist/; needs the network, not in required CI
+python3 scripts/check-facts.py --self-test # that script's own readers, no network and no build; in required CI
 ```
 
 CI runs, in order: `astro check`, `pnpm run lint`, `astro build`, a guard that the built
@@ -121,7 +122,9 @@ crates.io, and the `@nyuchi/` npm packages built in `agent-tools`).
   crate), the MCP Registry listing — and fails when the built site disagrees. While the
   Roots crates are on crates.io, it also fails on any page saying one is not. It needs the network, so it runs in
   the `Freshness` workflow (manual and daily), never in the required CI path. When it
-  fails, update the site from the upstream source, not the check.
+  fails, update the site from the upstream source, not the check. Its `--self-test` does run
+  in CI: change a page's markup or wording that the check reads and the self-test fails until
+  both agree. (A class added to the Rust section on 22 December blinded it for a week.)
 - Facts the build can read (component counts, crate states, npm versions) are read at
   build time. Facts it cannot (the language's test count, lines, commit) are written in
   `src/pages/index.astro`, `src/pages/language.astro` and `public/llms.txt`, and

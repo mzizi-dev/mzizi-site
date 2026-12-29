@@ -86,9 +86,9 @@ const cliVersion = cli.state === "published" ? cli.version : null;
 const CHARTER = "https://github.com/mzizi-dev/mzizi/blob/main/CHARTER.md";
 const TRACKER =
   "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md";
-// The language release the figures below were measured at, on 2026-12-22, from a
+// The language release the figures below were measured at, on 2026-12-29, from a
 // clone of its tag and not from the README. src/lib/progress.ts records how.
-const LANG_COMMIT = "52cc7c0";
+const LANG_COMMIT = "293761d";
 
 // ---------------------------------------------------------------------------
 // The bench's first paint, rendered at build time.
@@ -217,7 +217,7 @@ const direction = [
 
 // What Mzizi is measured against: the benchmark's question, not its answers.
 // Every family and pin is RFC-0009 §1 and §2; every state is benchmarks/arms/
-// at mzizi-dev/mzizi v0.24.0. "exists" means a directory under
+// at mzizi-dev/mzizi v0.35.0. "exists" means a directory under
 // benchmarks/arms/, "not added yet" means RFC-0009 proposes it and there is no
 // directory. Nothing here has a result; the results are benchmarks/results/.
 type Arm = {
@@ -371,7 +371,7 @@ const toolchain = [
         >
           {LANG_COMMIT}
         </a>
-        , v0.24.0. The check is re-implemented in this page's script so you can
+        , v0.35.0. The check is re-implemented in this page's script so you can
         play with it. Each step changes a size's class and its height together (
         <code>h-12</code> and 48 to <code>h-11</code> and 44): change the height
         alone and <code>mz check</code> stops first, with MZ0313, because the
@@ -468,7 +468,7 @@ const toolchain = [
           <strong>The language harness is the spine of the language.</strong>{" "}
           Every feature a program has registers an entry in the compiler, and on{" "}
           <code>main</code>, <code>mz harness definition</code> prints them as
-          JSON: 199 entries, 81 of them diagnostic codes, measured at v0.24.0 (
+          JSON: 212 entries, 90 of them diagnostic codes, measured at v0.35.0 (
           <code>{LANG_COMMIT}</code>); 49 codes are pending. Tests enforce that
           every code the compiler can emit has an entry (or, for a component's
           or a service's codes, is on a frozen pending list) and that every
@@ -582,15 +582,15 @@ const toolchain = [
 
     <ul class="figs">
       <li class="fig">
-        <b>742</b>
-        <span>tests, 32 suites (all pass)</span>
+        <b>783</b>
+        <span>tests, 33 suites (all pass)</span>
       </li>
       <li class="fig">
         <b>67</b>
         <span>contract clauses in the twelve primitives, all passing</span>
       </li>
       <li class="fig">
-        <b>35,315</b>
+        <b>38,160</b>
         <span>lines of Rust in the compiler</span>
       </li>
       <li class="fig">
@@ -604,9 +604,9 @@ const toolchain = [
         <a href={`https://github.com/mzizi-dev/mzizi/commit/${LANG_COMMIT}`}>
           <code>{LANG_COMMIT}</code>
         </a>{" "}
-        (<code>v0.24.0</code>), measured on 22 December 2026 on Linux. The 742
-        tests are the compiler's and the benchmark harness's, in 32 suites
-        (cargo's result blocks, 29 of them holding tests); none failed and none
+        (<code>v0.35.0</code>), measured on 29 December 2026 on Linux. The 783
+        tests are the compiler's and the benchmark harness's, in 33 suites
+        (cargo's result blocks, 30 of them holding tests); none failed and none
         was ignored. The benchmark runner's and probe's tests were not run, so
         the count is not comparable with the 771 this page gave before, for the
         whole workspace. The line count is the compiler's source. The clauses
@@ -1014,8 +1014,8 @@ const toolchain = [
     const resetBtn = document.getElementById("bench-reset");
     if (!srcEl || !termEl || !resetBtn) return;
 
-    // The real button.mz, lines 17-23 and 47-53 (mzizi-dev/mzizi v0.24.0,
-    // 52cc7c0). The class column is left out of the view; a
+    // The real button.mz, lines 17-23 and 47-53 (mzizi-dev/mzizi v0.35.0,
+    // 293761d). The class column is left out of the view; a
     // step stands for editing the class and the height together, since a
     // height that disagrees with its class is MZ0313 at check time.
     // The comment above the contract is left out of this abbreviated view only —

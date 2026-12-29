@@ -619,6 +619,10 @@ stale_patterns = {
     # The 771 tests in 38 suites at v0.13.0 (f9bea2b, Linux, 2026-11-12) replace the 767 in 35 measured at v0.12.0 on a Mac.
     r"<b>767</b>|\b767 tests in 35 suites\b|\(766 pass on a Mac\)":
         "the language's current figures are 771 tests in 38 suites (770 pass, 1 ignored; f9bea2b, Linux, 2026-11-12); 767 in 35 was the v0.12.0 Mac run",
+    # The v0.24.0 figures (52cc7c0) are the ones before a program could span files (v0.35.0, 293761d).
+    r"\b742 tests\b|<b[^>]*>742</b>|\b35,315\b|\b199 entries\b":
+        "the language's figures at v0.24.0 were 742 tests in 32 suites, 35,315 lines, 199 entries (52cc7c0); at v0.35.0, 783 tests in 33 suites, 38,160 lines, 212 entries (293761d)",
+    r"\b0015 and 0016 not merged\b": "RFC-0015 and RFC-0016 are on main since 26 December (#118, #123)",
     # The release tag existed from 18:03Z on 2026-10-08 (main-release.yml): no page says it does not.
     r"[Nn]o `?v0\.(9|12)\.0`? tag\b|no tag is named|tag existed on 2026-10-20": "the tags v0.9.0 and v0.12.0 exist (main-release.yml)",
     # Two pilots, as the count of pilots that have run (four have, since 2026-10-29).

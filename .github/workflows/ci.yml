@@ -74,6 +74,12 @@ jobs:
           python3 -c "import json; json.load(open('dist/.well-known/mcp.json'))"
           echo "all agent-facing surfaces present"
 
+      # The daily Freshness check reads the pages' markup and wording. This runs its
+      # readers on samples and on the page sources, with no network, so a pull
+      # request that rewords a page finds out here and not from a red daily run.
+      - name: The freshness check can still read the pages
+        run: python3 scripts/check-facts.py --self-test
+
       # The gate that `mzizi-console` did not have.
       #
       # That console shipped a page which was blank in a browser: the bundle
