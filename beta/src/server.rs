@@ -60,6 +60,10 @@ fn respond(status: StatusCode, asset: &Asset, head: bool) -> Response {
         header::REFERRER_POLICY,
         HeaderValue::from_static("strict-origin-when-cross-origin"),
     );
+    headers.insert(
+        "permissions-policy",
+        HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=()"),
+    );
     let page = asset.content_type.starts_with("text/html");
     if page {
         headers.insert(
