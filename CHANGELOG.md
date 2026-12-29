@@ -22,6 +22,15 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Security — stricter page headers, and two old packages gone (2026-12-29)
+
+Refs #50.
+
+- **Added, every page:** a `Content-Security-Policy` header. Only mzizi.dev itself may put a page in a frame, forms go nowhere else, and plugins are off. Nothing on a page looks or works differently. Limiting scripts is #218.
+- **Added, beta.mzizi.dev:** the `Permissions-Policy` header that mzizi.dev sends. No page can ask for the camera, the microphone, a location or a payment.
+- **Fixed:** the build no longer uses versions of `domutils` and `css-what` with known flaws, two of them high. They only ran while the site was built, never in a browser.
+- **Added:** security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. `pre-commit install` turns them on in a clone. They stop a secret or a new Semgrep finding before it is committed.
+
 ### Changed — the site and the beta show registry 4.84.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#913.

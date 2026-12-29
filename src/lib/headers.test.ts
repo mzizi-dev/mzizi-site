@@ -23,6 +23,12 @@ describe("public/_headers", () => {
     expect(lines.some((l) => l.startsWith("Permissions-Policy:"))).toBe(true);
   });
 
+  it("limits framing, forms, plugins and the base address", () => {
+    expect(lines).toContain(
+      "Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'",
+    );
+  });
+
   it("serves llms.txt as UTF-8, so its punctuation is readable", () => {
     const rule = lines.indexOf("/llms.txt");
     expect(rule).toBeGreaterThan(0);

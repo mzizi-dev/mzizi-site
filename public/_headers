@@ -7,12 +7,17 @@
 # Strict-Transport-Security: one year, and deliberately NOT includeSubDomains
 # or preload. Both are claims about every subdomain of mzizi.dev, and none of
 # them has been proven HTTPS-only. Add either only after that is proven.
+#
+# Content-Security-Policy: who may frame a page, where a form may go, no
+# plugins and no changed base address. It says nothing about scripts yet: that
+# needs a hash for each inline script (#218).
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'
 
 # Plain text carries no charset of its own, and a browser that has to guess
 # reads this file's dashes and arrows as Latin-1.
