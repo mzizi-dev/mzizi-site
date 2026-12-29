@@ -148,7 +148,7 @@ const benchTerm =
 const isList = [
   {
     what: "A programming language",
-    note: "Designed to be general-purpose. Today it can declare UI components, one kind of backend program (a service with HTTP routes and handlers, RFC-0011), and programs that compute (RFC-0013). In a program, Mzizi has expressions, bindings, functions, control flow, error handling, text operations, collections and records with methods, over int, float, bool, text and enums; the tracker marks those rows ✅ (C1–C10). On main it has no modules, standard library or concurrency yet (P1, P2, P9; LANGUAGE-TRACKER.md). Rust is its platform, the way JavaScript is TypeScript's: it is designed to lower to Rust, and today a service lowers to a local Rust + axum package and a program to a Rust package with no dependencies. Its goal is to be the language you choose instead of TypeScript, Python or C++.",
+    note: "Designed to be general-purpose. Today it can declare UI components, one kind of backend program (a service with HTTP routes and handlers, RFC-0011), and programs that compute (RFC-0013). In a program, Mzizi has expressions, bindings, functions, control flow, error handling, text operations, collections and records with methods, over int, float, bool, text and enums; the tracker marks those rows ✅ (C1–C10). On main it has no standard library or concurrency yet (P2, P9), and modules work in part (P1; LANGUAGE-TRACKER.md). Rust is its platform, the way JavaScript is TypeScript's: it is designed to lower to Rust, and today a service lowers to a local Rust + axum package and a program to a Rust package with no dependencies. Its goal is to be the language you choose instead of TypeScript, Python or C++.",
   },
   {
     what: "Syntax and a type system",
@@ -411,8 +411,8 @@ const toolchain = [
       </p>
       <p class="status-lead">
         <strong>Mzizi is not yet a working programming language.</strong> A
-        program computes (M1 is met); modules, a standard library and
-        concurrency are not built.{" "}
+        program computes (M1 is met) and can span files, in part; a standard
+        library and concurrency are not built.{" "}
         <a href={TRACKER}>
           <strong>What still has to be built</strong>
         </a>
@@ -453,14 +453,15 @@ const toolchain = [
           over <code>int</code>, <code>float</code>, <code>bool</code>,{" "}
           <code>text</code> and enums. The tracker marks C1–C10 ✅ on{" "}
           <code>main</code>, so M1, a language that computes, is met. On main it
-          has no modules, standard library or concurrency yet.{" "}
+          has no standard library or concurrency yet, and modules work in part:
+          a program's files import each other, and a component's do not.{" "}
           <a href={TRACKER}>
             <strong>What still has to be built</strong>
           </a>{" "}
           (<code>LANGUAGE-TRACKER.md</code>) is the one list, stacked against
           Python, Go, C++, TypeScript and Rust, with two milestones: M1, a
           language that computes (met), and M2, a working programming language.
-          M2 is not reached: it needs modules and a standard library first (
+          M2 is not reached: it needs whole modules and a standard library first (
           <a href="#toward-m2">in progress toward M2</a>, below).
         </p>
         <p>

@@ -22,6 +22,14 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the site shows registry 4.81.0, and says a program can span files (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#935, mzizi-dev/mzizi#110.
+
+- **Added, `/components`:** 20 new pages, which makes 731 components, 420 of them in N2 and 107 in N6. Among them are the parts of a pay page or a ticket checkout (`order-summary`, `payment-method-picker`, `payment-status` and `payment-receipt`), and the parts of a workspace and a chat.
+- **Changed, `/components`, `/ecosystem`, `/llms.txt` and beta.mzizi.dev:** the registry is 4.81.0, the Roots crates are 0.26.0 and the CLI is 0.18.0. Seventeen Roots components have Mzizi's own `render()`, fifteen of them unstyled. The registry has 102 component contracts, 54 of them for the Dashboard Standard. The doctrine's pillars, principles and constraints are the same as in 4.71.0.
+- **Fixed, the overview, `/language`, `/cli`, `/llms.txt` and beta.mzizi.dev:** they said Mzizi has no modules. Since the language's v0.35.0, on 28 December, the files of a program can import each other. Mzizi still has no standard library and no concurrency, and a component is still one file.
+
 ### Fixed — `/llms.txt` says the phone menu holds five places (2026-12-28)
 
 - **Fixed, `/llms.txt`:** the phone menu holds up to five places evenly, and one stands outside it only with `aside`, as in the registry since 4.70. It said four and a fifth beside them.

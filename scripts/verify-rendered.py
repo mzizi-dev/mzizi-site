@@ -28,7 +28,7 @@ DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 # The registry's own numbers. Kept here deliberately rather than read from the
 # API: if the corpus really grows, that is a change someone should make on
 # purpose, in a commit, with the number in the diff.
-EXPECTED_COMPONENTS = 711
+EXPECTED_COMPONENTS = 731
 EXPECTED_NODES = 8
 EXPECTED_RUNGS = 5
 EXPECTED_STRANDS = 6
@@ -176,7 +176,7 @@ body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("playground.ht
 check("playground.html", "says plainly it is not interactive", "Not interactive." in body)
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("observability.html")))
 check("observability.html", "links the console", "app.mzizi.dev" in body)
-check("observability.html", "shows the file-backed N2 count", "N2" in body and "415" in body)
+check("observability.html", "shows the file-backed N2 count", "N2" in body and "420" in body)
 
 # --- /architecture -------------------------------------------------------
 print("\narchitecture.html")
@@ -202,9 +202,9 @@ for strand in ("Core guarantee", "Shipped", "Swappable", "Spine",
                "Genetic code", "Transcription"):
     check("architecture.html", f"strand “{strand}” rendered", strand in plain)
 
-# Real component counts, not placeholders: N2 holds 415, N6 holds 94.
-check("architecture.html", "N2 shows its live count of 415", "415 components" in plain)
-check("architecture.html", "N6 shows its live count of 94", "94 components" in plain)
+# Real component counts, not placeholders: N2 holds 420, N6 holds 107.
+check("architecture.html", "N2 shows its live count of 420", "420 components" in plain)
+check("architecture.html", "N6 shows its live count of 107", "107 components" in plain)
 check("architecture.html", f"the {EXPECTED_COMPONENTS} total is printed", str(EXPECTED_COMPONENTS) in plain)
 
 # The diagram is in the HTML, not drawn by a script.
@@ -385,7 +385,8 @@ for rfc in ("RFC-0011-handlers.md", "RFC-0012-harness.md"):
 # a row named as missing turns ✅, or a row named as present is not on main.
 TRACKER = "https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md"
 PRESENT = "In a program, Mzizi has expressions, bindings, functions, control flow, error handling, text operations, collections and records with methods"
-MISSING = "no modules, standard library or concurrency yet"
+MISSING = "no standard library or concurrency yet"
+PARTLY = "modules work in part"
 status_panel = re.search(r'id="status".*?</section>', raw_index, re.S)
 check("index.html", "the status panel links the tracker as “What still has to be built”",
       status_panel is not None and f'href="{TRACKER}"' in status_panel.group(0)
@@ -395,6 +396,7 @@ check("language.html", "links the tracker as “What still has to be built”",
 language_plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
 for name, text in (("index.html", plain), ("language.html", language_plain), ("llms.txt", re.sub(r"\s+", " ", llms.replace("*", "")))):
     check(name, "says plainly what Mzizi does not have yet (LANGUAGE-TRACKER.md)", MISSING in text)
+    check(name, "says modules work in part (P1 🟡, on main since 28 December)", PARTLY in text)
     check(name, "says what a program has, and no more (LANGUAGE-TRACKER.md C1–C4, C7–C9)", PRESENT in text)
 # The backend slice (mzizi-dev/mzizi #29–#33): a service lowers, to a local
 # Rust + axum package, and nothing else does. The pages say exactly that.
@@ -596,8 +598,8 @@ stale_patterns = {
     # has no maps, sets or methods on records.
     r"text operations \(C6\) and collections \(C7\) are on\s*<?[^.]{0,20}staging|text and collections are on staging|C6 and C7 are on staging|\(C6\) and collections \(C7\) are on":
         "C7 and C8 are on main (#99, #101, #102); C6 is on main in part (#98)",
-    r"no modules, standard library, text operations, maps or sets, methods on records or concurrency":
-        "on main Mzizi has maps, sets and methods on records (C7, C8); text operations are partly built (C6)",
+    r"no modules, standard library":
+        "a program's files import each other on main since 28 December (P1 🟡, #203)",
     r"M1 still needs methods on records|M1 still needs collections, text operations and methods\s+on records|M1 still needs (the rest of )?text operations|Neither milestone is reached|Neither is reached":
         "M1 is met on main (v0.8.0); M2 is not reached (modules, a standard library)",
     # The 2026-10-08 figures on main before #104 (644 tests, 513 in the compiler,
