@@ -22,6 +22,12 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — the site and the beta show registry 4.84.0 (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#913.
+
+- **Changed, `/components`, `/ecosystem`, `/llms.txt` and beta.mzizi.dev:** the registry is 4.84.0, with 734 components (was 732) and 105 component contracts (was 103). `mzizi-icon-picker` and `mzizi-copy-button` are new. `/llms.txt` said the Dashboard Standard had 35 app components; it has 57.
+
 ### Changed — the site and the beta show registry 4.83.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#940.
