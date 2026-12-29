@@ -33,10 +33,10 @@ and a gitleaks scan.
 
 ### The rendered-content gate
 
-Strips every `<script>` from the built HTML and asserts the content is still there: 711
-component cards and 711 component pages (each with its source and install command, Rust
+Strips every `<script>` from the built HTML and asserts the content is still there: 732
+component cards and 732 component pages (each with its source and install command, Rust
 before React where there is Rust), the Roots list, the eight node titles, the five rung
-titles, the six strands, N2's count of 415, all 21 colour families by CSS variable,
+titles, the six strands, N2's count of 420, all 21 colour families by CSS variable,
 specific hex values, the landing page's Hero (with the contract bench as its media and
 the "Phase 0 · research prototype" badge) followed directly by the status panel, ahead of
 the components, and no "faster", "better than" or "outperform" on it, that no page hydrates
@@ -67,7 +67,7 @@ still has to be built", RFC-0011 and RFC-0012 are in every RFC list, and the lan
 `/language` and `llms.txt` say plainly what a program has ("In a program, Mzizi has
 expressions, bindings, functions, control flow, error handling, collections and records with
 methods", tracker C1–C10)
-and what Mzizi has none of yet (modules, a standard library, concurrency). `check-facts.py` reads the tracker, the charter's version
+what Mzizi has none of yet (a standard library, concurrency) and what works in part (modules). `check-facts.py` reads the tracker, the charter's version
 and `benchmarks/arms/`, and fails when a missing row turns ✅, a present row is not on
 `main`, or a charter version or an arm's state no longer matches upstream.
 

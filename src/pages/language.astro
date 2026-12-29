@@ -238,7 +238,7 @@ const rfcs = [
   {
     id: "RFC-0014",
     file: "RFC-0014-tier2.md",
-    what: "Tier 2, the design of modules and imports across files (P1), the standard library as a closed list (P2), lowering and runnable builds (P3, P4), errors mapped back to .mz (P5) and Rust crates through an exact pin (P6). A draft (#111), on main since 20 October 2026; the owner decided 7 of its 19 questions on 25 December (#202). Designed, not built: mz check does not accept import, module, public or extern today, and no test reads the draft.",
+    what: "Tier 2, the design of modules and imports across files (P1), the standard library as a closed list (P2), lowering and runnable builds (P3, P4), errors mapped back to .mz (P5) and Rust crates through an exact pin (P6). A draft (#111), on main since 20 October 2026; the owner decided 7 of its 19 questions on 25 December (#202). Built in part since 28 December (#203): module files, import, public and qualified names in a program, and rustc errors mapped back to the module they came from. The standard library, Rust crates and extern are designed, not built.",
   },
   {
     id: "RFC-0017",
@@ -448,8 +448,10 @@ const arms = [
           error handling, text operations, collections and records with methods,
           over <code>int</code>, <code>float</code>, <code>bool</code>,{" "}
           <code>text</code> and enums: the tracker marks C1–C10 ✅ on{" "}
-          <code>main</code>, so M1 is met. On main it has no modules, standard
-          library or concurrency yet. No component lowers to Rust.{" "}
+          <code>main</code>, so M1 is met. On main it has no standard library or
+          concurrency yet, and modules work in part: a program's files import
+          each other with <code>import</code> and <code>public</code>, and a
+          component's do not. No component lowers to Rust.{" "}
           <a href={TRACKER}>
             <code>LANGUAGE-TRACKER.md</code>
           </a>{" "}
@@ -510,9 +512,11 @@ const arms = [
         wait on, then lowering, errors mapped back to <code>.mz</code> and Rust
         crate interop (P3–P6). In{" "}
         <a href="https://github.com/mzizi-dev/mzizi/pull/202">#202</a>, on 25
-        December, the owner decided how modules and Rust crates will work.
-        Neither is on <code>main</code>, and the tracker marks P1 and P2 ❌.
-        Nothing in the second column below is in Mzizi today.
+        December, the owner decided how modules and Rust crates will work. A
+        first slice of modules is on <code>main</code> since 28 December (
+        <a href="https://github.com/mzizi-dev/mzizi/pull/203">#203</a>): the
+        tracker marks P1 and P5 🟡, and P2 ❌. What the second column below
+        lists is not in Mzizi yet.
       </p>
 
       <Progress />

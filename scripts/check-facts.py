@@ -203,16 +203,16 @@ if charter:
 # fails until it is rewritten.
 tracker = upstream("the language's LANGUAGE-TRACKER.md", lambda: fetch(LANGUAGE_TRACKER))
 PRESENT = "In a program, Mzizi has expressions, bindings, functions, control flow, error handling, text operations, collections and records with methods"
-MISSING = "no modules, standard library or concurrency yet"
+MISSING = "no standard library or concurrency yet"
+PARTLY = "modules work in part"
 if tracker:
     rows = dict(re.findall(r"^\|\s*([A-Z]\d+)\s*\|[^|]*\|\s*(✅|🟡|📝|❌)\s*\|", tracker, re.M))
     # C1 expressions, C2 bindings, C3 functions, C4 control flow, C7 collections,
         # C8 records and methods, C9 error handling, C6 text operations (the program's rows that are on main).
     present = {"C1": "expressions", "C2": "bindings", "C3": "functions", "C4": "control flow",
                "C6": "text operations", "C7": "collections", "C8": "records and methods", "C9": "error handling"}
-    # P1 modules, P2 standard library, P9 concurrency: none of them built.
-    
-    absent_rows = {"P1": "modules", "P2": "standard library", "P9": "concurrency"}
+    # P2 standard library, P9 concurrency: neither is built. P1 modules is partly built.
+    absent_rows = {"P2": "standard library", "P9": "concurrency"}
     check("the tracker has every row the site's sentences name", all(r in rows for r in (*present, *absent_rows, "C6")),
           ", ".join(r for r in (*present, *absent_rows, "C6") if r not in rows))
     # The sentence says a row is missing: it must not be ✅ (or 🟡 for P-rows).
@@ -225,6 +225,9 @@ if tracker:
         check(f"{name} says Mzizi has {MISSING}", MISSING in pages[name])
         check(f"{name}'s list of what Mzizi lacks matches the tracker", not turned,
               f"the tracker has {', '.join(turned)} not ❌" if turned else "")
+        check(f"{name} says {PARTLY}, as the tracker does (P1 🟡)", (PARTLY in pages[name]) == (rows.get("P1") == "🟡"),
+              f"the tracker has P1 {rows.get('P1')}")
+        check(f"{name} does not say Mzizi has no modules", "no modules" not in pages[name])
         has = PRESENT in pages[name]
         check(f"{name} says “{PRESENT}”", has)
         check(f"{name}'s list of what a program has matches the tracker", not (has and absent),
