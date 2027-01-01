@@ -305,6 +305,9 @@
   .mt-5 {
     margin-top: 1.3125rem;
   }
+  .mt-\[11px\] {
+    margin-top: 11px;
+  }
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * 0.5);
   }
@@ -437,9 +440,17 @@
     width: 18px;
     height: 18px;
   }
+  .size-\[19px\] {
+    width: 19px;
+    height: 19px;
+  }
   .size-\[23px\] {
     width: 23px;
     height: 23px;
+  }
+  .size-\[33px\] {
+    width: 33px;
+    height: 33px;
   }
   .size-\[45px\] {
     width: 45px;
@@ -479,6 +490,9 @@
   }
   .h-\[1em\] {
     height: 1em;
+  }
+  .h-\[36px\] {
+    height: 36px;
   }
   .h-\[calc\(100\%-2px\)\] {
     height: calc(100% - 2px);
@@ -588,6 +602,9 @@
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .flex-col {
     flex-direction: column;
   }
@@ -661,8 +678,14 @@
   .gap-x-3 {
     column-gap: calc(var(--spacing) * 3);
   }
+  .gap-x-\[17px\] {
+    column-gap: 17px;
+  }
   .gap-y-2 {
     row-gap: 0.5625rem;
+  }
+  .gap-y-\[15px\] {
+    row-gap: 15px;
   }
   .truncate {
     overflow: hidden;
@@ -740,6 +763,10 @@
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
+  }
+  .border-b-\[3px\] {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 3px;
   }
   .border-dashed {
     --tw-border-style: dashed;
@@ -924,6 +951,9 @@
   .p-\[3px\] {
     padding: 3px;
   }
+  .p-\[9px\] {
+    padding: 9px;
+  }
   .p-\[17px\] {
     padding: 17px;
   }
@@ -984,8 +1014,14 @@
   .pt-\[env\(safe-area-inset-top\,0px\)\] {
     padding-top: env(safe-area-inset-top,0px);
   }
+  .pb-1\.5 {
+    padding-bottom: calc(var(--spacing) * 1.5);
+  }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-px {
+    padding-bottom: 1px;
   }
   .pl-\[6px\] {
     padding-left: 6px;
@@ -1947,6 +1983,10 @@
   }
   :is(:where(.group\/tabs-list)[data-variant="line"] .group-data-\[variant\=line\]\/tabs-list\:data-active\:bg-transparent)[data-state="active"], :is(:where(.group\/tabs-list)[data-variant="line"] .group-data-\[variant\=line\]\/tabs-list\:data-active\:bg-transparent)[data-active]:not([data-active="false"]) {
     background-color: transparent;
+  }
+  :is(:where(.group\/tabs-list)[data-variant="line"] .group-data-\[variant\=line\]\/tabs-list\:data-active\:shadow-none)[data-state="active"], :is(:where(.group\/tabs-list)[data-variant="line"] .group-data-\[variant\=line\]\/tabs-list\:data-active\:shadow-none)[data-active]:not([data-active="false"]) {
+    --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   :is(:is(:where(.group\/tabs-list)[data-variant="line"] .group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100)[data-state="active"], :is(:where(.group\/tabs-list)[data-variant="line"] .group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100)[data-active]:not([data-active="false"]))::after {
     content: var(--tw-content);
