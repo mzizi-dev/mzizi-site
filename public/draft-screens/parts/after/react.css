@@ -2360,6 +2360,10 @@
   --exp-protea-ui: #d34998;
   --exp-protea-aa: #932464;
   --exp-protea-text: #8f2361;
+  --shade-bytes: #4340ac;
+  --shade-transport: #74572f;
+  --shade-calendar: #8d314e;
+  --shade-artifacts: #872b80;
   --pitch: #fafafa;
   --void: #f8f8f7;
   --base: #f3f3f1;
@@ -2427,6 +2431,8 @@
   --sidebar-ring: var(--ring);
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #ffffff;
   --surface-qr: #ffffff;
   --on-surface-qr: #0e0d0c;
   --status-success: var(--mineral-malachite);
@@ -2823,6 +2829,10 @@
   --exp-protea-ui: #ca3188;
   --exp-protea-aa: #f1c4dd;
   --exp-protea-text: #f1c4dd;
+  --shade-bytes: #add5fa;
+  --shade-transport: #f5d364;
+  --shade-calendar: #f0c6d0;
+  --shade-artifacts: #eac6e5;
   --pitch: #050505;
   --void: #080807;
   --base: #0e0d0c;
@@ -2890,6 +2900,8 @@
   --sidebar-ring: var(--ring);
   --app-accent: var(--brand-accent);
   --app-accent-foreground: var(--brand-accent-foreground);
+  --shared: var(--heritage-hematite-text);
+  --shared-foreground: #0e0d0c;
   --status-success: var(--mineral-malachite);
   --status-success-container: var(--mineral-malachite-container);
   --status-success-on-container: var(--mineral-malachite-on-container);
@@ -3314,10 +3326,6 @@
   --primary: var(--mineral-sodalite-aa);
   --ring: var(--mineral-cobalt-aa);
 }
-[data-brand="news"] {
-  --primary: var(--mineral-cobalt-aa);
-  --ring: var(--mineral-cobalt-aa);
-}
 [data-brand="events"], [data-brand="nhimbe"] {
   --primary: var(--mineral-malachite-aa);
   --ring: var(--mineral-cobalt-aa);
@@ -3326,28 +3334,98 @@
   --primary: var(--mineral-gold-aa);
   --ring: var(--mineral-cobalt-aa);
 }
-[data-brand="weather"] {
-  --primary: var(--mineral-cobalt-aa);
+[data-brand="lingo"] {
+  --primary: var(--exp-storm-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="campfire"] {
+  --primary: var(--exp-ember-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="bytes"] {
+  --primary: var(--shade-bytes);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="novels"] {
+  --primary: var(--heritage-indigo-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="places"] {
+  --primary: var(--mineral-tanzanite-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="transport"] {
+  --primary: var(--shade-transport);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="planner"] {
+  --primary: var(--exp-protea-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="wallet"] {
+  --primary: var(--heritage-savanna-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="pulse"] {
+  --primary: var(--mineral-tanzanite-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="health"] {
+  --primary: var(--exp-fern-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="circles"] {
+  --primary: var(--mineral-terracotta-aa);
   --ring: var(--mineral-cobalt-aa);
 }
 [data-brand="kweli"] {
-  --primary: var(--mineral-malachite-aa);
+  --primary: var(--mineral-tanzanite-aa);
   --ring: var(--mineral-cobalt-aa);
 }
 [data-brand="learning"] {
   --primary: var(--mineral-gold-aa);
   --ring: var(--mineral-cobalt-aa);
 }
-[data-brand="circles"] {
-  --primary: var(--mineral-tanzanite-aa);
+[data-brand="news"] {
+  --primary: var(--mineral-cobalt-aa);
   --ring: var(--mineral-cobalt-aa);
-  --brand-accent: var(--mineral-terracotta-aa);
+}
+[data-brand="weather"] {
+  --primary: var(--heritage-river-aa);
+  --ring: var(--mineral-cobalt-aa);
 }
 [data-brand="bundu-family"] {
   --primary: var(--heritage-baobab-aa);
   --ring: var(--mineral-cobalt-aa);
 }
+[data-brand="jobs"] {
+  --primary: var(--heritage-kalahari-aa);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="calendar"] {
+  --primary: var(--shade-calendar);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-brand="artifacts"] {
+  --primary: var(--shade-artifacts);
+  --ring: var(--mineral-cobalt-aa);
+}
+[data-shared-part] {
+  --primary: var(--shared);
+  --primary-foreground: var(--shared-foreground);
+}
 @layer components {
+  :root {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+    }
+  }
   [data-slot="button"] {
     position: relative;
     min-height: min(var(--control-floor), var(--size-control-sm));
