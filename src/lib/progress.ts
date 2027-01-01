@@ -17,7 +17,7 @@
  *   tests), none failed or ignored. The benchmark runner and probe crates were
  *   not run: they need three crates from crates.io, the other two need none. So
  *   783 is not comparable with the 771 this site gave for the whole workspace at
- *   v0.13.0. `compiler/src` is 38,160 lines. `mz harness definition` gives 212
+ *   v0.13.0. `compiler/src` is 38,170 lines at v0.37.0. `mz harness definition` gives 212
  *   entries, 90 of them diagnostic codes (54 `MZ09xx`, 9 `MZ10xx`, 27 shared), and 49 pending.
  *   Every example with an `.expected` file (13) printed exactly that file.
  *   `mz contract primitives` ran 67 clauses over 12 primitives, none failed.

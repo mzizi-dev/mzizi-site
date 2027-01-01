@@ -28,7 +28,7 @@ DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 # The registry's own numbers. Kept here deliberately rather than read from the
 # API: if the corpus really grows, that is a change someone should make on
 # purpose, in a commit, with the number in the diff.
-EXPECTED_COMPONENTS = 734
+EXPECTED_COMPONENTS = 741
 EXPECTED_NODES = 8
 EXPECTED_RUNGS = 5
 EXPECTED_STRANDS = 6
@@ -202,8 +202,8 @@ for strand in ("Core guarantee", "Shipped", "Swappable", "Spine",
                "Genetic code", "Transcription"):
     check("architecture.html", f"strand “{strand}” rendered", strand in plain)
 
-# Real component counts, not placeholders: N2 holds 420, N6 holds 109.
-check("architecture.html", "N2 shows its live count of 420", "420 components" in plain)
+# Real component counts, not placeholders: N2 holds 422, N6 holds 109.
+check("architecture.html", "N2 shows its live count of 422", "422 components" in plain)
 check("architecture.html", "N6 shows its live count of 109", "109 components" in plain)
 check("architecture.html", f"the {EXPECTED_COMPONENTS} total is printed", str(EXPECTED_COMPONENTS) in plain)
 
