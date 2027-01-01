@@ -207,7 +207,7 @@ export const onMain: Item[] = [
     text: "One kind of backend program: a service with HTTP routes and handlers. mz contract runs it in process; mz build lowers it to a local Rust + axum package, which CI compiles, tests and serves.",
   },
   {
-    text: "The toolchain: mz check (with --agent, NDJSON diagnostics), mz fix, mz contract, mz outline, mz ir and mz hash, mz build (a service or a program), mz run and mz harness. 783 tests in 33 suites in the compiler and the benchmark harness, measured at main (293761d, v0.35.0) on Linux on 29 December 2026, and all passed. The benchmark runner's and probe's tests were not run, so the count is not comparable with the 771 this site gave for the whole workspace at v0.13.0. compiler/src is 38,160 lines.",
+    text: "The toolchain: mz check (with --agent, NDJSON diagnostics), mz fix, mz contract, mz outline, mz ir and mz hash, mz build (a service or a program), mz run and mz harness. 783 tests in 33 suites in the compiler and the benchmark harness, measured at main (293761d, v0.35.0) on Linux on 29 December 2026, and all passed. The benchmark runner's and probe's tests were not run, so the count is not comparable with the 771 this site gave for the whole workspace at v0.13.0. compiler/src is 38,170 lines at v0.37.0.",
   },
   {
     text: "A performance suite against hand-written Rust (benchmarks/perf): four programs, each with a Rust reference built with and without overflow checks. CI checks only that all three print the same output; no timing is gated or committed, and no overflow check is removed yet.",
