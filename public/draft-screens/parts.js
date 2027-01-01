@@ -71,16 +71,21 @@ function fit(row, again = false) {
   else row.style.removeProperty("--tab-room");
   bring(row, chosen);
 }
+var lettering = false;
 function setupTabRows() {
   for (const row of fresh(TAB_ROWS)) {
     fit(row);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => fit(row)).observe(row);
-    document.fonts?.ready.then(() => fit(row, true));
     row.addEventListener("focusin", (e) => {
       const tab = e.target.closest(TAB);
       if (tab?.matches(":focus-visible")) bring(row, tab);
     });
   }
+  if (lettering) return;
+  lettering = true;
+  document.fonts?.addEventListener("loadingdone", () => {
+    for (const row of document.querySelectorAll(TAB_ROWS)) fit(row, true);
+  });
 }
 var off = (tab) => tab.getAttribute("aria-disabled") === "true";
 function setupTabs() {
