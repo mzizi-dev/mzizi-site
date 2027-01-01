@@ -5,7 +5,7 @@
  * Three things, in the order that matters to the language:
  *   1. `mz`, the compiler that implements the language. It is toolchain,
  *      not the language itself. Ships in @nyuchi/mzizi-cli.
- *   2. Installing components. React through `npx shadcn add`; Rust read from
+ *   2. Installing components. `mz add` first; React also through `npx shadcn add`; Rust read from
  *      `/v1/rs`; `mz add` (React and Rust from `@nyuchi/mzizi-cli` 0.6.0,
  *      Astro from 0.7.0).
  *   3. `fundi`, the agent CLI in the same package.
@@ -26,7 +26,7 @@ import {
   rustCrates,
   rustCrateStates,
   npmStatus,
-  installCommand,
+  shadcnCommand,
   builtAt,
   CANONICAL_BASE,
 } from "../lib/registry";
@@ -66,7 +66,7 @@ const crateExamples = crates.slice(0, 2).map(({ name, components }) => ({
 }));
 const installerShipped =
   cli.state === "published" && atLeast(cli.version, INSTALLER_SINCE);
-// `--target astro` shipped in 0.7.0: it installs a component's pure `.astro`
+// The Astro type shipped in 0.7.0: it installs a component's pure `.astro`
 // from `/v1/astro/<name>`. Before that the CLI refused Astro projects.
 const ASTRO_SINCE = "0.7.0";
 const astroShipped =
@@ -241,58 +241,6 @@ const mzCommands = [
   <section class="split">
     <h2 id="install">Installing components</h2>
     <div class="split-body">
-      <h3>Rust (Mzizi Roots)</h3>
-      <div class="prose">
-        <p>
-          {rustCount} components have a Rust implementation. Each one's source
-          is served at:
-        </p>
-      </div>
-      <code class="cmd lead">curl {CANONICAL_BASE}/rs/&lt;name&gt;</code>
-      <div class="prose">
-        <p>
-          Each document names the crate its component ships in, and the crate is
-          the install path, not the source. The crates the documents name today:
-        </p>
-      </div>
-      <RustCrates crates={crates} />
-      <div class="prose">
-        <p>
-          {!allPublished && (
-            <>
-              Until a crate is published, build against the source from the API
-              or from{" "}
-              <a href="https://github.com/mzizi-dev/mzizi-registry/tree/main/mzizi-rs">
-                <code>mzizi-registry/mzizi-rs</code>
-              </a>
-              .
-            </>
-          )}{" "}
-          <code>npx shadcn add</code> cannot install a Rust document: it rejects
-          the schema.
-        </p>
-        <p>
-          The <a href="/components#roots">Roots list</a> shows every component
-          with a Rust implementation.
-        </p>
-      </div>
-
-      <h3>React</h3>
-      <div class="prose">
-        <p>
-          Every component's React (TSX) build installs with shadcn, from its
-          absolute URL. Always the full URL: a bare name resolves against
-          shadcn's own registry and installs a different component.
-        </p>
-      </div>
-      <code class="cmd lead">
-        npx shadcn@latest add{" "}
-        <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
-      </code>
-      <p class="prose">
-        For example: <code>{installCommand("button")}</code>
-      </p>
-
       <h3 id="mzizi-add">
         <code>mz add</code>: {astroShipped ? "every target" : "React and Rust"},
         one command
@@ -315,14 +263,14 @@ const mzCommands = [
           )}{" "}
           It detects whether a project is{" "}
           {astroShipped ? "React, Rust or Astro" : "React or Rust"} (
-          <code>--target</code> overrides), resolves registry dependencies by
+          <code>--type</code> overrides), resolves registry dependencies by
           absolute URL, and refuses what it cannot install honestly rather than
           guessing. No API key and no sign-in.
         </p>
         <ul>
           <li>
             <strong>React:</strong> writes the TSX files and names the npm
-            dependencies, as <code>npx shadcn add</code> would.
+            dependencies for you to install.
           </li>
           <li>
             <strong>Rust:</strong> copies no <code>.rs</code> files, because a
@@ -363,14 +311,14 @@ const mzCommands = [
               </>
             ) : cli.state === "unknown" ? (
               <>
-                <strong>Astro:</strong> <code>--target astro</code> ships from{" "}
+                <strong>Astro:</strong> <code>--type astro</code> ships from{" "}
                 <code>{ASTRO_SINCE}</code>; npm could not be checked when this
                 page was built, so this page cannot say whether the latest has
                 it.
               </>
             ) : (
               <>
-                <strong>Astro:</strong> <code>--target astro</code> ships from{" "}
+                <strong>Astro:</strong> <code>--type astro</code> ships from{" "}
                 <code>{ASTRO_SINCE}</code>, which npm did not have when this
                 page was built; earlier versions refuse an Astro project.
               </>
@@ -381,6 +329,59 @@ const mzCommands = [
       <code class="cmd lead">npx @nyuchi/mzizi-cli add button --dry-run</code>
       <code class="cmd lead">npm install --global @nyuchi/mzizi-cli</code>
       <code class="cmd lead">cargo install mzizi-cli --locked</code>
+
+      <h3>Rust (Mzizi Roots)</h3>
+      <div class="prose">
+        <p>
+          {rustCount} components have a Rust implementation. Each one's source
+          is served at:
+        </p>
+      </div>
+      <code class="cmd lead">curl {CANONICAL_BASE}/rs/&lt;name&gt;</code>
+      <div class="prose">
+        <p>
+          Each document names the crate its component ships in, and the crate is
+          the install path, not the source. The crates the documents name today:
+        </p>
+      </div>
+      <RustCrates crates={crates} />
+      <div class="prose">
+        <p>
+          {!allPublished && (
+            <>
+              Until a crate is published, build against the source from the API
+              or from{" "}
+              <a href="https://github.com/mzizi-dev/mzizi-registry/tree/main/mzizi-rs">
+                <code>mzizi-registry/mzizi-rs</code>
+              </a>
+              .
+            </>
+          )}{" "}
+          <code>npx shadcn add</code> cannot install a Rust document: it rejects
+          the schema.
+        </p>
+        <p>
+          The <a href="/components#roots">Roots list</a> shows every component
+          with a Rust implementation.
+        </p>
+      </div>
+
+      <h3>React, with the shadcn CLI</h3>
+      <div class="prose">
+        <p>
+          A project that already installs everything with shadcn can keep doing
+          so. It writes the React (TSX) build only. Always the full URL: a bare
+          name resolves against shadcn's own registry and installs a different
+          component.
+        </p>
+      </div>
+      <code class="cmd lead">
+        npx shadcn@latest add{" "}
+        <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
+      </code>
+      <p class="prose">
+        For example: <code>{shadcnCommand("button")}</code>
+      </p>
     </div>
   </section>
 

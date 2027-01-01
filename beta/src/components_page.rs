@@ -209,10 +209,8 @@ pub fn body(
         if all_published { "" } else { ", and refuses while the crate is unpublished" }
     ));
 
-    b.push_str("<section class=\"split\"><h2>Every component</h2><div class=\"split-body\"><p class=\"prose\">The React build of any component installs with shadcn:</p>");
-    b.push_str(&format!(
-        "<code class=\"cmd lead\">npx shadcn@latest add <span class=\"flag\">{CANONICAL_BASE}/ui/&lt;name&gt;</span></code>"
-    ));
+    b.push_str("<section class=\"split\"><h2>Every component</h2><div class=\"split-body\"><p class=\"prose\">One command adds any of them. It writes the Astro or React build that fits your project, or names the crate in a Rust one:</p>");
+    b.push_str("<code class=\"cmd lead\">npx @nyuchi/mzizi-cli add <span class=\"flag\">&lt;name&gt;</span></code>");
     let stat = |n: usize, label: &str| {
         format!(
             "<li><span class=\"stat-value\">{n}</span><span class=\"stat-label\">{label}</span></li>"
@@ -296,8 +294,14 @@ pub fn body(
             } else {
                 format!("<ul class=\"badges\">{}</ul>", categories.concat())
             };
+            // The base layer and the theme are a setup, not a component: mz has no installer for them.
+            let install = if t == "base" || t == "theme" {
+                format!("npx shadcn@latest add {CANONICAL_BASE}/ui/{}", e(name))
+            } else {
+                format!("npx @nyuchi/mzizi-cli add {}", e(name))
+            };
             b.push_str(&format!(
-                "<article class=\"component\" data-component data-type=\"{t}\"{}>{preview}<header><h3><a href=\"{MZIZI_DEV}/components/{n}\">{n}</a><span class=\"title\">{}</span></h3>{}{}</header><p>{}</p>{categories}<code class=\"cmd\">npx shadcn@latest add {CANONICAL_BASE}/ui/{n}</code></article>",
+                "<article class=\"component\" data-component data-type=\"{t}\"{}>{preview}<header><h3><a href=\"{MZIZI_DEV}/components/{n}\">{n}</a><span class=\"title\">{}</span></h3>{}{}</header><p>{}</p>{categories}<code class=\"cmd\">{install}</code></article>",
                 if rusty { " data-rust=\"1\"" } else { "" },
                 e(s(item, "title")),
                 if rusty { badge("Rust", "info") } else { String::new() },

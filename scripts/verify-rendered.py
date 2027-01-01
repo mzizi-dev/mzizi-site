@@ -70,7 +70,7 @@ cards = count(r"<article class=\"component\"", body)
 check("components.html", f"{EXPECTED_COMPONENTS} component cards in the HTML",
       cards == EXPECTED_COMPONENTS, f"found {cards}")
 
-installs = count(r"npx shadcn@latest add https://api\.mzizi\.dev/v1/ui/", body)
+installs = count(r"npx (?:@nyuchi/mzizi-cli add|shadcn@latest add https://api\.mzizi\.dev/v1/ui/)", body)
 check("components.html", "one install command per component",
       installs >= EXPECTED_COMPONENTS, f"found {installs}")
 
@@ -113,8 +113,10 @@ for page in detail_pages:
     body = text_without_scripts(rel, quiet=True)
     if "<pre><code>" not in body and "ships no source file" not in body:
         check(rel, "renders its source, or says it has none", False)
-    if "npx shadcn@latest add https://api.mzizi.dev/v1/ui/" not in body:
-        check(rel, "prints its React install command", False)
+    # mz add, or the shadcn line for the base layer and the theme, which mz has no installer for.
+    name = page.name.removesuffix(".html")
+    if f"npx @nyuchi/mzizi-cli add {name}" not in body and f"npx shadcn@latest add https://api.mzizi.dev/v1/ui/{name}" not in body:
+        check(rel, "prints its install command", False)
     rust_at = body.find("Mzizi Roots: the Rust implementation")
     if rust_at >= 0:
         rust_pages += 1
@@ -154,7 +156,8 @@ if skill_pages:
 # --- /cli, /playground, /observability -----------------------------------
 print("\ncli, playground, observability")
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("cli.html")))
-check("cli.html", "the React install path", "npx shadcn@latest add https://api.mzizi.dev/v1/ui/" in body)
+check("cli.html", "mz add comes before the shadcn path",
+      0 <= body.find("npx @nyuchi/mzizi-cli add") < body.find("npx shadcn@latest add https://api.mzizi.dev/v1/ui/"))
 check("cli.html", "the Rust path", "/v1/rs/<name>" in body)
 check("cli.html", "mz add names the release it ships in",
       "mz add" in body and "@nyuchi/mzizi-cli" in body and "0.6.0" in body)

@@ -25,6 +25,7 @@ import {
   byNode,
   shortType,
   installCommand,
+  MZ_ADD,
   rustCrates,
   rustCrateStates,
   builtAt,
@@ -135,11 +136,11 @@ const typeCounts = [
     <h2>Every component</h2>
     <div class="split-body">
       <p class="prose">
-        The React build of any component installs with shadcn:
+        One command adds any of them. It writes the Astro or React build that
+        fits your project, or names the crate in a Rust one:
       </p>
       <code class="cmd lead">
-        npx shadcn@latest add{" "}
-        <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
+        {MZ_ADD} <span class="flag">&lt;name&gt;</span>
       </code>
 
       <ul class="stats">
@@ -291,7 +292,7 @@ const typeCounts = [
                   ))}
                 </ul>
               )}
-              <code class="cmd">{installCommand(item.name)}</code>
+              <code class="cmd">{installCommand(item)}</code>
             </article>
           ))}
         </div>
