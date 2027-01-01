@@ -6126,6 +6126,10 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
     padding-inline: 0.4375rem;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & [data-slot="message-box-end"] > :not([data-slot="message-box-send"], [data-slot="message-box-stop"]) ~ [data-slot="message-box-send"] {
+    display: none;
   }
 }
 [data-slot="mzizi-pick-list"] {
