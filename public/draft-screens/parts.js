@@ -34,7 +34,7 @@ function place(row, tab) {
   const inset = tab ? Number.parseFloat(getComputedStyle(tab).paddingLeft) || 0 : 0;
   const fade = 1.75 * rem();
   const at = tab?.getBoundingClientRect();
-  const near = Math.max(8, (last - first) * 0.03);
+  const near = Math.min(Math.max(8, (last - first) * 0.03), (last - first) / 2);
   const keep = (by) => by > last - near ? last : by < first + near ? first : by;
   const middle = keep(
     at ? at.left + at.width / 2 - (box.left + box.width / 2) : first
