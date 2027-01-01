@@ -284,6 +284,9 @@
   .mx-2 {
     margin-inline: 0.5625rem;
   }
+  .mx-auto {
+    margin-inline: auto;
+  }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
@@ -951,8 +954,8 @@
   .p-\[3px\] {
     padding: 3px;
   }
-  .p-\[9px\] {
-    padding: 9px;
+  .p-\[7px\] {
+    padding: 7px;
   }
   .p-\[17px\] {
     padding: 17px;
