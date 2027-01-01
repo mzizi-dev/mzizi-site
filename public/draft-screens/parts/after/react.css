@@ -606,6 +606,9 @@
   .min-h-16 {
     min-height: 4.125rem;
   }
+  .min-h-\[36px\] {
+    min-height: 36px;
+  }
   .min-h-\[45px\] {
     min-height: 45px;
   }
@@ -1142,6 +1145,9 @@
   }
   .px-\[7px\] {
     padding-inline: 7px;
+  }
+  .px-\[9px\] {
+    padding-inline: 9px;
   }
   .px-\[14px\] {
     padding-inline: 14px;
