@@ -7029,3 +7029,5 @@ a[data-slot="plugin-text"] {
 .desk .h-svh,.desk .min-h-svh{height:832px;min-height:0}
 /* Words people read in a chat are body size. */
 [data-slot="mzizi-message-bubble"] [class*="text-sm"][class*="leading-relaxed"]{font-size:1.0625rem;line-height:1.5}
+
+.dark{--hero-tint:14%}
