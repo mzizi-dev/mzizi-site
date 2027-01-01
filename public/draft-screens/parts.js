@@ -34,10 +34,12 @@ function place(row, tab) {
   const inset = tab ? Number.parseFloat(getComputedStyle(tab).paddingLeft) || 0 : 0;
   const fade = 1.75 * rem();
   const at = tab?.getBoundingClientRect();
-  const keep = (by) => Math.min(last, Math.max(first, by));
+  const near = Math.max(8, (last - first) * 0.03);
+  const keep = (by) => by > last - near ? last : by < first + near ? first : by;
   const middle = keep(
     at ? at.left + at.width / 2 - (box.left + box.width / 2) : first
   );
+  if (last - first < 4) return { by: middle, missed: 1 };
   let best = { by: middle, missed: 3 };
   for (let step = 0; step <= box.width / 2; step += 4) {
     for (const by of at ? [keep(middle - step), keep(middle + step)] : [middle]) {
@@ -47,8 +49,8 @@ function place(row, tab) {
       if (at && step > 0 && (at.left < left + (more.left ? fade : 0) || at.right > right - (more.right ? fade : 0)))
         continue;
       const cut = (edge, side) => all.some((one) => {
-        const [near, far] = side === 1 ? [one.left + inset, one.right - inset] : [-one.right + inset, -one.left - inset];
-        return near < edge * side - fade * 0.75 && far > edge * side - fade * 0.25;
+        const [near2, far] = side === 1 ? [one.left + inset, one.right - inset] : [-one.right + inset, -one.left - inset];
+        return near2 < edge * side - fade * 0.75 && far > edge * side - fade * 0.25;
       });
       const missed = Number(more.left && !cut(left, -1)) + Number(more.right && !cut(right, 1));
       if (missed < best.missed) best = { by, missed };
