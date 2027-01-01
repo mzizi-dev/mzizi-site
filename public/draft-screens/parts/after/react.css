@@ -7,6 +7,7 @@
     --font-serif: var(--font-display);
     --font-mono: var(--font-code);
     --color-black: #000;
+    --color-white: #fff;
     --spacing: 0.25rem;
     --container-sm: 24rem;
     --container-md: 28rem;
@@ -430,6 +431,9 @@
   .block {
     display: block;
   }
+  .contents {
+    display: contents;
+  }
   .flex {
     display: flex;
   }
@@ -517,6 +521,10 @@
   .size-\[14px\] {
     width: 14px;
     height: 14px;
+  }
+  .size-\[16px\] {
+    width: 16px;
+    height: 16px;
   }
   .size-\[17px\] {
     width: 17px;
@@ -1293,6 +1301,9 @@
   .px-\[9px\] {
     padding-inline: 9px;
   }
+  .px-\[11px\] {
+    padding-inline: 11px;
+  }
   .px-\[12px\] {
     padding-inline: 12px;
   }
@@ -1335,6 +1346,9 @@
   .py-8 {
     padding-block: 2.0625rem;
   }
+  .py-\[2px\] {
+    padding-block: 2px;
+  }
   .py-\[3px\] {
     padding-block: 3px;
   }
@@ -1352,6 +1366,9 @@
   }
   .py-px {
     padding-block: 1px;
+  }
+  .ps-\[7px\] {
+    padding-inline-start: 7px;
   }
   .ps-\[12px\] {
     padding-inline-start: 12px;
@@ -1512,6 +1529,9 @@
   }
   .text-\[19px\] {
     font-size: 19px;
+  }
+  .text-\[20px\] {
+    font-size: 20px;
   }
   .text-\[21px\] {
     font-size: 21px;
@@ -1733,6 +1753,9 @@
   }
   .text-terracotta-on-container {
     color: var(--mineral-terracotta-on-container);
+  }
+  .text-white {
+    color: var(--color-white);
   }
   .capitalize {
     text-transform: capitalize;
