@@ -266,6 +266,9 @@
   .right-\[7px\] {
     right: 7px;
   }
+  .right-\[14px\] {
+    right: 14px;
+  }
   .-bottom-0\.5 {
     bottom: calc(var(--spacing) * -0.5);
   }
@@ -274,6 +277,9 @@
   }
   .left-2 {
     left: 0.5625rem;
+  }
+  .left-\[68px\] {
+    left: 68px;
   }
   .z-20 {
     z-index: 20;
@@ -438,6 +444,10 @@
   .size-\[11px\] {
     width: 11px;
     height: 11px;
+  }
+  .size-\[17px\] {
+    width: 17px;
+    height: 17px;
   }
   .size-\[18px\] {
     width: 18px;
@@ -667,6 +677,9 @@
   }
   .gap-\[3px\] {
     gap: 3px;
+  }
+  .gap-\[7px\] {
+    gap: 7px;
   }
   .gap-\[9px\] {
     gap: 9px;
@@ -962,6 +975,9 @@
   .p-\[7px\] {
     padding: 7px;
   }
+  .p-\[14px\] {
+    padding: 14px;
+  }
   .p-\[17px\] {
     padding: 17px;
   }
@@ -994,6 +1010,9 @@
   }
   .px-\[17px\] {
     padding-inline: 17px;
+  }
+  .px-\[21px\] {
+    padding-inline: 21px;
   }
   .px-\[min\(var\(--space-page-x\,1\.3125rem\)\,21px\)\] {
     padding-inline: min(var(--space-page-x,1.3125rem), 21px);
@@ -1037,6 +1056,12 @@
   .pt-\[14px\] {
     padding-top: 14px;
   }
+  .pt-\[17px\] {
+    padding-top: 17px;
+  }
+  .pt-\[21px\] {
+    padding-top: 21px;
+  }
   .pt-\[env\(safe-area-inset-top\,0px\)\] {
     padding-top: env(safe-area-inset-top,0px);
   }
@@ -1046,8 +1071,14 @@
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
   }
+  .pb-\[9px\] {
+    padding-bottom: 9px;
+  }
   .pb-\[14px\] {
     padding-bottom: 14px;
+  }
+  .pb-\[21px\] {
+    padding-bottom: 21px;
   }
   .pl-\[6px\] {
     padding-left: 6px;
@@ -1136,6 +1167,10 @@
   .leading-\[1\.4\] {
     --tw-leading: 1.4;
     line-height: 1.4;
+  }
+  .leading-\[1\.5\] {
+    --tw-leading: 1.5;
+    line-height: 1.5;
   }
   .leading-none {
     --tw-leading: 1;
@@ -3413,6 +3448,16 @@
 [data-shared-part] {
   --primary: var(--shared);
   --primary-foreground: var(--shared-foreground);
+  --accent: var(--primary);
+  @supports (color: color-mix(in lab, red, red)) {
+    --accent: color-mix(in oklab, var(--primary) 12%, var(--base));
+  }
+  --brand-accent: var(--primary);
+  --brand-accent-foreground: var(--primary-foreground);
+  --app-accent: var(--primary);
+  --app-accent-foreground: var(--primary-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
 }
 @layer components {
   :root {
@@ -4302,6 +4347,9 @@ a[data-slot="mzizi-settings-row"] {
   position: absolute;
   inset: 0 0.875rem auto;
   border-top: 1px solid var(--border);
+}
+:is([data-slot="device-list"], [data-slot="organization-list"], [data-slot="app-list"]) > li + li:has([data-slot="profile-row-icon"])::before {
+  inset-inline-start: 2.9375rem;
 }
 :is([data-slot="device-list"], [data-slot="organization-list"], [data-slot="app-list"]) + [data-slot="save-status"] {
   padding: 0.5625rem 0.875rem;
