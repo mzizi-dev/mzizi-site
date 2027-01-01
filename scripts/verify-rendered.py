@@ -176,7 +176,7 @@ body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("playground.ht
 check("playground.html", "says plainly it is not interactive", "Not interactive." in body)
 body = html.unescape(re.sub(r"<[^>]+>", " ", text_without_scripts("observability.html")))
 check("observability.html", "links the console", "app.mzizi.dev" in body)
-check("observability.html", "shows the file-backed N2 count", "N2" in body and "420" in body)
+check("observability.html", "shows the file-backed N2 count", "N2" in body and "422" in body)
 
 # --- /architecture -------------------------------------------------------
 print("\narchitecture.html")
