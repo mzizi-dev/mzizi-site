@@ -82,10 +82,3 @@ Create an application from this repository with these settings:
 - **Health check:** built into the image (`mzizi-beta healthcheck`)
 
 To move the beta to a newer registry, change `registry.rev` in a pull request.
-
-## Until the container serves
-
-`cf-build.sh` and `wrangler.jsonc` build the same pages as static files for the
-Cloudflare Worker `mzizi-beta`, which serves beta.mzizi.dev until the Coolify
-app does. On that host `/search` lists every page instead of answering a query.
-Retire both once beta.mzizi.dev points at the container.
