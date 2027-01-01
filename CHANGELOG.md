@@ -28,6 +28,7 @@ Closes #221. Refs mzizi-dev/mzizi-registry#967.
 
 - **Changed, `/components`, `/ecosystem`, `/architecture`, `/llms.txt` and beta.mzizi.dev:** the registry is 4.87.0, with 741 components (was 734) and 110 component contracts (was 105). New: a map's zoom buttons, sheet and timeline, an error page and a line that says the device is offline. Twenty-one components have Mzizi's own `render()` (was seventeen).
 - **Changed, `/`, `/language`, `/llms.txt` and `/.well-known/mcp.json`:** `mz` is 0.19.1, the MCP server 0.36.0, the skills 0.39.0 and Mzizi Roots 0.29.0. The compiler's source is 38,170 lines at v0.37.0.
+- **Fixed, beta.mzizi.dev:** the year in the footer follows the calendar. It was typed as 2026, so the beta stopped building on 1 January.
 - **Security:** the build's `ws` is 8.23.4, past four high advisories. It only ran while the site was built, never in a browser.
 
 ### Security — stricter page headers, and two old packages gone (2026-12-29)

@@ -343,8 +343,9 @@ impl Chrome<'_> {
             .map(|m| format!("<span class=\"m-{m}\"></span>"))
             .collect();
         let _ = here;
+        let year = year_of(unix_now());
         format!(
-            "<footer><div class=\"footer-inner\"><div class=\"footer-grid\"><div class=\"footer-brand\">{}<p><strong>Mzizi</strong> is a programming language and a Bundu Foundation project, built by Nyuchi, which also runs its cyber section. Everything public is Apache-2.0.</p><p class=\"footer-contact\">Contact: <a href=\"mailto:{CONTACT_EMAIL}\">{CONTACT_EMAIL}</a>. Security reports: <a href=\"mailto:{SECURITY_EMAIL}\">{SECURITY_EMAIL}</a>.</p><div class=\"mineral-dots\" aria-hidden=\"true\">{dots}</div></div>{}{}{}<!--beta-->{}<!--/beta--></div><div class=\"footer-bottom\"><span>© 2026 Bundu Foundation</span><div class=\"footer-social\">{}<div class=\"mineral-dots\" aria-hidden=\"true\">{dots}</div></div></div></div></footer>",
+            "<footer><div class=\"footer-inner\"><div class=\"footer-grid\"><div class=\"footer-brand\">{}<p><strong>Mzizi</strong> is a programming language and a Bundu Foundation project, built by Nyuchi, which also runs its cyber section. Everything public is Apache-2.0.</p><p class=\"footer-contact\">Contact: <a href=\"mailto:{CONTACT_EMAIL}\">{CONTACT_EMAIL}</a>. Security reports: <a href=\"mailto:{SECURITY_EMAIL}\">{SECURITY_EMAIL}</a>.</p><div class=\"mineral-dots\" aria-hidden=\"true\">{dots}</div></div>{}{}{}<!--beta-->{}<!--/beta--></div><div class=\"footer-bottom\"><span>© {year} Bundu Foundation</span><div class=\"footer-social\">{}<div class=\"mineral-dots\" aria-hidden=\"true\">{dots}</div></div></div></div></footer>",
             Self::wordmark("wordmark"),
             section("Explore", &explore),
             section("For agents", &agents),
@@ -576,9 +577,40 @@ pub mod alignment {
     }
 }
 
+/// Seconds since 1970, or 0 on a clock set before it.
+fn unix_now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs())
+}
+
+/// The year, in UTC, `secs` seconds after 1970. mzizi.dev's footer shows the year it was built in,
+/// so a year typed here was wrong from the first of January.
+fn year_of(secs: u64) -> u64 {
+    let mut days = secs / 86_400;
+    let mut year = 1970;
+    loop {
+        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+        let length = if leap { 366 } else { 365 };
+        if days < length {
+            return year;
+        }
+        days -= length;
+        year += 1;
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::strip_scope;
+    use super::{strip_scope, year_of};
+
+    #[test]
+    fn the_footer_year_turns_over_at_midnight_utc() {
+        assert_eq!(year_of(0), 1970);
+        assert_eq!(year_of(1_709_164_800), 2024); // 29 February 2024
+        assert_eq!(year_of(1_798_761_599), 2026); // 31 December 2026, 23:59:59
+        assert_eq!(year_of(1_798_761_600), 2027); // 1 January 2027, 00:00:00
+    }
 
     #[test]
     fn the_strip_scope_is_read_from_the_page() {
