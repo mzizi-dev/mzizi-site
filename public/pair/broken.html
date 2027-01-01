@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>broken</title><style>
+body{display:flex;gap:21px;font:600 20px sans-serif;padding:21px}
+.a{position:relative;display:inline-grid;place-items:center;width:56px;height:56px;border-radius:99px;background:#ddd}
+.a>*{grid-area:1/1}
+img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.w2 img{width:stretch;height:stretch}
+.w3 img{text-indent:-99rem;overflow:hidden}
+.w4 img{position:relative}.w4 img::after{content:attr(data-letters);position:absolute;inset:0;display:grid;place-items:center;background:#ddd;border-radius:inherit}
+.w5 img{display:inline;vertical-align:top}
+.w6 img{width:auto;height:auto;min-width:100%;min-height:100%;max-width:100%;max-height:100%}
+.w7 img{width:100%;height:auto;aspect-ratio:1}
+.w8 img{width:auto;height:100%;aspect-ratio:1}
+</style></head><body><script>
+for(let i=1;i<=8;i++)for(const s of ["/pair/none.png","/pair/p1.svg"])document.write(`<div>${i}<br><span class="a w${i}"><span>RN</span><img src="${s}" alt="" data-letters="RN"></span></div>`)
+</script></body></html>
