@@ -4187,6 +4187,9 @@ a[data-slot="mzizi-settings-row"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-control-gap);
   padding: 0.875rem;
+  [data-slot="settings-group-card"]:not([data-rows]) > & {
+    padding: 0;
+  }
 }
 [data-slot="theme-choice-option"] {
   position: relative;
@@ -4276,7 +4279,7 @@ a[data-slot="mzizi-settings-row"] {
   padding-inline: 0.875rem;
   border: 1px solid var(--border-control);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
   font-size: var(--fs-body);
   cursor: pointer;
@@ -4303,7 +4306,7 @@ a[data-slot="mzizi-settings-row"] {
   padding: 0.4375rem 0.875rem;
   border: 1px solid var(--border-control);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: transparent;
   box-shadow: none;
   color: var(--foreground);
   font-family: inherit;
