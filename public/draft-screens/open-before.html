@@ -1,0 +1,266 @@
+<!doctype html><html lang="en" class="light" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>nav</title><link rel="stylesheet" href="react.css"><style>body{margin:0;font-family:system-ui}</style></head><body><style data-precedence="default" data-href="mzizi-app-shell mzizi-app-side-nav">
+[data-slot="app-shell"] {
+  --app-sidebar-w: 16.25rem;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+}
+[data-slot="app-shell"][data-accent="cobalt"] {
+  --app-accent: var(--color-cobalt-brand);
+  --app-accent-foreground: var(--color-cobalt-on-brand);
+}
+[data-slot="app-shell"][data-accent="tanzanite"] {
+  --app-accent: var(--color-tanzanite-brand);
+  --app-accent-foreground: var(--color-tanzanite-on-brand);
+}
+[data-slot="app-shell"][data-accent="malachite"] {
+  --app-accent: var(--color-malachite-brand);
+  --app-accent-foreground: var(--color-malachite-on-brand);
+}
+[data-slot="app-shell"][data-accent="gold"] {
+  --app-accent: var(--color-gold-brand);
+  --app-accent-foreground: var(--color-gold-on-brand);
+}
+[data-slot="app-shell"][data-accent="terracotta"] {
+  --app-accent: var(--color-terracotta-brand);
+  --app-accent-foreground: var(--color-terracotta-on-brand);
+}
+[data-slot="app-shell"][data-accent="sodalite"] {
+  --app-accent: var(--color-sodalite-brand);
+  --app-accent-foreground: var(--color-sodalite-on-brand);
+}
+[data-slot="app-shell"][data-accent="copper"] {
+  --app-accent: var(--color-copper-brand);
+  --app-accent-foreground: var(--color-copper-on-brand);
+}
+[data-slot="app-shell"] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+}
+[data-slot="app-sidebar"] {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(18rem, 86vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  flex-direction: column;
+  overflow: hidden;
+}
+[data-slot="app-sidebar"]:popover-open {
+  display: flex;
+}
+[data-slot="app-sidebar"]::backdrop {
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+/* A search box opened in the heading takes the workspace's room. */
+[data-slot="sidebar-head"]:has([data-reveal]:focus-within, [data-reveal] input:not(:placeholder-shown)) {
+  & > :first-child {
+    display: none;
+  }
+  & > [data-slot="sidebar-actions"],
+  & [data-reveal] {
+    flex: 1;
+    min-width: 0;
+  }
+}
+[data-slot="sidebar-mobile-foot"] {
+  display: flex;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  padding: 0.5rem 0.875rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--border);
+}
+/* drawer="slide": on a phone the page moves aside instead of being covered,
+   and its edge stays in view beside the drawer. */
+@media (max-width: 63.99rem) {
+  [data-slot="app-shell"][data-drawer="slide"] {
+    /* The page's edge keeps room for the one button that opens and closes it. */
+    --app-drawer-w: min(85vw, 100vw - 3.5rem, 24rem);
+    overflow-x: clip;
+  }
+  [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"] {
+    width: var(--app-drawer-w);
+  }
+  /* On the list too, which scrolls by itself: up and down is the browser's, across is the swipe. */
+  [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"],
+  [data-slot="app-shell"][data-drawer="slide"] [data-slot="sidebar-body"] {
+    touch-action: pan-y;
+  }
+  [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
+    translate: var(--app-drag, 0px) 0;
+  }
+  /* An offset, not a transform: a bar the app pins to the screen stays pinned. */
+  [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
+    position: relative;
+    left: 0;
+  }
+  [data-slot="app-shell"][data-drawer="slide"]:has(> [data-slot="app-sidebar"]:popover-open) > [data-slot="app-main"] {
+    left: calc(var(--app-drawer-w) + var(--app-drag, 0px));
+    touch-action: pan-y;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-main"] {
+      transition: left 200ms ease;
+    }
+    [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"] {
+      translate: -100% 0;
+      transition:
+        translate 200ms ease,
+        display 200ms allow-discrete,
+        overlay 200ms allow-discrete;
+    }
+    /* It follows the finger, so nothing is eased while one is down. */
+    [data-slot="app-shell"][data-drawer="slide"][data-dragging] > :is([data-slot="app-sidebar"], [data-slot="app-main"]) {
+      transition: none;
+    }
+    @starting-style {
+      [data-slot="app-shell"][data-drawer="slide"] > [data-slot="app-sidebar"]:popover-open {
+        translate: -100% 0;
+      }
+    }
+  }
+}
+@media (min-width: 64rem) {
+  [data-slot="sidebar-mobile-foot"] {
+    display: none;
+  }
+  [data-slot="app-shell"] {
+    display: grid;
+    grid-template-columns: var(--app-sidebar-w) minmax(0, 1fr);
+  }
+  [data-slot="app-sidebar"] {
+    display: flex;
+    position: sticky;
+    top: 0;
+    inset: 0 auto auto 0;
+    width: auto;
+    height: 100dvh;
+    z-index: 20;
+  }
+  [data-slot="app-sidebar"]::backdrop {
+    display: none;
+  }
+  [data-slot="app-shell"][data-sidebar-width="quarter"] {
+    --app-sidebar-w: clamp(16.25rem, 25vw, 30rem);
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) {
+    --app-sidebar-w: 3.5rem;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
+      [data-slot="sidebar-foot"] [data-nav-text],
+      [data-slot="nav-group-label"],
+      [data-slot="sidebar-actions"],
+      [data-slot="nav-branch"],
+      [data-ws-name],
+      [data-qs-kbd],
+      [data-slot="workspace-switcher"] [data-icon="chevrons-up-down"]
+    ) {
+    display: none !important;
+  }
+  /* These are a control's name, so they leave the eye only. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row] [data-nav-text], [data-qs-text], [data-slot="brand-wordmark"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="nav-rail-link"] {
+    display: flex;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-nav-row], [data-slot="quick-search"], [data-slot="workspace-switcher"] > summary, a[data-slot="workspace-switcher"]) {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="nav-group"] + [data-slot="nav-group"] {
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="nav-tip"] [data-tip-label] {
+    display: block;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked)
+    [data-slot="nav-item"]:has(> [data-nav-row]:hover, > [data-nav-row]:focus-visible)
+    > [data-slot="nav-tip"] {
+    display: block;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-head"] {
+    padding-inline: 0.25rem;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] {
+    flex-direction: column;
+    justify-content: center;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] > [data-nav-text] {
+    flex: none;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] [data-nav-text] > :not([data-rail], :has([data-rail])) {
+    display: none !important;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] [data-icon="panel-left"] {
+    transform: scaleX(-1);
+  }
+}
+
+
+[data-slot="side-nav"] [data-slot="nav-tip"] {
+  position: fixed;
+  left: calc(var(--app-sidebar-w, 16.25rem) + 0.5rem);
+  transform: translateY(calc(1rem - 50%));
+}
+[data-slot="side-nav"] [data-slot="nav-tip"] [data-tip-label] {
+  display: none;
+}
+@media (min-width: 64rem) {
+  [data-slot="nav-item"]:has(
+      > [data-nav-row]:hover,
+      > [data-nav-row]:focus-visible,
+      > details > summary:hover,
+      > details > summary:focus-visible
+    )
+    > [data-slot="nav-tip"]:not([data-empty]) {
+    display: block;
+  }
+}
+[data-tips-hidden] [data-slot="nav-tip"] {
+  display: none !important;
+}
+[data-slot="nav-branch"] > summary [data-icon="chevron-right"] {
+  transition: transform 150ms ease;
+}
+[data-slot="nav-branch"][open] > summary [data-icon="chevron-right"] {
+  transform: rotate(90deg);
+}
+@media (min-width: 64rem) {
+  /* A locked row in the rail keeps one picture, its own. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-nav-row] > svg ~ [data-slot="nav-lock"] {
+    display: none;
+  }
+  /* A place with no picture, such as a chat, has nothing to show in the rail. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is([data-slot="nav-group"], [data-slot="nav-item"]):not(:has([data-nav-row] > svg)) {
+    display: none;
+  }
+  /* The rail has no room for a count: a dot says that something waits. */
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-nav-row]:has(> [data-slot="nav-count"])::after {
+    content: "";
+    position: absolute;
+    top: 0.25rem;
+    right: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--app-accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="side-nav"] * {
+    transition: none !important;
+  }
+}
+</style><div data-slot="app-shell"><aside id="p-sidebar" popover="" aria-label="Sidebar" data-slot="app-sidebar"><div class="flex items-center gap-control-between px-2 pt-1.5" data-slot="sidebar-head"><div class="min-w-0 flex-1"></div></div><div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4" data-slot="sidebar-body"><nav aria-label="Sections" data-slot="side-nav" class="grid gap-3"><div data-slot="nav-group" class="grid gap-2"><ul role="list" class="grid gap-2"><li class="relative" data-slot="nav-item"><span role="tooltip" id="nav-tip-1" data-slot="nav-tip" data-empty="" class="pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-normal text-background shadow-md"><span data-tip-label="true" class="block font-medium">Overview</span></span><a href="/" class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min " data-nav-row="true"><svg class="inline-block h-[1em] w-[1em] h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="home" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v8a2 2 0 002 2h3v-6h4v6h3a2 2 0 002-2v-8"></path></svg><span data-nav-text="true" class="min-w-0 flex-1 truncate" data-slot="nav-label">Overview</span></a></li><li class="relative" data-slot="nav-item"><span role="tooltip" id="nav-tip-2" data-slot="nav-tip" data-empty="" class="pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-normal text-background shadow-md"><span data-tip-label="true" class="block font-medium">Consumer prices, exchange rates and the cost of a family basket</span></span><a href="/prices" class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min " data-nav-row="true"><svg class="inline-block h-[1em] w-[1em] h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="chart-bar" aria-hidden="true"><path></path></svg><span data-nav-text="true" class="min-w-0 flex-1 truncate" data-slot="nav-label">Consumer prices, exchange rates and the cost of a family basket</span><span data-nav-text="true" class="shrink-0 text-caption font-medium tabular-nums text-muted-foreground" data-slot="nav-count"><span aria-hidden="true">12</span><span class="sr-only" data-slot="nav-count-label">12</span></span></a></li><li class="relative" data-slot="nav-item"><span role="tooltip" id="nav-tip-3" data-slot="nav-tip" data-empty="" class="pointer-events-none z-50 hidden w-max max-w-64 rounded-sm bg-foreground px-2.5 py-1.5 text-caption leading-normal text-background shadow-md"><span data-tip-label="true" class="block font-medium">Trade</span></span><details data-slot="nav-branch" open=""><summary class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min cursor-pointer list-none [&amp;::-webkit-details-marker]:hidden" data-nav-row="true"><svg class="inline-block h-[1em] w-[1em] h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="map" aria-hidden="true"><path d="M9 4.5L4.9 6.2A1.5 1.5 0 0 0 4 7.6v10.5a1 1 0 0 0 1.4 0.9L9 17.5l6 2.5 4.1-1.7a1.5 1.5 0 0 0 0.9-1.4V6.4a1 1 0 0 0-1.4-0.9L15 7 9 4.5zM9 4.5v13M15 7v13"></path></svg><span data-nav-text="true" class="min-w-0 flex-1 truncate" data-slot="nav-label">Trade</span><svg class="inline-block h-[1em] w-[1em] h-3.5 w-3.5 shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="chevron-right" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></summary><ul role="list" class="mt-0.5 ml-[1.0625rem] grid gap-2 border-l border-border pl-2" data-slot="nav-children"><li class="relative" data-slot="nav-item"><a href="/trade" class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min " data-nav-row="true"><span class="min-w-0 flex-1 truncate" data-slot="nav-label">Overview</span></a></li><li class="relative" data-slot="nav-item"><a href="/trade/x" aria-current="page" class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min bg-sidebar-accent font-medium hover:bg-sidebar-accent [&amp;&gt;svg:first-child]:text-app-accent" data-nav-row="true"><span class="min-w-0 flex-1 truncate" data-slot="nav-label">Exports by country of destination and by mineral</span><span class="shrink-0 rounded-sm border border-border px-3.5 text-caption leading-4 font-medium text-muted-foreground" data-slot="nav-badge">New</span></a></li><li class="relative" data-slot="nav-item"><a href="/trade/i" class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min " data-nav-row="true"><span class="min-w-0 flex-1 truncate" data-slot="nav-label">Imports</span></a></li></ul></details><a href="/trade" data-slot="nav-rail-link" aria-current="page" class="group/row relative flex h-control-sm w-full min-w-0 items-center gap-2.5 rounded-sm px-2.5 text-body-sm text-foreground outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-touch-min bg-sidebar-accent font-medium hover:bg-sidebar-accent [&amp;&gt;svg:first-child]:text-app-accent hidden" data-nav-row="true"><svg class="inline-block h-[1em] w-[1em] h-4 w-4 shrink-0 text-muted-foreground group-hover/row:text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="map" aria-hidden="true"><path d="M9 4.5L4.9 6.2A1.5 1.5 0 0 0 4 7.6v10.5a1 1 0 0 0 1.4 0.9L9 17.5l6 2.5 4.1-1.7a1.5 1.5 0 0 0 0.9-1.4V6.4a1 1 0 0 0-1.4-0.9L15 7 9 4.5zM9 4.5v13M15 7v13"></path></svg><span data-nav-text="true" class="min-w-0 flex-1 truncate" data-slot="nav-label">Trade</span></a></li></ul></div></nav></div><div class="flex shrink-0 items-center gap-control-between border-t border-border px-2 py-1.5" data-slot="sidebar-foot"><input type="checkbox" id="p-collapse" data-shell-collapse="true" class="peer sr-only max-lg:hidden"/><label data-slot="sidebar-collapse" for="p-collapse" title="Collapse navigation" class="hidden size-control-sm pointer-coarse:size-touch-min cursor-pointer lg:inline-flex items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"><svg class="inline-block h-[1em] w-[1em] h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="panel-left" aria-hidden="true"><path d="M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zM9 4v16"></path></svg><span class="sr-only">Collapse navigation</span></label><div class="min-w-0 flex-1" data-nav-text="true"><button type="button" data-rail="true" data-slot="button" aria-label="Theme: dark" class="inline-flex size-control-sm items-center justify-center rounded-sm hover:bg-foreground/6">☾</button><span class="text-caption">Version 5</span></div></div><div data-slot="sidebar-mobile-foot"><button type="button" popoverTarget="p-sidebar" popoverTargetAction="hide" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring" aria-label="Close navigation"><svg class="inline-block h-[1em] w-[1em] h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="close" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12"></path></svg></button></div></aside><div class="flex min-h-dvh min-w-0 flex-col" data-slot="app-main"><header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-control-between border-b border-border bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 lg:px-6" data-slot="app-topbar"><button type="button" popoverTarget="p-sidebar" class="inline-flex size-control-sm pointer-coarse:size-touch-min shrink-0 items-center justify-center rounded-sm hover:bg-foreground/6 lg:hidden" data-slot="topbar-menu" aria-label="Open navigation"><svg class="inline-block h-[1em] w-[1em] h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-slot="icon" data-icon="menu" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><div class="min-w-0 lg:hidden" data-slot="topbar-brand"></div><div class="ml-auto flex min-w-0 items-center gap-control-between" data-slot="topbar-end"></div></header><main id="main" tabindex="-1" class="min-w-0 flex-1 px-[min(var(--space-page-x,1.3125rem),21px)] py-5 focus:outline-none sm:px-6 lg:px-8 lg:py-6" data-slot="app-page"><div class="grid min-w-0 gap-5" data-slot="app-page-body"><h1 class="text-2xl font-semibold">Zimbabwe economy</h1><p>Made-up page</p></div></main></div></div></body></html>
