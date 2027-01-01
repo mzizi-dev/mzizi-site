@@ -276,6 +276,9 @@
   .right-\[14px\] {
     right: 14px;
   }
+  .right-\[17px\] {
+    right: 17px;
+  }
   .-bottom-0\.5 {
     bottom: calc(var(--spacing) * -0.5);
   }
@@ -284,6 +287,9 @@
   }
   .left-2 {
     left: 0.5625rem;
+  }
+  .left-\[55px\] {
+    left: 55px;
   }
   .left-\[68px\] {
     left: 68px;
@@ -347,6 +353,9 @@
   }
   .mt-\[14px\] {
     margin-top: 14px;
+  }
+  .-mb-px {
+    margin-bottom: -1px;
   }
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * 0.5);
@@ -482,6 +491,10 @@
     width: 11px;
     height: 11px;
   }
+  .size-\[12px\] {
+    width: 12px;
+    height: 12px;
+  }
   .size-\[17px\] {
     width: 17px;
     height: 17px;
@@ -570,6 +583,12 @@
   .h-\[42px\] {
     height: 42px;
   }
+  .h-\[45px\] {
+    height: 45px;
+  }
+  .h-\[56px\] {
+    height: 56px;
+  }
   .h-\[calc\(100\%-2px\)\] {
     height: calc(100% - 2px);
   }
@@ -617,6 +636,9 @@
   }
   .min-h-\[63px\] {
     min-height: 63px;
+  }
+  .min-h-\[66px\] {
+    min-height: 66px;
   }
   .min-h-\[min\(3\.5rem\,56px\)\] {
     min-height: min(3.5rem, 56px);
@@ -915,6 +937,10 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
   .border-dashed {
     --tw-border-style: dashed;
     border-style: dashed;
@@ -1200,8 +1226,17 @@
   .py-px {
     padding-block: 1px;
   }
+  .ps-\[17px\] {
+    padding-inline-start: 17px;
+  }
   .ps-\[21px\] {
     padding-inline-start: 21px;
+  }
+  .ps-\[48px\] {
+    padding-inline-start: 48px;
+  }
+  .pe-\[7px\] {
+    padding-inline-end: 7px;
   }
   .pt-1 {
     padding-top: 0.3125rem;
