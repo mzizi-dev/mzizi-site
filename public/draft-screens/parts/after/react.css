@@ -308,9 +308,6 @@
   .mt-5 {
     margin-top: 1.3125rem;
   }
-  .mt-\[11px\] {
-    margin-top: 11px;
-  }
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * 0.5);
   }
@@ -493,6 +490,9 @@
   }
   .h-\[1em\] {
     height: 1em;
+  }
+  .h-\[17px\] {
+    height: 17px;
   }
   .h-\[36px\] {
     height: 36px;
@@ -687,8 +687,8 @@
   .gap-y-2 {
     row-gap: 0.5625rem;
   }
-  .gap-y-\[15px\] {
-    row-gap: 15px;
+  .gap-y-\[14px\] {
+    row-gap: 14px;
   }
   .truncate {
     overflow: hidden;
@@ -1014,6 +1014,12 @@
   .pt-1 {
     padding-top: 0.3125rem;
   }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pt-\[9px\] {
+    padding-top: 9px;
+  }
   .pt-\[env\(safe-area-inset-top\,0px\)\] {
     padding-top: env(safe-area-inset-top,0px);
   }
@@ -1022,6 +1028,9 @@
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-\[9px\] {
+    padding-bottom: 9px;
   }
   .pb-px {
     padding-bottom: 1px;
@@ -1092,6 +1101,9 @@
   }
   .text-\[17px\] {
     font-size: 17px;
+  }
+  .text-\[21px\] {
+    font-size: 21px;
   }
   .text-\[min\(1\.0625rem\,21px\)\] {
     font-size: min(1.0625rem, 21px);
