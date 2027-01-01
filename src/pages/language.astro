@@ -373,12 +373,12 @@ const arms = [
       passed. The benchmark runner's and probe's tests were not run, so the
       count is not comparable with the 771 this page gave for the whole
       workspace at <code>v0.13.0</code>. <code>compiler/src</code> is 38,170
-      lines at <code>v0.37.0</code>. The upstream README, which lags, still gives the 20 October figures
-      (765 tests, 29 suites). Blocks nest at most 64 deep (MZ0411), and
-      robustness tests hold every command to ending with a diagnostic on random
-      and deeply nested input. <code>mz contract</code> evaluates contract
-      blocks. A <code>service</code> with HTTP routes and handlers (RFC-0011) is
-      checked by <code>mz check</code>, run in process by{" "}
+      lines at <code>v0.37.0</code>. The upstream README, which lags, still
+      gives the 20 October figures (765 tests, 29 suites). Blocks nest at most
+      64 deep (MZ0411), and robustness tests hold every command to ending with a
+      diagnostic on random and deeply nested input. <code>mz contract</code>{" "}
+      evaluates contract blocks. A <code>service</code> with HTTP routes and
+      handlers (RFC-0011) is checked by <code>mz check</code>, run in process by{" "}
       <code>mz contract</code>, and lowered by <code>mz build</code> to a local
       Rust + axum package. A <code>program</code> (RFC-0013) computes, with
       functions, control flow and errors as values, and <code>mz run</code>{" "}
