@@ -1,5 +1,5 @@
 
-const out=[];const W=innerWidth;
+if(location.search.includes("open"))for(const d of document.querySelectorAll("details"))d.open=true;const out=[];const W=innerWidth;
 if(document.documentElement.scrollWidth>W)out.push("PAGE WIDER: "+document.documentElement.scrollWidth);
 for(const c of document.querySelectorAll(".c")){const room=c.clientWidth;const t=c.dataset.t;
  for(const e of c.querySelectorAll("*")){const b=getComputedStyle(e).display==='inline'&&e.parentElement?e.parentElement:e;const r=b.getBoundingClientRect();if(!r.width||e.closest('[data-slot=said],[data-slot$=scroll],thead,svg'))continue;
