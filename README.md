@@ -306,7 +306,7 @@ operate", so the file carries no `$schema` and claims conformance to nothing. It
 names `https://mcp.mzizi.dev/mcp`. The owner's decision of 2026-09-29 is that the
 MCP server and the CLI are free with no gate: auth is required only for the Fundi
 tools (anything that files into the Fundi issue desk or needs a console user), and
-the card says so. That change is live (`mzizi-mcp` 0.36.0, checked 2027-01-01; the MCP
+the card says so. That change is live (`mzizi-mcp` 0.37.0, checked 2027-01-01; the MCP
 Registry lists the server as `io.github.mzizi-dev/mzizi-mcp`):
 `initialize` and `tools/list` answer with no token, and only `mzizi_feedback` and three operations of
 `mzizi_execute` (`fundi`, `docs_query_docs_filesystem_mzizi`, `docs_submit_feedback`) ask for sign-in. The load-bearing agent

@@ -34,10 +34,8 @@ export const API_ORIGIN = "https://api.mzizi.dev";
 /**
  * The canonical public base, and the one every page PRINTS.
  *
- * `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>` is the documented
- * install command — 1,464 references across the estate were migrated onto it,
- * and the previous apex printed exactly this form. It is what a reader should
- * copy, so it is what the pages show, always.
+ * It is the address of the data and of the shadcn path. The install command the
+ * pages lead with is `mz add`, in `installCommand` below.
  */
 export const CANONICAL_BASE = `${API_ORIGIN}/v1`;
 
@@ -68,13 +66,28 @@ const READ_BASES = [`${API_ORIGIN}/v1`];
  */
 const ORIGIN_OVERRIDE: string | undefined = import.meta.env.MZIZI_API_ORIGIN;
 
-/**
- * The install command every consumer is told to run. One definition, because
- * 1,464 references across this estate were migrated onto this exact form and a
- * second spelling on the front door would start the drift again.
- */
-export function installCommand(name: string): string {
+/** The Mzizi CLI's installer, as every page prints it. */
+export const MZ_ADD = "npx @nyuchi/mzizi-cli add";
+
+/** The same install through the shadcn CLI, which writes the React build only. */
+export function shadcnCommand(name: string): string {
   return `npx shadcn@latest add ${CANONICAL_BASE}/ui/${name}`;
+}
+
+/**
+ * The install command every consumer is told to run. One definition, so the
+ * front door has one spelling.
+ *
+ * `mz add` picks the build from the project: `.astro`, `.tsx` or a crate. It has
+ * no installer for the two items that are a setup and not a component (the base
+ * layer and the theme, checked with mz 0.19.1), so those keep the shadcn line.
+ */
+export function installCommand(
+  item: Pick<RegistryItem, "name" | "type">,
+): string {
+  return item.type === "registry:base" || item.type === "registry:theme"
+    ? shadcnCommand(item.name)
+    : `${MZ_ADD} ${item.name}`;
 }
 
 /** One item in the registry. Eleven fields, exactly as `/v1/ui` serves them. */

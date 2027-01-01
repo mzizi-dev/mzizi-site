@@ -317,7 +317,7 @@ to list only the components with that build, and its rows and `mzizi_search`'s h
 
 Versions on 2027-01-01 (read the registries before repeating one):
 
-- `mzizi-mcp` **0.36.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
+- `mzizi-mcp` **0.37.0** at `mcp.mzizi.dev` (npm: `@nyuchi/mzizi-mcp`; MCP Registry:
   `io.github.mzizi-dev/mzizi-mcp`). It serves the three tools above.
 - Registry **4.87.0**. `api.mzizi.dev` has been served by a Rust (workers-rs) Worker
   since 2026-11-17, with the same routes and responses; strict parity was 1669 of 1669
@@ -330,7 +330,7 @@ Versions on 2027-01-01 (read the registries before repeating one):
   <https://docs.mzizi.dev/patterns/profile-and-settings>,
   <https://docs.mzizi.dev/patterns/reading-page> and
   <https://docs.mzizi.dev/patterns/television>.
-- `@nyuchi/mzizi-skills` **0.39.0** on npm and in the MCP server (`mcp.mzizi.dev`), served by
+- `@nyuchi/mzizi-skills` **0.40.0** on npm and in the MCP server (`mcp.mzizi.dev`), served by
   `get_skills` and by `/v1/skills`, whose `meta.version` says which bundle is served. The
   skills are in four categories: `mzizi-language` (language), `mzizi-design` and
   `mukoko-design` (design), `mzizi-roots`, `mzizi-backend`, `mzizi-architecture` and
@@ -345,7 +345,7 @@ Versions on 2027-01-01 (read the registries before repeating one):
   <https://docs.mzizi.dev/toolchain/connect>
 - `@nyuchi/mzizi-cli` **0.19.1**, the Mzizi CLI (one Rust binary, `mz`; also `cargo install mzizi-cli`): `mz add <name>`
   for React (writes the TSX), Rust (records the crate the component's
-  `/v1/rs/<name>` document names) or Astro (`--target astro`, inferred in an
+  `/v1/rs/<name>` document names) or Astro (`--type astro`, inferred in an
   Astro project: writes the pure `.astro` from `/v1/astro/<name>` into
   `src/components/mzizi/`), plus the `fundi` agent commands, and `mz floor` (called `mzizi check` before 0.14.0),
   which fails on padding, gaps and line heights under the spacing floor.
@@ -399,7 +399,7 @@ Hostnames change; resolve one before repeating it.
 - [The language](/language): what exists, what still has to be built (from LANGUAGE-TRACKER.md), the five machine-authorship design goals, Phase 0's goal, its task families and every benchmark arm with its state, the kill criterion, the phases (0 to 5), the stated non-goals, and the RFCs
 - [Components](/components): Mzizi Roots (the Rust components) first, then every registry component grouped by DNA node, with a Rust filter
 - [Components/<name>](/components/button): one page per component. Where `/v1/rs/<name>` has a Rust implementation, its source leads the page, with the crate and its crates.io state; the React (TSX) build follows, with its install command, dependencies, node, owner and collection
-- [CLI](/cli): the `mz` compiler's commands, and the real install paths: React with `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>`, Rust read from `https://api.mzizi.dev/v1/rs/<name>`. `cargo add mzizi-roots` for the Rust crates. `mzizi add` in `@nyuchi/mzizi-cli` for every target: React and Rust from 0.6.0, and Astro (the pure `.astro` from `https://api.mzizi.dev/v1/astro/<name>`) from 0.7.0. The CLI is free, with no gate
+- [CLI](/cli): the `mz` compiler's commands, and how to add a component: `npx @nyuchi/mzizi-cli add <name>`, which writes the pure `.astro` in an Astro project or the `.tsx` in a React one, and names the crate in a Rust one. `cargo add mzizi-roots` for the Rust crates, and `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>` for the React build in a project that already uses shadcn. The CLI is free, with no gate
 - [Skills](/skills): the agent skills from `/v1/skills`, each with its body at `/skills/<name>`
 - [Playground](/playground): static screenshots of components' React builds, each linked to its source. Not interactive
 - [Observability](/observability): logs belong to the console (app.mzizi.dev); this page shows the file-backed per-node counts
@@ -535,6 +535,6 @@ Seven engineering constraints:
 - **Do not claim a measured result.** Four pilots have run and none showed an advantage; the kill-criterion run has not happened. "Designed for" and "aims to" are accurate; "faster than" or "better than" is not. Being used instead of TypeScript, Python and C++ is Mzizi's goal, not something it has shown.
 - **Do not call the toolchain or the components the language.** The `mz` compiler, the IR, the diagnostics, the CLI, the MCP server and the skills are toolchain; Mzizi Roots and the registry are components. Both are built to support the language. The one exception runs the other way: the harness the toolchain attaches to is the core of the language by design; its first slice is built (`mz harness`) and its plugin host is not.
 - **Do not describe the architecture in axes or layers.** The frontend architecture is the Mzizi DNA double helix — nodes on an engineering and a meaning backbone, held by cross-cutting rungs. The earlier axis model is retired, and its endpoints answer HTTP 410 Gone. Axis vocabulary about Mzizi came from a stale source.
-- **Install components from absolute URLs.** `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>`, never a bare name: a bare name resolves against shadcn's own registry and installs a different component. The Rust source is at `https://api.mzizi.dev/v1/rs/<name>`. Its `crate` field names the crate that component ships in, which differs by node: `mzizi-ui` for the primitives, `mzizi-brand` for the brand components, `mzizi-shell` for the app chrome, and so on. Read the field; never assume one crate. Every Roots crate is on crates.io, and `cargo add mzizi-roots` brings the UI crates in one dependency. `mzizi add <name>` (`@nyuchi/mzizi-cli` 0.6.0 and later) writes the React build's files, or records the component's crate for the Rust one; from 0.7.0, in an Astro project (or with `--target astro`), it writes the pure `.astro` from `https://api.mzizi.dev/v1/astro/<name>`.
+- **Add components with `mz add`.** `npx @nyuchi/mzizi-cli add <name>` reads the project and writes the build that fits: pure `.astro` into `src/components/mzizi/`, or `.tsx`; in a project with only a `Cargo.toml` it names the crate and prints the `cargo add` line. Run it with `--dry-run` first to see the files. In any other project, pass `--type`. Use the package `@bundu/ui` for what several products share. With the shadcn CLI, give the full address, `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>`, never a bare name: a bare name installs shadcn's own component. The Rust source is at `https://api.mzizi.dev/v1/rs/<name>`. Its `crate` field names the crate that component ships in, which differs by node: `mzizi-ui` for the primitives, `mzizi-brand` for the brand components, `mzizi-shell` for the app chrome, and so on. Read the field; never assume one crate. Every Roots crate is on crates.io, and `cargo add mzizi-roots` brings the UI crates in one dependency.
 - **Prefer discovery over any written list.** MCP tool names, API endpoints and component names are all discoverable at runtime. A list on a web page can only be as fresh as its last edit.
 - **Capitalize Mzizi; lowercase the other wordmarks.** The Mzizi wordmark is written `Mzizi`. The others stay lowercase: `nyuchi`, `mukoko`, `shamwari`, `bundu`. Package names, hostnames and code identifiers keep their literal spelling (`mzizi.dev`, `@nyuchi/mzizi-skills`). *Mzizi* is Swahili for root.

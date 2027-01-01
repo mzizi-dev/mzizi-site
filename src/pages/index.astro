@@ -23,6 +23,7 @@ import {
   npmStatus,
   builtAt,
   CANONICAL_BASE,
+  MZ_ADD,
 } from "../lib/registry";
 
 /**
@@ -330,7 +331,7 @@ const toolchain = [
     name: "The CLIs",
     href: "/cli",
     kind: "Command line",
-    note: `mz for the language; mz add (in @nyuchi/mzizi-cli${cliVersion ? ` ${cliVersion}` : ""}), cargo add or npx shadcn for components; fundi, the agent. Free, with no gate.`,
+    note: `mz for the language; mz add (in @nyuchi/mzizi-cli${cliVersion ? ` ${cliVersion}` : ""}) for components; fundi, the agent. Free, with no gate.`,
   },
 ];
 ---
@@ -897,13 +898,13 @@ const toolchain = [
       <RustCrates crates={crates} />
 
       <p>
-        <a href="/cli#install">How to install either build →</a> The React build
-        of every component installs with shadcn:
+        <a href="/cli#mzizi-add">How mz add works →</a> One command adds a
+        component. It writes the Astro or React build that fits your project, or
+        names the crate in a Rust one:
       </p>
 
       <code class="cmd lead">
-        npx shadcn@latest add{" "}
-        <span class="flag">{CANONICAL_BASE}/ui/&lt;name&gt;</span>
+        {MZ_ADD} <span class="flag">&lt;name&gt;</span>
       </code>
 
       <p class="provenance">

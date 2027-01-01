@@ -22,6 +22,14 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Changed — every page installs with `mz add` (2027-01-01)
+
+Closes #223. Refs mzizi-dev/agent-tools#523.
+
+- **Changed, `/`, `/components`, every component page and beta.mzizi.dev:** the command to copy is `npx @nyuchi/mzizi-cli add <name>`. It writes the Astro or React build that fits the project, or names the crate in a Rust one. It was the shadcn command, which writes the React build only.
+- **Changed, `/cli`:** "Installing components" opens with `mz add`. The shadcn CLI keeps a section for projects that already use it.
+- **Changed, `/llms.txt` and `/.well-known/mcp.json`:** agents are told to use `mz add` first, and when to take the `@bundu/ui` package. The MCP server is 0.37.0 and the skills 0.40.0.
+
 ### Changed — the site and the beta show registry 4.87.0 (2027-01-01)
 
 Closes #221. Refs mzizi-dev/mzizi-registry#967.

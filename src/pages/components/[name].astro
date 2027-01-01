@@ -236,8 +236,8 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
           )}
           <p>
             <code>npx shadcn add</code> cannot install a Rust document; it
-            rejects the schema. <code>mz add {item.name} --target rust</code>{" "}
-            (in <code>@nyuchi/mzizi-cli</code> 0.6.0+) records the crate rather
+            rejects the schema. <code>mz add {item.name} --type mzizi</code>{" "}
+            (in <code>@nyuchi/mzizi-cli</code>) records the crate rather
             than copying files
             {crate?.state === "published"
               ? ""
@@ -297,7 +297,7 @@ const uiUrl = `${CANONICAL_BASE}/ui/${item.name}`;
           ? "Secondary: the React (TSX) build keeps working and stays installable, but new work goes to Rust. It is also the benchmark's reference implementation."
           : "Installable today, and the benchmark's reference implementation. React is deprioritised in Mzizi: it keeps working, but new work goes to Rust."}
       </p>
-      <code class="cmd lead">{installCommand(item.name)}</code>
+      <code class="cmd lead">{installCommand(item)}</code>
 
       {docLines.length > 0 && (
         <dl class="facts doc-lines">
