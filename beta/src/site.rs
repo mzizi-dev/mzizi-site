@@ -2,8 +2,8 @@
 //! shell, and the checks held to Mzizi itself and to each page.
 //!
 //! Everything the pages read is compiled in: the registry's stylesheets, `tokens.css`,
-//! `mzizi-theme.css` and `site-icons.ts` at the pinned registry commit (`registry.rev`), and the
-//! Mzizi mark from this repository's `public/brand/mzizi-mark.svg`, the mark mzizi.dev shows. The
+//! `mzizi-theme.css` and the icon set at the pinned registry commit (`registry.rev`), and the Mzizi
+//! mark from this repository's `public/brand/mzizi-mark.svg`, the mark mzizi.dev shows. The
 //! server renders the pages once at start and serves them from memory.
 
 use std::collections::BTreeMap;
@@ -13,9 +13,9 @@ use crate::checks::{self, Check, MINERALS, Outcome};
 use crate::chrome;
 use crate::components_page;
 use crate::css;
-use crate::icons;
 use crate::overview_page;
 use crate::tokens;
+use mzizi_roots::components::site_icons::ICON_PATHS;
 use mzizi_roots::components::{
     alert, badge, card, chart, markdown_renderer, progress, safe_area_frame, separator,
 };
@@ -33,9 +33,6 @@ pub mod registry {
     pub const TOKENS: &str = include_str!("../registry/styles/pattern/tokens.css");
     /// `styles/pattern/mzizi-theme.css`, read for the pill check.
     pub const THEME: &str = include_str!("../registry/styles/pattern/mzizi-theme.css");
-    /// `components/registry/n2-primitives/site-icons.ts`, the icon set.
-    pub const SITE_ICONS: &str =
-        include_str!("../registry/components/registry/n2-primitives/site-icons.ts");
     /// The registry commit these files come from.
     pub const REV: &str = include_str!("../registry.rev");
 }
@@ -263,7 +260,6 @@ struct Site {
     css_loaded: String,
     tokens: &'static str,
     theme: &'static str,
-    icons: Vec<(String, String)>,
     suites: Vec<Check>,
     /// The attribute mzizi.dev scopes the mineral strip's styles with (`SiteAssets::strip`).
     strip: String,
@@ -786,8 +782,7 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             ),
         ));
 
-        let glyphs: Vec<String> = self
-            .icons
+        let glyphs: Vec<String> = ICON_PATHS
             .iter()
             .map(|(name, path)| {
                 let svg = html(&[el(
@@ -810,8 +805,8 @@ The pages mzizi.dev has and the beta does not draw yet link to mzizi.dev. No Jav
             })
             .collect();
         let count = format!(
-            "{} glyphs from site-icons.ts, drawn at 1.75 weight with round caps and joins.",
-            self.icons.len()
+            "{} glyphs from site-icons.rs, drawn at 1.75 weight with round caps and joins.",
+            ICON_PATHS.len()
         );
         body.push_str(&section(
             "icons",
@@ -1280,7 +1275,6 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
         css_loaded: SHEETS.iter().map(|(_, css)| *css).collect(),
         tokens: registry::TOKENS,
         theme: registry::THEME,
-        icons: icons::parse(registry::SITE_ICONS),
         suites,
         strip: assets.strip(),
     };
@@ -1289,15 +1283,6 @@ pub fn render(build: Build, suites: Vec<Check>, assets: &SiteAssets) -> Rendered
     base_checks.extend(checks::floor_checks(site.tokens));
     base_checks.extend(checks::contrast_checks(site.tokens));
     base_checks.extend(checks::pill_checks(site.tokens, site.theme));
-    if site.icons.is_empty() {
-        base_checks.push(Check {
-            group: "Identity".to_owned(),
-            name: "Icon set read".to_owned(),
-            outcome: Outcome::Fail,
-            detail: "No glyphs found in site-icons.ts".to_owned(),
-            log: None,
-        });
-    }
     for slot in SHOWN {
         let styled = site.styled(slot);
         base_checks.push(Check {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { parseSizeLayers } from "./registry";
+import { parseIcons, parseSizeLayers } from "./registry";
 
 const BASE = `:root {
   --size-touch: 2.75rem;
@@ -47,5 +47,28 @@ describe("parseSizeLayers", () => {
 
   it("throws when there is no touch size to show", () => {
     expect(() => parseSizeLayers(":root { --fs-body: 1rem; }")).toThrow();
+  });
+});
+
+describe("parseIcons", () => {
+  const file = (body: string) =>
+    `export const ICON_PATHS = {\n${body}\n} as const;\n`;
+
+  it("reads bare and quoted names, wrapped paths and comments", () => {
+    expect(
+      parseIcons(
+        file(
+          '  check: "M5 13l4 4L19 7",\n  // The shell.\n  "arrow-right":\n    "M17 8l4 4",',
+        ),
+      ),
+    ).toEqual([
+      { name: "check", path: "M5 13l4 4L19 7" },
+      { name: "arrow-right", path: "M17 8l4 4" },
+    ]);
+  });
+
+  it("fails on what is not a path, rather than leave a glyph out", () => {
+    expect(() => parseIcons(file('  check: "<b>",'))).toThrow(/cannot read/);
+    expect(() => parseIcons("export const OTHER = {}")).toThrow(/ICON_PATHS/);
   });
 });

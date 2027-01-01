@@ -262,6 +262,21 @@ check("tokens.html", "spacing steps rendered", steps in (SPACING_STEPS, SPACING_
       f"found {steps}, expected {SPACING_STEPS} (API without the floor) or {SPACING_STEPS + FLOOR_ROWS}")
 check("tokens.html", "radii rendered", "9999px" in body)
 
+# --- /identity ----------------------------------------------------------
+# The mark, the wordmark, the strip's seven minerals in its own order, and the
+# whole icon set. It came from beta.mzizi.dev (mzizi-registry#985).
+print("\nidentity.html")
+body = text_without_scripts("identity.html")
+check("identity.html", "the mark and the badge are shown",
+      "/brand/mzizi-mark.svg" in body and "/brand/mzizi-badge.svg" in body)
+STRIP = ["cobalt", "tanzanite", "malachite", "gold", "terracotta", "sodalite", "copper"]
+rows = re.findall(r'data-mineral-row="([a-z]+)"', body)
+check("identity.html", "seven minerals, in the strip's order", rows == STRIP, f"found {rows}")
+icon_set = re.search(r'<ul class="icon-set"[^>]*>(.*?)</ul>', body, flags=re.S)
+drawn = count(r'<path d="[^"]+"', icon_set.group(1)) if icon_set else 0
+named = count(r"<li", icon_set.group(1)) if icon_set else 0
+check("identity.html", "every icon is drawn and named", drawn == named >= 200, f"{drawn} drawn, {named} named")
+
 # --- /bundu-floor and /spacing ---------------------------------------------
 # The decided floor (owner, 2026-11-19). The values are typed on the pages on
 # purpose, so these checks hold the pages to the ruling, not to the live API,
