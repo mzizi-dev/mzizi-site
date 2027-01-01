@@ -1448,8 +1448,8 @@
       color: var(--sidebar-accent-foreground);
     }
   }
-  :is(:where(.peer\/menu-button)[data-size="default"] ~ .peer-data-\[size\=default\]\/menu-button\:top-1\.5) {
-    top: calc(var(--spacing) * 1.5);
+  :is(:where(.peer\/menu-button)[data-size="default"] ~ .peer-data-\[size\=default\]\/menu-button\:top-\[11px\]) {
+    top: 11px;
   }
   :is(:where(.peer\/menu-button)[data-size="lg"] ~ .peer-data-\[size\=lg\]\/menu-button\:top-2\.5) {
     top: 0.6875rem;
@@ -1911,6 +1911,9 @@
       }
       .md\:pointer-fine\:min-h-\[33px\] {
         min-height: 33px;
+      }
+      :is(:where(.peer\/menu-button)[data-size="default"] ~ .md\:pointer-fine\:peer-data-\[size\=default\]\/menu-button\:top-1) {
+        top: 0.3125rem;
       }
     }
   }
@@ -4133,7 +4136,13 @@ a[data-slot="mzizi-settings-row"] {
   gap: var(--space-control-gap);
   min-width: 0;
 }
-:is([data-slot="device-list"], [data-slot="organization-list"], [data-slot="app-list"]) > li + li {
+:is([data-slot="device-list"], [data-slot="organization-list"], [data-slot="app-list"]) > li {
+  position: relative;
+}
+:is([data-slot="device-list"], [data-slot="organization-list"], [data-slot="app-list"]) > li + li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.875rem auto;
   border-top: 1px solid var(--border);
 }
 :is([data-slot="device-list"], [data-slot="organization-list"], [data-slot="app-list"]) + [data-slot="save-status"] {
