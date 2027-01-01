@@ -4,7 +4,7 @@ body{margin:0;background:var(--background);color:var(--foreground);font-family:v
 h2{margin:.875rem 0;font-size:1.3125rem}h3{margin:0 0 .5625rem;font-size:.875rem;font-weight:500;color:var(--muted-foreground)}
 .g{columns:22rem;column-gap:1.3125rem}.c{break-inside:avoid;margin-bottom:1.3125rem;padding:1.3125rem;background:var(--card);border-radius:14px;box-shadow:var(--elevation-soft)}
 .two .g{columns:19rem 2}
-.s{margin-bottom:.875rem}.r{display:flex;flex-wrap:wrap;gap:.5625rem;align-items:center}.f{display:grid;gap:.3125rem}
+.s{margin-bottom:.875rem}.c>.s:last-child{margin-bottom:0}.r{display:flex;flex-wrap:wrap;gap:.5625rem;align-items:center}.f{display:grid;gap:.3125rem}
 section.here[data-slot="sonner"]{position:static;width:auto}
 .m{padding-inline:1.0625rem}.m>.c{padding:1.3125rem}
 .up>div{position:static!important;max-width:none!important;animation:none!important}
