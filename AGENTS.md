@@ -34,10 +34,10 @@ and a gitleaks scan.
 
 ### The rendered-content gate
 
-Strips every `<script>` from the built HTML and asserts the content is still there: 734
-component cards and 734 component pages (each with its source and install command, Rust
+Strips every `<script>` from the built HTML and asserts the content is still there: 741
+component cards and 741 component pages (each with its source and install command, Rust
 before React where there is Rust), the Roots list, the eight node titles, the five rung
-titles, the six strands, N2's count of 420, all 21 colour families by CSS variable,
+titles, the six strands, N2's count of 422, all 21 colour families by CSS variable,
 specific hex values, the landing page's Hero (with the contract bench as its media and
 the "Phase 0 · research prototype" badge) followed directly by the status panel, ahead of
 the components, and no "faster", "better than" or "outperform" on it, that no page hydrates
