@@ -26,11 +26,11 @@ function place(row, tab) {
   const all = [...row.querySelectorAll(TAB)].map((one) => one.getBoundingClientRect());
   const first = Math.min(...all.map((one) => one.left)) - (Number.parseFloat(pad.paddingLeft) || 0) - box.left;
   const last = Math.max(...all.map((one) => one.right)) + (Number.parseFloat(pad.paddingRight) || 0) - box.right;
-  if (last - first < 2) return { by: 0, missed: 0 };
+  if (last - first < 0.5) return { by: 0, missed: 0 };
   const inset = tab ? Number.parseFloat(getComputedStyle(tab).paddingLeft) || 0 : 0;
   const fade = 1.75 * rem();
   const at = tab?.getBoundingClientRect();
-  const keep = (by) => Math.min(last, Math.max(first, by));
+  const keep = (by) => by <= first + 1 ? first - 2 : by >= last - 1 ? last + 2 : by;
   const middle = keep(at ? at.left + at.width / 2 - (box.left + box.width / 2) : first);
   let best = { by: middle, missed: 3 };
   for (let step = 0; step <= box.width / 2; step += 4) {
@@ -61,14 +61,15 @@ function fit(row, again = false) {
   row.dataset.row = rem() < 28 ? "scroll" : "wrap";
   const chosen = row.querySelector(CHOSEN);
   let best = { room: 0, missed: 3 };
-  for (let room = 0; room <= 8 && best.missed > 0; room += 1) {
+  for (const room of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, 7, 8]) {
+    if (best.missed === 0) break;
     row.style.setProperty("--tab-room", `${room}px`);
     const { missed } = place(row, chosen);
     if (missed < best.missed) best = { room, missed };
   }
   if (best.room) row.style.setProperty("--tab-room", `${best.room}px`);
   else row.style.removeProperty("--tab-room");
-  row.scrollLeft += place(row, chosen).by;
+  bring(row, chosen);
 }
 function setupTabRows() {
   for (const row of fresh(TAB_ROWS)) {
