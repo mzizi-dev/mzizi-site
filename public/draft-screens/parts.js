@@ -1,7 +1,9 @@
 // components/registry/n7-shell/shell-parts.ts
 var ready = /* @__PURE__ */ new WeakSet();
 function fresh(selector) {
-  const found = [...document.querySelectorAll(selector)].filter((part) => !ready.has(part));
+  const found = [...document.querySelectorAll(selector)].filter(
+    (part) => !ready.has(part)
+  );
   for (const part of found) ready.add(part);
   return found;
 }
@@ -23,22 +25,27 @@ var rem = () => Number.parseFloat(getComputedStyle(document.documentElement).fon
 function place(row, tab) {
   const box = row.getBoundingClientRect();
   const pad = getComputedStyle(row);
-  const all = [...row.querySelectorAll(TAB)].map((one) => one.getBoundingClientRect());
+  const all = [...row.querySelectorAll(TAB)].map(
+    (one) => one.getBoundingClientRect()
+  );
   const first = Math.min(...all.map((one) => one.left)) - (Number.parseFloat(pad.paddingLeft) || 0) - box.left;
   const last = Math.max(...all.map((one) => one.right)) + (Number.parseFloat(pad.paddingRight) || 0) - box.right;
   if (last - first < 0.5) return { by: 0, missed: 0 };
   const inset = tab ? Number.parseFloat(getComputedStyle(tab).paddingLeft) || 0 : 0;
   const fade = 1.75 * rem();
   const at = tab?.getBoundingClientRect();
-  const keep = (by) => by <= first + 1 ? first - 2 : by >= last - 1 ? last + 2 : by;
-  const middle = keep(at ? at.left + at.width / 2 - (box.left + box.width / 2) : first);
+  const keep = (by) => Math.min(last, Math.max(first, by));
+  const middle = keep(
+    at ? at.left + at.width / 2 - (box.left + box.width / 2) : first
+  );
   let best = { by: middle, missed: 3 };
   for (let step = 0; step <= box.width / 2; step += 4) {
     for (const by of at ? [keep(middle - step), keep(middle + step)] : [middle]) {
       const left = box.left + by;
       const right = box.right + by;
       const more = { left: by > first + 1, right: by < last - 1 };
-      if (at && step > 0 && (at.left < left + (more.left ? fade : 0) || at.right > right - (more.right ? fade : 0))) continue;
+      if (at && step > 0 && (at.left < left + (more.left ? fade : 0) || at.right > right - (more.right ? fade : 0)))
+        continue;
       const cut = (edge, side) => all.some((one) => {
         const [near, far] = side === 1 ? [one.left + inset, one.right - inset] : [-one.right + inset, -one.left - inset];
         return near < edge * side - fade * 0.75 && far > edge * side - fade * 0.25;
@@ -75,7 +82,8 @@ var lettering = false;
 function setupTabRows() {
   for (const row of fresh(TAB_ROWS)) {
     fit(row);
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => fit(row)).observe(row);
+    if (typeof ResizeObserver !== "undefined")
+      new ResizeObserver(() => fit(row)).observe(row);
     row.addEventListener("focusin", (e) => {
       const tab = e.target.closest(TAB);
       if (tab?.matches(":focus-visible")) bring(row, tab);
@@ -84,7 +92,8 @@ function setupTabRows() {
   if (lettering) return;
   lettering = true;
   document.fonts?.addEventListener("loadingdone", () => {
-    for (const row of document.querySelectorAll(TAB_ROWS)) fit(row, true);
+    for (const row of document.querySelectorAll(TAB_ROWS))
+      fit(row, true);
   });
 }
 var off = (tab) => tab.getAttribute("aria-disabled") === "true";
@@ -115,10 +124,12 @@ function setupTabs() {
       to.hash = from.hash;
       history.replaceState(history.state, "", to);
     };
-    for (const tab of tabs) tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+    for (const tab of tabs)
+      tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
     list.addEventListener("click", (e) => {
       const tab = e.target.closest('[role="tab"]');
-      if (!tab || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || off(tab) || !here(tab)) return;
+      if (!tab || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || off(tab) || !here(tab))
+        return;
       e.preventDefault();
       show(tab);
     });
@@ -134,7 +145,10 @@ function setupTabs() {
         tabs.map((tab) => off(tab)),
         at,
         e.key,
-        { vertical: list.getAttribute("aria-orientation") === "vertical", rtl: getComputedStyle(list).direction === "rtl" }
+        {
+          vertical: list.getAttribute("aria-orientation") === "vertical",
+          rtl: getComputedStyle(list).direction === "rtl"
+        }
       );
       if (to === void 0) return;
       e.preventDefault();
