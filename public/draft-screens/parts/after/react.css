@@ -281,6 +281,9 @@
   .z-40 {
     z-index: 40;
   }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
   .mx-2 {
     margin-inline: 0.5625rem;
   }
@@ -604,6 +607,9 @@
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -986,6 +992,9 @@
   .px-\[14px\] {
     padding-inline: 14px;
   }
+  .px-\[17px\] {
+    padding-inline: 17px;
+  }
   .px-\[min\(var\(--space-page-x\,1\.3125rem\)\,21px\)\] {
     padding-inline: min(var(--space-page-x,1.3125rem), 21px);
   }
@@ -1024,6 +1033,9 @@
   }
   .pt-\[5px\] {
     padding-top: 5px;
+  }
+  .pt-\[14px\] {
+    padding-top: 14px;
   }
   .pt-\[env\(safe-area-inset-top\,0px\)\] {
     padding-top: env(safe-area-inset-top,0px);
@@ -1106,6 +1118,9 @@
   }
   .text-\[19px\] {
     font-size: 19px;
+  }
+  .text-\[21px\] {
+    font-size: 21px;
   }
   .text-\[min\(1\.0625rem\,21px\)\] {
     font-size: min(1.0625rem, 21px);
