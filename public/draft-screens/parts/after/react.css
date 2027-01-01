@@ -554,6 +554,9 @@
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
+  .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
   .gap-4 {
     gap: 1.0625rem;
   }
@@ -1131,6 +1134,10 @@
     --tw-shadow: var(--shadow-lg);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-soft {
+    --tw-shadow: var(--elevation-soft);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .ring-0 {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1142,6 +1149,12 @@
   .ring-2 {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-\[color-mix\(in_oklab\,var\(--card-tone\)_60\%\,var\(--border\)\)\] {
+    --tw-ring-color: var(--card-tone);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab,var(--card-tone) 60%,var(--border));
+    }
   }
   .ring-border {
     --tw-ring-color: var(--border);
@@ -1189,6 +1202,9 @@
   .outline-none {
     --tw-outline-style: none;
     outline-style: none;
+  }
+  .\[--card-tone\:var\(--color-malachite\)\] {
+    --card-tone: var(--color-malachite);
   }
   :is(:where(.group\/field):has(:disabled) .group-has-disabled\/field\:opacity-50) {
     opacity: 50%;
@@ -1312,9 +1328,6 @@
     width: calc(var(--spacing) * 0.5);
   }
   @media (hover: hover) {
-    .hover\:border-border-control:hover {
-      border-color: var(--border-control);
-    }
     .hover\:bg-\[var\(--color-cobalt\,\#00B0FF\)\]\/20:hover {
       background-color: var(--color-cobalt,#00B0FF);
     }
@@ -1342,14 +1355,26 @@
         background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
       }
     }
-    .hover\:bg-secondary:hover {
+    .hover\:bg-secondary\/80:hover {
       background-color: var(--secondary);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-secondary\/80:hover {
+        background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
+      }
     }
     .hover\:text-foreground:hover {
       color: var(--foreground);
     }
     .hover\:opacity-80:hover {
       opacity: 80%;
+    }
+    .hover\:ring-1:hover {
+      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    .hover\:ring-border:hover {
+      --tw-ring-color: var(--border);
     }
     .hover\:ring-border-control:hover {
       --tw-ring-color: var(--border-control);
@@ -2134,6 +2159,7 @@
   --elevation-none: none;
   --elevation-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
   --elevation-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --elevation-soft: 0 1px 3px rgba(20, 20, 19, 0.05), 0 3px 14px rgba(20, 20, 19, 0.05);
   --elevation-md: 0 3px 9px rgba(20, 20, 19, 0.08);
   --elevation-lg: 0 5px 21px rgba(20, 20, 19, 0.1);
   --elevation-xl: 0 9px 35px rgba(20, 20, 19, 0.12);
@@ -2490,6 +2516,7 @@
   --border-control: #807f7d;
   --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
   --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elevation-soft: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 14px rgba(0, 0, 0, 0.3);
   --elevation-md: 0 3px 9px rgba(0, 0, 0, 0.35);
   --elevation-lg: 0 5px 21px rgba(0, 0, 0, 0.45);
   --elevation-xl: 0 9px 35px rgba(0, 0, 0, 0.5);
@@ -2620,6 +2647,58 @@
   --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-caption: 0.75rem;
+}
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  :where( .bg-card .shadow-soft, .bg-popover .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="dialog-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="alert-dialog-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="sheet-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="drawer-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="bottom-sheet"] .shadow-soft ) {
+    --card: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --card: color-mix(in oklab, var(--foreground) 7%, transparent);
+    }
+    --secondary: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --secondary: color-mix(in oklab, var(--foreground) 8%, transparent);
+    }
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root, .dark, [data-theme="dark"] {
+    --elevation-soft: 0 0 0 1px var(--border-control);
+  }
+}
+@media (prefers-contrast: more) {
+  :root, .dark, [data-theme="dark"] {
+    --border: var(--border-control);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
+  }
+}
+@layer base {
+  @media (forced-colors: active) {
+    :where([class*="shadow-soft"], [class*="ring-1"]) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin), *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+    }
+    [class*="backdrop-blur"][class*="bg-background/"] {
+      background-color: var(--background) !important;
+    }
+  }
 }
 [data-brand="mzizi"] {
   --primary: var(--heritage-hematite-aa);
@@ -3048,7 +3127,11 @@
   overflow: hidden;
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
   & h1 {
     min-width: 0;
     font-family: var(--font-family-serif);
@@ -3446,7 +3529,11 @@ a[data-slot="profile-tab"] {
   padding: 1.0625rem;
   border-radius: calc(var(--radius-unit) * 2);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
   &[data-rows] {
     overflow: hidden;
     padding: 0;
@@ -3764,7 +3851,11 @@ a[data-slot="mzizi-settings-row"] {
   padding: 1.3125rem;
   border-radius: calc(var(--radius-unit) * 3);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
   font-size: var(--fs-body);
   & h1 {
     font-family: var(--font-family-serif);
@@ -4531,10 +4622,13 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
   }
 }
 [data-slot="update-prompt-later"] {
-  background-color: var(--muted);
+  background-color: var(--secondary);
   color: var(--foreground);
   &:hover {
     background-color: var(--secondary);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
+    }
   }
 }
 [data-size="compact"] > [data-slot="update-prompt-actions"] > button {
@@ -4646,7 +4740,11 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
   &[data-from="other"] {
     align-self: flex-start;
     background-color: var(--card);
-    box-shadow: inset 0 0 0 1px var(--border);
+    box-shadow: var(--elevation-soft);
+    @media (forced-colors: active) {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
   }
 }
 [data-slot="message-name"]:not([data-drawn]), [data-slot="message-receipt-label"], [data-slot="message-box-label"], [data-slot="pick-status"] {
@@ -5009,7 +5107,11 @@ body:has([data-slot="mzizi-bottom-nav"][data-look="shell"][data-hide-from="never
     padding: 0.875rem;
     border-radius: calc(var(--radius-unit) * 2);
     background-color: var(--card);
-    box-shadow: inset 0 0 0 1px var(--border);
+    box-shadow: var(--elevation-soft);
+    @media (forced-colors: active) {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
   }
 }
 [data-slot="task-mark"] {
@@ -5903,7 +6005,11 @@ a[data-slot="plugin-text"] {
   padding: 2.625rem 1.3125rem;
   border-radius: calc(var(--radius-unit) * 2);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
   color: var(--foreground);
   text-align: center;
   overflow-wrap: anywhere;
@@ -5949,7 +6055,11 @@ a[data-slot="plugin-text"] {
   padding: 0.875rem;
   border-radius: calc(var(--radius-unit) * 2);
   background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
   color: var(--foreground);
   font-size: var(--fs-body);
   line-height: 1.5;
