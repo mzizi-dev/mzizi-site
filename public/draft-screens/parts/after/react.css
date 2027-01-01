@@ -1933,7 +1933,7 @@
   --card-foreground: var(--text-primary);
   --popover: #eeeeec;
   --popover-foreground: var(--text-primary);
-  --secondary: #e5e4e1;
+  --secondary: #dbdad7;
   --secondary-foreground: var(--text-primary);
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
@@ -2396,7 +2396,7 @@
   --card-foreground: var(--text-primary);
   --popover: #2e2c29;
   --popover-foreground: var(--text-primary);
-  --secondary: #2e2c29;
+  --secondary: #393734;
   --secondary-foreground: var(--text-primary);
   --destructive: #f3bdba;
   --destructive-foreground: #0e0d0c;
@@ -2649,19 +2649,105 @@
   --fs-caption: 0.75rem;
 }
 @layer base {
+  :root, .dark, [data-theme="dark"] {
+    --card-1: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --card-1: color-mix(in oklab, var(--foreground) 7%, var(--card));
+    }
+    --card-2: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --card-2: color-mix(in oklab, var(--foreground) 14%, var(--card));
+    }
+    --popover-1: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --popover-1: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+    }
+    --popover-2: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --popover-2: color-mix(in oklab, var(--foreground) 14%, var(--popover));
+    }
+    --overlay-1: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --overlay-1: color-mix(in oklab, var(--foreground) 7%, var(--overlay));
+    }
+    --overlay-2: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --overlay-2: color-mix(in oklab, var(--foreground) 14%, var(--overlay));
+    }
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
   }
-  :where( .bg-card .shadow-soft, .bg-popover .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="dialog-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="alert-dialog-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="sheet-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="drawer-content"] .shadow-soft, :is(.dark, [data-theme="dark"]) [data-slot="bottom-sheet"] .shadow-soft ) {
-    --card: var(--foreground);
-    @supports (color: color-mix(in lab, red, red)) {
-      --card: color-mix(in oklab, var(--foreground) 7%, transparent);
-    }
+  :where( :is(.bg-card, [data-slot="card"]) :is([data-slot="card"], .shadow-soft) ) {
+    --card: var(--card-1);
     --secondary: var(--foreground);
     @supports (color: color-mix(in lab, red, red)) {
-      --secondary: color-mix(in oklab, var(--foreground) 8%, transparent);
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
     }
+    --border-control: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    }
+  }
+  :where( :is(.bg-card, [data-slot="card"]) :is([data-slot="card"], .shadow-soft) :is([data-slot="card"], .shadow-soft) ) {
+    --card: var(--card-2);
+  }
+  :where(.bg-popover) {
+    --secondary: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--popover));
+    }
+    --border-control: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --border-control: color-mix(
+      in oklab,
+      var(--foreground) 62%,
+      var(--popover)
+    );
+    }
+  }
+  :where(.bg-popover :is([data-slot="card"], .shadow-soft)) {
+    --card: var(--popover-1);
+    --secondary: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    }
+    --border-control: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    }
+  }
+  :where( .bg-popover :is([data-slot="card"], .shadow-soft) :is([data-slot="card"], .shadow-soft) ) {
+    --card: var(--popover-2);
+  }
+  :where(:is(.dark, [data-theme="dark"]) [class*="bg-overlay"]) {
+    --secondary: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--overlay));
+    }
+    --border-control: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --border-control: color-mix(
+      in oklab,
+      var(--foreground) 62%,
+      var(--overlay)
+    );
+    }
+  }
+  :where( :is(.dark, [data-theme="dark"]) [class*="bg-overlay"] :is([data-slot="card"], .shadow-soft) ) {
+    --card: var(--overlay-1);
+    --secondary: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --secondary: color-mix(in oklab, var(--foreground) 16%, var(--card));
+    }
+    --border-control: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --border-control: color-mix(in oklab, var(--foreground) 62%, var(--card));
+    }
+  }
+  :where( :is(.dark, [data-theme="dark"]) [class*="bg-overlay"] :is([data-slot="card"], .shadow-soft) :is([data-slot="card"], .shadow-soft) ) {
+    --card: var(--overlay-2);
   }
 }
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
@@ -2676,13 +2762,17 @@
     --text-tertiary: var(--text-primary);
   }
 }
-@layer base {
-  @media (forced-colors: active) {
-    :where([class*="shadow-soft"], [class*="ring-1"]) {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
-    }
+@media (forced-colors: active) {
+  :where([class*="shadow-soft"], [class*="ring-1"]):not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
   }
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+@layer base {
   @media (prefers-reduced-motion: reduce) {
     *:not(.animate-spin), *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -2697,6 +2787,12 @@
     }
     [class*="backdrop-blur"][class*="bg-background/"] {
       background-color: var(--background) !important;
+    }
+    [class*="backdrop-blur"][class*="bg-card/"] {
+      background-color: var(--card) !important;
+    }
+    [class*="backdrop-blur"][class*="bg-popover/"] {
+      background-color: var(--popover) !important;
     }
   }
 }
@@ -2890,13 +2986,14 @@
       }
     }
     &[data-variant="secondary"] {
+      border-color: var(--border-control);
       background-color: var(--secondary);
       color: var(--secondary-foreground);
       @media (hover: hover) {
         &:hover {
-          background-color: var(--secondary);
+          background-color: var(--foreground);
           @supports (color: color-mix(in lab, red, red)) {
-            background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
+            background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
           }
         }
       }
