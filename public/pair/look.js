@@ -2,7 +2,7 @@
 const out=[];const W=innerWidth;
 if(document.documentElement.scrollWidth>W)out.push("PAGE WIDER: "+document.documentElement.scrollWidth);
 for(const c of document.querySelectorAll(".c")){const room=c.clientWidth;const t=c.dataset.t;
- for(const e of c.querySelectorAll("*")){const r=e.getBoundingClientRect();if(!r.width||e.closest('[data-slot=said],[data-slot$=scroll],table,svg'))continue;
+ for(const e of c.querySelectorAll("*")){const b=getComputedStyle(e).display==='inline'&&e.parentElement?e.parentElement:e;const r=b.getBoundingClientRect();if(!r.width||e.closest('[data-slot=said],[data-slot$=scroll],thead,svg'))continue;
   if(r.right>c.getBoundingClientRect().right+1)out.push(t+": "+(e.dataset.slot||e.tagName)+" sticks out "+Math.round(r.right-c.getBoundingClientRect().right));
   const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>24);
   if(own){const lines=r.height/parseFloat(getComputedStyle(e).lineHeight);if(r.width<(W<390?155:200)&&lines>1.5)out.push(t+": "+(e.dataset.slot||e.tagName)+" "+Math.round(r.width)+" of "+Math.round(room)+"px, "+Math.round(lines)+" lines");
