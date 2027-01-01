@@ -1,0 +1,2 @@
+import{a as e,n as t}from"./render.BL332We0.js";function n(t,n){let r=[t.title||n.appName,``];for(let i of t.messages){r.push(`${i.role===`user`?n.you:n.shamwari}:`,i.role===`user`?i.text:e(i.text));for(let e of i.answer?.citations??[])r.push(`- ${e.heading?`${e.heading}, ${e.title}`:e.title}${e.url?` (${e.url})`:``}`);r.push(``)}return r.join(`
+`)}function r(e,n){let r=URL.createObjectURL(new Blob([n],{type:`text/plain`})),i=t(`a`,{href:r,download:`${e}.txt`});document.body.append(i),i.click(),i.remove(),setTimeout(()=>URL.revokeObjectURL(r),1e4)}export{r as n,n as t};
