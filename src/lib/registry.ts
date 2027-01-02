@@ -658,6 +658,48 @@ export async function getSizeLayers(): Promise<SizeLayer[]> {
   return parseSizeLayers(css);
 }
 
+/** One glyph of Mzizi's icon set: its name and its single stroke path, on a 24px grid. */
+export interface Glyph {
+  name: string;
+  path: string;
+}
+
+/** Mzizi's icon set, read from the one file that draws it (`/v1/ui/site-icons`). */
+export async function getIcons(): Promise<Glyph[]> {
+  const records = await getComponentRecords();
+  const source = records
+    .get("site-icons")
+    ?.detail.files.find((f) => f.path.endsWith("site-icons.ts"))?.content;
+  if (!source) throw new Error("/v1/ui/site-icons served no site-icons.ts");
+  return parseIcons(source);
+}
+
+/**
+ * Every `name: "path"` in the `ICON_PATHS` object, in the file's order. A path
+ * holds only SVG path characters, so anything else in the object is an error
+ * and not a glyph quietly left out.
+ */
+export function parseIcons(source: string): Glyph[] {
+  const body = source.match(
+    /export const ICON_PATHS = \{([\s\S]*?)\n\} as const/,
+  )?.[1];
+  if (!body) throw new Error("site-icons.ts declares no ICON_PATHS");
+  const entry =
+    /\s*(?:"([a-z0-9-]+)"|([a-z0-9]+)):\s*"([MmLlHhVvCcSsQqTtAaZz0-9\s.,-]+)",?/y;
+  const code = body.replace(/^\s*\/\/.*$/gm, "").trimEnd();
+  const glyphs: Glyph[] = [];
+  while (entry.lastIndex < code.length) {
+    const at = entry.lastIndex;
+    const m = entry.exec(code);
+    if (!m)
+      throw new Error(
+        `site-icons.ts: cannot read a glyph at “${code.slice(at, at + 40).trim()}”`,
+      );
+    glyphs.push({ name: m[1] ?? m[2], path: m[3] });
+  }
+  return glyphs;
+}
+
 const toPx = (value: string, unit: string) =>
   Math.round(parseFloat(value) * (unit === "rem" ? 16 : 1) * 100) / 100;
 

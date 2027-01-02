@@ -18,7 +18,6 @@ mod checks;
 mod chrome;
 mod components_page;
 mod css;
-mod icons;
 mod overview_page;
 mod server;
 mod site;

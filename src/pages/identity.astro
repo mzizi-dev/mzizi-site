@@ -1,0 +1,271 @@
+---
+/**
+ * /identity — what Mzizi looks like before any component is drawn: the mark,
+ * the wordmark, the seven minerals of the strip, and the icon set.
+ *
+ * It came from beta.mzizi.dev, which drew it first (mzizi-registry#985). The
+ * minerals and the glyphs are read from the registry API at build time; the
+ * mark is this site's own file, the one in the header.
+ */
+import { Card } from "@bundu/ui/ui/card";
+import Site from "../layouts/Site.astro";
+import {
+  getBrand,
+  getIcons,
+  readableInk,
+  builtAt,
+  CANONICAL_BASE,
+} from "../lib/registry";
+
+const [brand, icons] = await Promise.all([getBrand(), getIcons()]);
+
+// The strip's order, top to bottom, as `MineralStrip` draws it.
+const STRIP = [
+  "cobalt",
+  "tanzanite",
+  "malachite",
+  "gold",
+  "terracotta",
+  "sodalite",
+  "copper",
+];
+const minerals = STRIP.map((name) => {
+  const family = brand.minerals.find((m) => m.name.toLowerCase() === name);
+  if (!family)
+    throw new Error(
+      `mzizi-site build: the brand API served no "${name}", which the mineral strip draws.`,
+    );
+  return family;
+});
+
+const paint = (hex: string) =>
+  `--swatch: ${hex}; --swatch-ink: ${readableInk(hex)}`;
+---
+
+<Site
+  title="Identity"
+  eyebrow="Brand"
+  description={`The Mzizi mark and wordmark, the seven minerals of the strip, and the ${icons.length} icons every Mzizi component draws from.`}
+  lede="The mark, the wordmark, the mineral strip and the icon set: what a page wears before any component is drawn."
+>
+  <p class="provenance">
+    <span>
+      Minerals and icons read from <code>{CANONICAL_BASE}/brand</code> and{" "}
+      <code>{CANONICAL_BASE}/ui/site-icons</code> when this page was built,{" "}
+      <time datetime={builtAt}>{builtAt}</time>.
+    </span>
+    <a href={`${CANONICAL_BASE}/ui/site-icons`}>Read the JSON</a>
+  </p>
+
+  <section class="split">
+    <h2 id="mark">Mark and wordmark</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          A tree whose roots mirror its crown. It is drawn in hematite, and
+          takes a light value of its own in a dark colour scheme.
+        </p>
+      </div>
+      <ul class="marks">
+        <li>
+          <Card className="mark-card">
+            <img
+              src="/brand/mzizi-mark.svg"
+              alt="The Mzizi mark: a tree with its roots"
+              width="140"
+              height="140"
+            />
+            <a href="/brand/mzizi-mark.svg">Mark, SVG</a>
+          </Card>
+        </li>
+        <li>
+          <Card className="mark-card">
+            <img
+              src="/brand/mzizi-badge.svg"
+              alt="The Mzizi mark on a hematite disc"
+              width="140"
+              height="140"
+            />
+            <a href="/brand/mzizi-badge.svg">Badge, SVG</a>
+          </Card>
+        </li>
+        <li>
+          <Card className="mark-card">
+            <span class="wordmark-specimen">Mzizi</span>
+            <span>Wordmark, in Noto Serif. Always a capital M.</span>
+          </Card>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2 id="strip">The mineral strip</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          Seven minerals run down the left edge of every page, in this order.
+          Each has one value for a light theme and one for a dark theme. What
+          each one means, and where it comes from, is on{" "}
+          <a href="/tokens#minerals">Tokens</a>.
+        </p>
+      </div>
+      <ol class="strip-order">
+        {minerals.map((m) => (
+          <li data-mineral-row={m.name.toLowerCase()}>
+            <strong class="mineral">{m.name}</strong>
+            <div class="pair">
+              <div class="swatch" style={paint(m.lightHex)}>
+                <b>Light</b>
+                {m.lightHex}
+              </div>
+              <div class="swatch" style={paint(m.darkHex)}>
+                <b>Dark</b>
+                {m.darkHex}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2 id="icons">Icons</h2>
+    <div class="split-body">
+      <div class="prose">
+        <p>
+          {icons.length} icons, one set for every build: Astro, React and Rust
+          draw the same paths. Each is a single line on a 24px grid, 1.75 wide,
+          with round ends and corners, in the colour of the text around it.
+        </p>
+      </div>
+      <ul class="icon-set">
+        {icons.map((icon) => (
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              width="28"
+              height="28"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={icon.path} />
+            </svg>
+            <span>{icon.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .marks,
+  .strip-order,
+  .icon-set {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  /* Two across on a phone, with the wordmark under them, then all three. */
+  .marks {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-card-gap);
+  }
+
+  .marks li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* `Card` is the surface only; what is in it is laid out here. */
+  .marks :global(.mark-card) {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--space-card-stack);
+    padding: var(--space-card);
+  }
+
+  .marks img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .marks {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .marks li:last-child {
+      grid-column: auto;
+    }
+  }
+
+  .marks li {
+    display: grid;
+    text-align: center;
+  }
+
+  .wordmark-specimen {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .strip-order {
+    gap: var(--space-card-gap);
+  }
+
+  .strip-order li {
+    display: grid;
+    gap: var(--space-card-stack);
+  }
+
+  .mineral {
+    text-transform: capitalize;
+  }
+
+  .strip-order .pair {
+    border-radius: var(--spec-card-radius);
+    overflow: hidden;
+  }
+
+  @media (min-width: 48rem) {
+    .strip-order li {
+      grid-template-columns: 8rem 1fr;
+      align-items: center;
+    }
+  }
+
+  .icon-set {
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: var(--space-card) var(--space-card-stack);
+  }
+
+  .icon-set li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--space-card-stack);
+    text-align: center;
+    font-size: var(--text-caption);
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    overflow-wrap: anywhere;
+  }
+
+  .icon-set svg {
+    color: var(--foreground);
+  }
+</style>

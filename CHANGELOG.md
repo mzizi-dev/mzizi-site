@@ -22,6 +22,15 @@ When a dated section is cut, the Unreleased entries move under it.
 
 ## [Unreleased]
 
+### Added — an identity page, carried over from the beta (2027-01-01)
+
+Refs #225. Refs mzizi-dev/mzizi-registry#985. Held for version 5.
+
+- **Added, `/identity`:** the Mzizi mark and wordmark, the seven minerals of the strip in its order with their light and dark values, and the whole icon set with each icon's name. beta.mzizi.dev had this page and mzizi.dev did not. The minerals and icons are read from the registry API at build time. The menu, the footer and `/llms.txt` link to it.
+- **Changed, beta.mzizi.dev:** the menu and footer carry the same link. Its icons come from Mzizi Roots' own list, so the beta no longer reads them out of a source file.
+- **Removed, beta.mzizi.dev:** the Cloudflare build of the beta. Vercel serves the beta, and the Cloudflare one had no address.
+- **Fixed, beta.mzizi.dev:** the check that nothing but a round shape uses the pill radius reads the whole style rule, so a radius on a later line is no longer missed.
+
 ### Changed — every page installs with `mz add` (2027-01-01)
 
 Closes #223. Refs mzizi-dev/agent-tools#523.

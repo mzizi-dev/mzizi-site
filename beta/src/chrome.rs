@@ -41,7 +41,7 @@ pub fn strip_scope(html: &str) -> Option<String> {
 }
 
 /// mzizi.dev's navigation, in its order (`nav` in `Site.astro`).
-pub const NAV: [(&str, &str); 12] = [
+pub const NAV: [(&str, &str); 13] = [
     ("/", "Overview"),
     ("/language", "The language"),
     ("/cli", "CLI"),
@@ -49,6 +49,7 @@ pub const NAV: [(&str, &str); 12] = [
     ("/playground", "Playground"),
     ("/architecture", "Architecture"),
     ("/tokens", "Tokens"),
+    ("/identity", "Identity"),
     ("/bundu-floor", "Bundu floor"),
     ("/spacing", "Spacing"),
     ("/skills", "Skills"),
