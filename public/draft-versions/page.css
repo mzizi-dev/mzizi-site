@@ -13,6 +13,7 @@
     --text-lg--line-height: calc(1.75 / 1.125);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
@@ -259,9 +260,6 @@
   .mb-1 {
     margin-bottom: 0.3125rem;
   }
-  .-ml-5 {
-    margin-left: calc(1.3125rem * -1);
-  }
   .-ml-\[8px\] {
     margin-left: calc(8px * -1);
   }
@@ -482,6 +480,9 @@
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
+  .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
   .gap-4 {
     gap: 1.0625rem;
   }
@@ -636,9 +637,6 @@
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
   }
-  .py-2 {
-    padding-block: 0.5625rem;
-  }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
@@ -744,6 +742,10 @@
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
   }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
@@ -839,6 +841,10 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .duration-100 {
+    --tw-duration: 100ms;
+    transition-duration: 100ms;
+  }
   .duration-150 {
     --tw-duration: 150ms;
     transition-duration: 150ms;
@@ -860,6 +866,9 @@
     --fs-caption
   );
     line-height: var(--tw-leading, var(--lh-small));
+  }
+  :is(:where(.group\/item)[data-size="xs"] .group-data-\[size\=xs\]\/item\:gap-2) {
+    gap: 0.5625rem;
   }
   .before\:absolute::before {
     content: var(--tw-content);
@@ -939,9 +948,6 @@
   .last\:border-b-0:last-child {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 0px;
-  }
-  :is(.\*\:last\:shrink-0 > *):last-child {
-    flex-shrink: 0;
   }
   @media (hover: hover) {
     .hover\:bg-background\/20:hover {
@@ -1136,7 +1142,23 @@
     width: 24px;
     height: 24px;
   }
+  .\[\&\+\[data-slot\=item-content\]\]\:flex-none + [data-slot=item-content] {
+    flex: none;
+  }
+  .\[a\]\:transition-colors:is(a) {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   @media (hover: hover) {
+    .\[a\]\:hover\:bg-foreground\/6:is(a):hover {
+      background-color: var(--foreground);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .\[a\]\:hover\:bg-foreground\/6:is(a):hover {
+        background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+      }
+    }
     .\[a\]\:hover\:bg-primary\/80:is(a):hover {
       background-color: var(--primary);
     }
@@ -1146,11 +1168,22 @@
       }
     }
   }
+  .\[\&\>a\]\:underline > a {
+    text-decoration-line: underline;
+  }
+  .\[\&\>a\]\:underline-offset-4 > a {
+    text-underline-offset: 4px;
+  }
   @container bottom-nav (width < 13rem) {
     .\@max-\[13rem\]\/bottom-nav\:\[\&\>a\]\:before\:hidden > a::before {
       content: var(--tw-content);
       display: none;
     }
+  }
+  .\[\&\>a\:hover\]\:text-primary > a:hover {
+    color: var(--primary);
+  }
+  @container bottom-nav (width < 13rem) {
     .\@max-\[13rem\]\/bottom-nav\:\[\&\>a\:not\(\[aria-current\=page\]\)\]\:flex-\[1_0_45px\] > a:not([aria-current=page]) {
       flex: 1 0 45px;
     }
