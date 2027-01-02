@@ -259,8 +259,8 @@
   .mb-1 {
     margin-bottom: 0.3125rem;
   }
-  .-ml-3 {
-    margin-left: calc(var(--spacing) * -3);
+  .-ml-5 {
+    margin-left: calc(1.3125rem * -1);
   }
   .-ml-\[8px\] {
     margin-left: calc(8px * -1);
@@ -460,6 +460,9 @@
   }
   .items-end {
     align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
   }
   .items-stretch {
     align-items: stretch;
@@ -936,6 +939,9 @@
   .last\:border-b-0:last-child {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 0px;
+  }
+  :is(.\*\:last\:shrink-0 > *):last-child {
+    flex-shrink: 0;
   }
   @media (hover: hover) {
     .hover\:bg-background\/20:hover {
