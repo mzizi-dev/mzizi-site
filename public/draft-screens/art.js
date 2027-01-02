@@ -739,6 +739,7 @@ function setupWhole(plan, frame) {
   };
   centre();
   if (!button) return;
+  const wide = frame.scrollWidth > frame.clientWidth * 2.5;
   const whole = (on) => {
     plan.toggleAttribute("data-all", on);
     button.setAttribute("aria-pressed", String(on));
@@ -748,6 +749,7 @@ function setupWhole(plan, frame) {
     button.hidden = frame.scrollWidth <= frame.clientWidth + 1;
   };
   fits();
+  if (wide) whole(true);
   if (typeof ResizeObserver === "function")
     new ResizeObserver(() => fits()).observe(frame);
   button.addEventListener("click", () => {
