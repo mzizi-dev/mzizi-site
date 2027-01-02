@@ -1,8 +1,8 @@
 
-if(location.search.includes("open"))for(const d of document.querySelectorAll("details"))d.open=true;const out=[];const W=innerWidth;
-if(document.documentElement.scrollWidth>W)out.push("PAGE WIDER: "+document.documentElement.scrollWidth);
+if(location.search.includes("open"))for(const d of document.querySelectorAll("details"))d.open=true;const out=[];const inScroll=(e)=>{for(let p=e.parentElement;p&&!p.classList.contains("c");p=p.parentElement)if(getComputedStyle(p).overflowX!=="visible")return true;return false};const W=innerWidth;
+if(document.documentElement.scrollWidth>W){out.push("PAGE WIDER: "+document.documentElement.scrollWidth);const w=[];for(const e of document.querySelectorAll(".c *")){if(inScroll(e))continue;const r=e.getBoundingClientRect();if(r.right>W+1)w.push([Math.round(r.right),(e.closest(".c").dataset.t||"")+" "+(e.dataset.slot||e.tagName)+" "+getComputedStyle(e).position])}w.sort((x,y)=>y[0]-x[0]);out.push(...w.slice(0,6).map((x)=>"wide: "+x.join(" ")))}
 for(const c of document.querySelectorAll(".c")){const room=c.clientWidth;const t=c.dataset.t;
- for(const e of c.querySelectorAll("*")){const b=getComputedStyle(e).display==='inline'&&e.parentElement?e.parentElement:e;const r=b.getBoundingClientRect();if(!r.width||e.closest('[data-slot=said],[data-slot$=scroll],thead,svg'))continue;
+ for(const e of c.querySelectorAll("*")){const b=getComputedStyle(e).display==='inline'&&e.parentElement?e.parentElement:e;const r=b.getBoundingClientRect();if(!r.width||inScroll(e)||e.closest('[data-slot=said],[data-slot$=scroll],thead,svg'))continue;
   if(r.right>c.getBoundingClientRect().right+1)out.push(t+": "+(e.dataset.slot||e.tagName)+" sticks out "+Math.round(r.right-c.getBoundingClientRect().right));
   const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>24);
   if(own){const lines=r.height/parseFloat(getComputedStyle(e).lineHeight);if(r.width<(W<390?155:200)&&lines>1.5)out.push(t+": "+(e.dataset.slot||e.tagName)+" "+Math.round(r.width)+" of "+Math.round(room)+"px, "+Math.round(lines)+" lines");
