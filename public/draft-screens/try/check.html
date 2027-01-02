@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><body style="margin:0;background:#555;display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start"><script>
+const sets={a:[['C','events','home',1,0],['B','events','home',1,0],['C','events','market',1,0],['B','events','market',1,0],['A','events','market',1,0],['A','events','story',0,0],['B','events','story',0,0],['C','events','story',0,0]],
+b:[['A','news','home',1,0],['B','news','home',1,0],['C','news','home',1,0],['B','news','home',0,0],['A','weather','home',0,0],['B','weather','home',0,0],['C','weather','home',0,0],['C','news','home',0,0]],
+c:[['A','events','home',1,1],['B','events','home',0,1],['C','events','home',0,1],['A','events','music',0,1],['B','events','music',0,1],['C','events','music',0,1],['C','weather','home',0,1],['B','news','home',0,1]]}
+const [n,w]=(location.hash.slice(1)||'a-390').split('-');const q=sets[n];(async()=>{for(const c of q){localStorage.setItem('heroes',JSON.stringify({k:c[0],app:c[1],at:c[2],photo:!!c[3],dark:!!c[4]}));const f=document.createElement('iframe');f.style.cssText='border:0;width:'+w+'px;height:760px';f.src='index.html?'+Math.random();document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,150))}localStorage.removeItem('heroes')})()
+</script>
