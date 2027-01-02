@@ -68,7 +68,7 @@ const paint = (hex: string) =>
       </div>
       <ul class="marks">
         <li>
-          <Card className="items-center gap-4 p-6">
+          <Card className="mark-card">
             <img
               src="/brand/mzizi-mark.svg"
               alt="The Mzizi mark: a tree with its roots"
@@ -79,7 +79,7 @@ const paint = (hex: string) =>
           </Card>
         </li>
         <li>
-          <Card className="items-center gap-4 p-6">
+          <Card className="mark-card">
             <img
               src="/brand/mzizi-badge.svg"
               alt="The Mzizi mark on a hematite disc"
@@ -90,7 +90,7 @@ const paint = (hex: string) =>
           </Card>
         </li>
         <li>
-          <Card className="items-center gap-4 p-6">
+          <Card className="mark-card">
             <span class="wordmark-specimen">Mzizi</span>
             <span>Wordmark, in Noto Serif. Always a capital M.</span>
           </Card>
@@ -113,7 +113,7 @@ const paint = (hex: string) =>
       <ol class="strip-order">
         {minerals.map((m) => (
           <li data-mineral-row={m.name.toLowerCase()}>
-            <strong>{m.name}</strong>
+            <strong class="mineral">{m.name}</strong>
             <div class="pair">
               <div class="swatch" style={paint(m.lightHex)}>
                 <b>Light</b>
@@ -174,9 +174,38 @@ const paint = (hex: string) =>
     list-style: none;
   }
 
+  /* Two across on a phone, with the wordmark under them, then all three. */
   .marks {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: var(--space-card-gap);
+  }
+
+  .marks li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* `Card` is the surface only; what is in it is laid out here. */
+  .marks :global(.mark-card) {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--space-card-stack);
+    padding: var(--space-card);
+  }
+
+  .marks img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .marks {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .marks li:last-child {
+      grid-column: auto;
+    }
   }
 
   .marks li {
@@ -203,6 +232,10 @@ const paint = (hex: string) =>
     gap: var(--space-card-stack);
   }
 
+  .mineral {
+    text-transform: capitalize;
+  }
+
   .strip-order .pair {
     border-radius: var(--spec-card-radius);
     overflow: hidden;
@@ -216,8 +249,8 @@ const paint = (hex: string) =>
   }
 
   .icon-set {
-    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-    gap: var(--space-card) var(--space-card-gap);
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: var(--space-card) var(--space-card-stack);
   }
 
   .icon-set li {

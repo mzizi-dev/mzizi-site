@@ -5,6 +5,7 @@
   "cli": "CLI",
   "components": "Components",
   "ecosystem": "Ecosystem",
+  "identity": "Identity",
   "language": "The language",
   "observability": "Observability",
   "playground": "Playground",
