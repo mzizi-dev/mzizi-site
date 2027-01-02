@@ -734,38 +734,50 @@ function setupKeys(frame) {
 }
 function setupWhole(plan, frame) {
   const button = plan.querySelector("[data-whole]");
-  const centre = () => {
-    frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+  const across = (to) => {
+    frame.scrollLeft = to - frame.clientWidth / 2;
   };
-  centre();
+  const middle = () => across(frame.scrollWidth / 2);
+  middle();
   if (!button) return;
-  const wide = frame.scrollWidth > frame.clientWidth * 2.5;
+  const all = () => plan.hasAttribute("data-all");
   const whole = (on) => {
     plan.toggleAttribute("data-all", on);
     button.setAttribute("aria-pressed", String(on));
   };
   const fits = () => {
-    if (plan.hasAttribute("data-all")) return;
-    button.hidden = frame.scrollWidth <= frame.clientWidth + 1;
+    if (!all()) button.hidden = frame.scrollWidth <= frame.clientWidth + 1;
   };
+  const show2 = (seat) => seat.scrollIntoView?.({ block: "nearest", inline: "center" });
   fits();
-  if (wide) whole(true);
+  const mine = frame.querySelector("input:checked")?.parentElement;
+  if (!button.hidden) {
+    if (mine)
+      across(
+        frame.scrollLeft + mine.getBoundingClientRect().left - frame.getBoundingClientRect().left
+      );
+    else whole(true);
+  }
   if (typeof ResizeObserver === "function")
-    new ResizeObserver(() => fits()).observe(frame);
+    new ResizeObserver(fits).observe(frame);
   button.addEventListener("click", () => {
-    const on = !plan.hasAttribute("data-all");
-    whole(on);
-    if (!on) centre();
+    whole(!all());
+    if (!all()) middle();
+  });
+  frame.addEventListener("focusin", (event) => {
+    if (!all()) return;
+    whole(false);
+    show2(event.target);
   });
   frame.addEventListener("click", (event) => {
-    if (!plan.hasAttribute("data-all")) return;
+    if (!all() || !event.detail) return;
     event.preventDefault();
     const hall = frame.firstElementChild;
     const before = hall.getBoundingClientRect();
     const x = (event.clientX - before.left) / before.width;
     const y = (event.clientY - before.top) / before.height;
     whole(false);
-    frame.scrollLeft = x * frame.scrollWidth - frame.clientWidth / 2;
+    across(x * frame.scrollWidth);
     const after = hall.getBoundingClientRect();
     window.scrollBy({ top: after.top + y * after.height - event.clientY });
   });
