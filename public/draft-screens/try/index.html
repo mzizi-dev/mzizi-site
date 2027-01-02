@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Three heroes to try</title>
-<meta name="claude:search" content="A prototype of three ways the top of a screen can look in the Mukoko apps: words first, side by side, and cover on top. Tap through an events app, a news page and a weather page, and switch the hero, the photo and dark mode from the dark bar at the top. Also a hero comparison, a header mock-up or a design prototype. The events are made up.">
+<meta name="claude:search" content="A prototype of three ways the top of a screen can look in the Mukoko apps: words first, side by side, and cover on top. Each app opens with the hero suggested for it, and the other two are one tap away in the dark bar at the top, with switches for a photo and dark mode. Weather keeps its own sky. Also a hero comparison, a header mock-up or a design prototype. The events, news and places are made up.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="app.css">
 <style>
@@ -15,7 +15,10 @@ body{display:flex;flex-direction:column;height:100dvh;background:#8a8883}
 #bar button:disabled{opacity:.45;cursor:default}
 #bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #bar button::after{content:"";position:absolute;inset:-3.5px 0}
-#bar .gap{flex:0 0 9px}
+#bar select{flex:3 1 auto;width:0;min-height:38px;padding:5px 12px;border:0;border-radius:99px;background:#3a3834;color:#fff;font:600 16px/1.3 "Noto Sans",system-ui,sans-serif}
+#bar select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#bar p{margin:0;padding:0 7px;min-height:21px;font:500 14px/1.5 "Noto Sans",system-ui,sans-serif;color:#e9e7e2;text-wrap:balance}
+#bar [hidden]{display:none}
 #stage{flex:1;min-height:0;display:flex;justify-content:center}
 #app{width:100%;height:100%}
 #app .desk .h-svh{height:100%}#app .desk .min-h-svh{min-height:100%}
@@ -25,53 +28,77 @@ body{display:flex;flex-direction:column;height:100dvh;background:#8a8883}
 @media(prefers-reduced-motion:no-preference){#say{transition:opacity .2s}}
 @media(forced-colors:active){#bar button[aria-pressed=true]{outline:3px solid Highlight}}
 .dark{--hero-tint:14%}
+/* Weather's own sky. The colors are the live app's; clear day is a shade deeper, so white text reads at 7:1. */
+.sky{position:relative;flex:none;padding-bottom:98px;color:#fff;background:linear-gradient(var(--a),var(--b))}
+.sky::before{content:"";position:absolute;inset:0;pointer-events:none}
+.sky>*{position:relative}
+.sky-day{--a:#174f94;--b:#1d5596}.dark .sky-day{--a:#0d2547;--b:#1d4a80}
+.sky-rain{--a:#3a4656;--b:#4a5768}.sky-rain::before{opacity:.14;background:repeating-linear-gradient(105deg,#fff 0 1px,transparent 1px 17px)}
+.sky-night{--a:#0b1026;--b:#1c2550}.sky-night::before{opacity:.6;background:radial-gradient(1px 1px at 12% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 31% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 26%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 48%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 50%,#fff 50%,transparent 51%)}
+.sky header{--foreground:#fff;--muted-foreground:#fff;--primary:rgb(255 255 255/.2);--primary-foreground:#fff;background:none}
+.sky header [data-brand]{--primary:#84dfea;--primary-foreground:#06292c}
+.onland{position:relative;margin-top:-77px}
 </style></head><body>
 <nav id="bar" aria-label="Prototype">
-<div role="group" aria-label="Hero"><button id="h-A" data-k="A">Words first</button><button id="h-B" data-k="B">Side by side</button><button id="h-C" data-k="C">Cover on top</button></div>
-<div><button id="a-events" data-a="events">Events</button><button id="a-news" data-a="news">News</button><button id="a-weather" data-a="weather">Weather</button><span class="gap"></span><button id="photo">Photo</button><button id="dark">Dark</button></div>
+<div id="heroes" role="group" aria-label="Hero"><button id="h-A" data-k="A">Words first</button><button id="h-B" data-k="B">Side by side</button><button id="h-C" data-k="C">Cover on top</button></div>
+<div id="skies" role="group" aria-label="Sky" hidden><button id="s-day" data-sky="day">Clear day</button><button id="s-rain" data-sky="rain">Rain</button><button id="s-night" data-sky="night">Clear night</button></div>
+<div><select id="app-pick" aria-label="App"><option value="events">Events</option><option value="mukoko">Mukoko home</option><option value="news">News</option><option value="weather">Weather</option><option value="kweli">Kweli</option><option value="console">Nyuchi console</option></select><button id="photo">Photo</button><button id="dark">Dark</button></div>
+<p id="note" role="status"></p>
 </nav>
 <div id="stage" class="phone"><div id="app"><p style="padding:28px;font:17px/1.5 system-ui">Loading the screens…</p></div></div>
 <div id="say" role="status"></div>
 <script>
 {
 const $=i=>document.getElementById(i), root=document.documentElement, wide=matchMedia('(min-width:1100px)')
-const s={k:'A',app:'events',at:'home',photo:true,dark:root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
-try{Object.assign(s,JSON.parse(localStorage.getItem('heroes')||'{}'))}catch{}
+const s={app:'events',at:'home',photo:true,sky:'day',picks:{},dark:root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+try{Object.assign(s,JSON.parse(localStorage.getItem('heroes-2')||'{}'))}catch{}
+// the hero suggested for each screen, and how the note names that screen
+const best={find:['B','What’s on'],event:['A','an event’s page'],mukoko:['B','the Mukoko home'],news:['C','News'],kweli:['B','Kweli and Places'],console:['A','the consoles']}
+const names={A:'words first',B:'side by side',C:'cover on top'}
+const kind=()=>s.app==='events'?(s.at==='home'?'find':'event'):s.app
+const look=()=>s.picks[kind()]||best[kind()]?.[0]
 const going={}; let screens=null, t=0
 const say=m=>{$('say').textContent=m;$('say').classList.add('on');clearTimeout(t);t=setTimeout(()=>$('say').classList.remove('on'),2600)}
 const pairs={market:1,music:1}
-const hasPhoto=()=>s.app==='weather'?false:s.app==='events'&&s.at!=='home'?s.at==='market':s.photo
+const photos=()=>!['weather','kweli','console'].includes(s.app)
+const hasPhoto=()=>photos()&&(s.app==='events'&&s.at!=='home'?s.at==='market':s.photo)
 // "I'm going" and "Maybe" remember what was pressed, for each event
 const acts=()=>document.querySelectorAll('[data-acts]').forEach(d=>{const g=going[d.dataset.acts],[y,m]=d.children
   y.innerHTML=g==='yes'?screens.check+'You’re going':'I’m going'
   m.innerHTML=g==='maybe'?screens.check+'Maybe':g==='yes'?'Change':'Maybe'
   y.setAttribute('aria-pressed',g==='yes');m.setAttribute('aria-pressed',g==='maybe')})
 const draw=(top=true)=>{
-  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===s.k))
-  document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===s.app))
-  $('photo').disabled=s.app==='weather';$('photo').setAttribute('aria-pressed',hasPhoto());$('dark').setAttribute('aria-pressed',s.dark)
-  const {k,app,at,photo,dark}=s;try{localStorage.setItem('heroes',JSON.stringify({k,app,at,photo,dark}))}catch{}
+  const k=look(), sky=s.app==='weather'
+  $('heroes').hidden=sky;$('skies').hidden=!sky;$('app-pick').value=s.app
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))
+  document.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sky===s.sky))
+  $('photo').disabled=!photos();$('photo').setAttribute('aria-pressed',hasPhoto());$('dark').setAttribute('aria-pressed',s.dark)
+  const flat=k==='C'&&!hasPhoto(), b=best[kind()]
+  $('note').textContent=sky?'Weather keeps its own hero, and the sky follows the weather':flat?'No photo here, so cover on top shows words first':k===b[0]?`Suggested for ${b[1]}`:`For ${b[1]} I suggest ${names[b[0]]}`
+  try{localStorage.setItem('heroes-2',JSON.stringify(s))}catch{}
   if(!screens)return
-  const desk=wide.matches&&app==='events', p=photo?'photo':'plain'
-  const w=app==='weather'?'weather':app==='news'?'news-'+p:at==='home'?'home-'+p:at
+  const p=s.photo?'photo':'plain'
+  const w=sky?'weather':s.app==='news'||s.app==='mukoko'?s.app+'-'+p:s.app==='events'?(s.at==='home'?'home-'+p:s.at):s.app
+  const key=`${sky?s.sky:flat?'A':k}|${w}|`, desk=wide.matches&&key+'desk' in screens
   const y=top?0:$('app').querySelector('main')?.scrollTop||0
   $('stage').className=desk?'':'phone'
-  $('app').innerHTML=screens[`${k}|${w}|${desk?'desk':'phone'}`].replaceAll('TH',dark?'dark':'light')
+  $('app').innerHTML=screens[key+(desk?'desk':'phone')].replaceAll('TH',dark?'dark':'light')
   const m=$('app').querySelector('main');if(m)m.scrollTop=y
   acts()
 }
 $('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
-  if(b.dataset.k)s.k=b.dataset.k
-  else if(b.dataset.a){s.app=b.dataset.a;s.at='home'}
+  if(b.dataset.k)s.picks[kind()]=b.dataset.k
+  else if(b.dataset.sky)s.sky=b.dataset.sky
   else if(b.id==='dark')s.dark=!s.dark
   else{s.photo=!hasPhoto();if(s.app==='events'&&s.at!=='home')s.at=s.photo?'market':'music'}
   draw(b.id!=='dark')})
+$('app-pick').addEventListener('change',e=>{s.app=e.target.value;s.at='home';draw()})
 $('app').addEventListener('click',e=>{const el=e.target.closest('a,button');if(!el)return
   e.preventDefault()
   const g=el.closest('[data-acts]'),href=el.getAttribute('href')||'',name=el.getAttribute('aria-label')||''
   if(g){const id=g.dataset.acts,a=el.dataset.act;going[id]=going[id]===a||(a==='maybe'&&going[id]==='yes')?null:a;acts();return}
   const ev=href.slice(1)
-  if(screens[`A|${ev}|phone`]&&ev!=='weather'){s.at=ev;if(pairs[ev])s.photo=ev==='market';return draw()}
+  if(ev&&screens[`A|${ev}|phone`]&&!['kweli','console'].includes(ev)){s.app='events';s.at=ev;if(pairs[ev])s.photo=ev==='market';return draw()}
   if(name==='Go back'||href==='#home'||/ home$/.test(name)||href==='/'){s.at='home';return draw()}
   if(/^Theme/.test(name)){s.dark=!s.dark;return draw(false)}
   const pill=el.parentElement
