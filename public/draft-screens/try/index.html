@@ -36,6 +36,7 @@ body{display:flex;flex-direction:column;height:100dvh;background:#8a8883}
 .sky-rain{--a:#3a4656;--b:#4a5768}.sky-rain::before{opacity:.14;background:repeating-linear-gradient(105deg,#fff 0 1px,transparent 1px 17px)}
 .sky-night{--a:#0b1026;--b:#1c2550}.sky-night::before{opacity:.6;background:radial-gradient(1px 1px at 12% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 31% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 26%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 48%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 50%,#fff 50%,transparent 51%)}
 .sky header{--foreground:#fff;--muted-foreground:#fff;--primary:rgb(255 255 255/.2);--primary-foreground:#fff;background:none}
+.sky header a{color:#fff}
 .sky header [data-brand]{--primary:#84dfea;--primary-foreground:#06292c}
 .onland{position:relative;margin-top:-77px}
 </style></head><body>
@@ -74,7 +75,7 @@ const draw=(top=true)=>{
   document.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sky===s.sky))
   $('photo').disabled=!photos();$('photo').setAttribute('aria-pressed',hasPhoto());$('dark').setAttribute('aria-pressed',s.dark)
   const flat=k==='C'&&!hasPhoto(), b=best[kind()]
-  $('note').textContent=sky?'Weather keeps its own hero, and the sky follows the weather':flat?'No photo here, so cover on top shows words first':k===b[0]?`Suggested for ${b[1]}`:`For ${b[1]} I suggest ${names[b[0]]}`
+  $('note').textContent=sky?'Weather keeps its own hero':flat?'No photo here, so cover on top shows words first':k===b[0]?`Suggested for ${b[1]}`:`For ${b[1]} I suggest ${names[b[0]]}`
   try{localStorage.setItem('heroes-2',JSON.stringify(s))}catch{}
   if(!screens)return
   const p=s.photo?'photo':'plain'
@@ -82,7 +83,7 @@ const draw=(top=true)=>{
   const key=`${sky?s.sky:flat?'A':k}|${w}|`, desk=wide.matches&&key+'desk' in screens
   const y=top?0:$('app').querySelector('main')?.scrollTop||0
   $('stage').className=desk?'':'phone'
-  $('app').innerHTML=screens[key+(desk?'desk':'phone')].replaceAll('TH',dark?'dark':'light')
+  $('app').innerHTML=screens[key+(desk?'desk':'phone')].replaceAll('TH',s.dark?'dark':'light')
   const m=$('app').querySelector('main');if(m)m.scrollTop=y
   acts()
 }
